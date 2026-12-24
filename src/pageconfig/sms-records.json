@@ -1,0 +1,166 @@
+{
+  "queryForm": {
+    "ref": "smsQuery",
+    "fieldList": [
+      {
+        "fieldCode": "receiver",
+        "fieldName": "接收号码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "type",
+        "fieldName": "业务编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "createTimeList",
+        "fieldName": "发送时间",
+        "description": "请选择发送时间范围",
+        "fieldType": "datetime_range_select",
+        "required": false
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "发送状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "待发送",
+              "value": "0"
+            },
+            {
+              "label": "已发送",
+              "value": "1"
+            },
+            {
+              "label": "发送失败",
+              "value": "-1"
+            }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "search",
+        "eventType": "query",
+        "label": "查询",
+        "intent": "primary",
+        "icon": "search"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "label": "重置",
+        "icon": "refresh"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "smsTable",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "typeName",
+        "fieldName": "业务模板",
+        "fieldType": "slot",
+        "width": 200,
+        "slotKey": "businessTemplate"
+      },
+      {
+        "fieldCode": "receiver",
+        "fieldName": "接收号码",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "provider",
+        "fieldName": "服务商",
+        "fieldType": "slot",
+        "width": 100,
+        "slotKey": "provider"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "slot",
+        "width": 100,
+        "slotKey": "status"
+      },
+      {
+        "fieldCode": "createTime",
+        "fieldName": "发送时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "fieldType": "operation",
+        "width": 110,
+        "buttonList": [
+          {
+            "method": "detail",
+            "eventType": "view",
+            "label": "详情",
+            "intent": "primary"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "export",
+        "eventType": "custom",
+        "label": "导出",
+        "icon": "download",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50]
+    }
+  },
+  "editForm": {
+    "ref": "smsEdit",
+    "layout": "vertical",
+    "eventList": [
+      {
+        "eventType": "load",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-record/getById",
+          "method": "GET"
+        }
+      },
+      {
+        "eventType": "submit-save",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-record/save",
+          "method": "POST"
+        }
+      },
+      {
+        "eventType": "submit-update",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-record/update",
+          "method": "POST"
+        }
+      }
+    ],
+    "fieldList": [
+      {
+        "fieldCode": "id",
+        "fieldName": "ID",
+        "fieldType": "text",
+        "hidden": true
+      }
+    ]
+  }
+}

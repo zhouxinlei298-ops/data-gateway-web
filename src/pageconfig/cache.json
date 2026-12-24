@@ -1,0 +1,87 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "key",
+        "fieldName": "缓存key",
+        "description": "请输入缓存key",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "key",
+        "fieldName": "缓存Key",
+        "fieldType": "text",
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "type",
+        "fieldName": "缓存类型",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "expire",
+        "fieldName": "过期时间/秒",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "custom",
+        "method": "clearCache",
+        "label": "清理缓存",
+        "icon": "delete",
+        "intent": "danger"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

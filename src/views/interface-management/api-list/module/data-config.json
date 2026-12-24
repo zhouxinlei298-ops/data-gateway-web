@@ -1,0 +1,495 @@
+{
+  "ref": "apiEditForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/api/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/api/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/api/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "appId",
+      "fieldName": "所属应用",
+      "description": "请输入所属应用",
+      "required": true,
+      "fieldType": "select",
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/application/list",
+          "parameter": {
+            "status": true
+          },
+          "method": "POST"
+        },
+        "convert": "{\"key\":\"appId\",\"label\":\"appName\",\"value\":\"appId\"}"
+      }
+    },
+    {
+      "fieldCode": "modelCode",
+      "fieldName": "模型",
+      "description": "请选择模型",
+      "required": true,
+      "fieldType": "select",
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/model/filterList",
+          "parameter": {
+            "status": true
+          },
+          "method": "POST"
+        },
+        "convert": "{\"key\":\"code\",\"label\":\"name\",\"value\":\"code\"}"
+      },
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableModelField"
+        },
+        {
+          "ref": "disableModelField"
+        }
+      ]
+    },
+    {
+      "fieldCode": "apiName",
+      "fieldName": "接口名称",
+      "description": "请输入接口名称",
+      "fieldType": "text",
+      "required": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-apiName"
+        },
+        {
+          "ref": "disableFollowUp-apiName"
+        }
+      ],
+      "disabled": true
+    },
+    {
+      "fieldCode": "apiRole",
+      "fieldName": "接口角色",
+      "description": "请选择接口角色",
+      "fieldType": "select",
+      "required": true,
+      "defaultValue": "SOURCE",
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "apiRole"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "apiPath",
+      "fieldName": "接口路径",
+      "description": "请输入接口路径",
+      "fieldType": "text",
+      "required": true,
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-apiPath"
+        },
+        {
+          "ref": "disableFollowUp-apiPath"
+        }
+      ]
+    },
+    {
+      "fieldCode": "apiType",
+      "fieldName": "请求类型",
+      "description": "请选择请求类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "apiType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      },
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-apiType"
+        },
+        {
+          "ref": "disableFollowUp-apiType"
+        }
+      ]
+    },
+    {
+      "fieldCode": "rpcType",
+      "fieldName": "RPC类型",
+      "description": "请输入RPC类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "rpcType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      },
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-rpcType"
+        },
+        {
+          "ref": "disableFollowUp-rpcType"
+        }
+      ]
+    },
+    {
+      "fieldCode": "requestMethod",
+      "fieldName": "请求方法",
+      "description": "请选择请求方法",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "requestMethod"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      },
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-requestMethod"
+        },
+        {
+          "ref": "disableFollowUp-requestMethod"
+        }
+      ]
+    },
+    {
+      "fieldCode": "requestFormat",
+      "fieldName": "请求格式",
+      "description": "请选择请求格式",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "requestFormat"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      },
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-requestFormat"
+        },
+        {
+          "ref": "disableFollowUp-requestFormat"
+        }
+      ]
+    },
+    {
+      "fieldCode": "requestDataSchema",
+      "fieldName": "请求结构解析",
+      "description": "请选择请求结构解析",
+      "fieldType": "select",
+      "required": false,
+      "hidden": false,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-requestDataSchema"
+        },
+        {
+          "ref": "disableFollowUp-requestDataSchema"
+        }
+      ],
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "requestDataSchema"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      },
+      "disabled": true
+    },
+    {
+      "fieldCode": "responseResultSchema",
+      "fieldName": "响应模型解析",
+      "description": "请选择响应模型解析",
+      "fieldType": "select",
+      "required": true,
+      "hidden": true,
+      "dependencies": [
+        {
+          "ref": "showTargetApiField"
+        },
+        {
+          "ref": "hideTargetApiField"
+        }
+      ],
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "responseResultSchema"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "responseDataSchema",
+      "fieldName": "响应结构解析",
+      "description": "请选择响应结构解析",
+      "fieldType": "select",
+      "required": false,
+      "hidden": true,
+      "dependencies": [
+        {
+          "ref": "showTargetApiField"
+        },
+        {
+          "ref": "hideTargetApiField"
+        }
+      ],
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "responseDataSchema"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "authType",
+      "fieldName": "认证类型",
+      "description": "请选择认证类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "authType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      },
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-authType"
+        },
+        {
+          "ref": "disableFollowUp-authType"
+        }
+      ]
+    },
+    {
+      "fieldCode": "rateLimit",
+      "fieldName": "限流值（次/分钟）",
+      "description": "",
+      "fieldType": "number",
+      "required": true,
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-rateLimit"
+        },
+        {
+          "ref": "disableFollowUp-rateLimit"
+        }
+      ]
+    },
+    {
+      "fieldCode": "requestExample",
+      "fieldName": "请求示例",
+      "description": "请输入请求示例",
+      "fieldType": "textarea",
+      "required": false,
+      "hidden": false,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-requestExample"
+        },
+        {
+          "ref": "disableFollowUp-requestExample"
+        }
+      ],
+      "disabled": true
+    },
+    {
+      "fieldCode": "responseExample",
+      "fieldName": "响应示例",
+      "description": "请输入响应示例",
+      "fieldType": "textarea",
+      "required": false,
+      "hidden": true,
+      "dependencies": [
+        {
+          "ref": "showTargetApiField"
+        },
+        {
+          "ref": "hideTargetApiField"
+        }
+      ]
+    },
+    {
+      "fieldCode": "description",
+      "fieldName": "接口描述",
+      "description": "请输入接口描述",
+      "fieldType": "textarea",
+      "required": false,
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-description"
+        },
+        {
+          "ref": "disableFollowUp-description"
+        }
+      ]
+    },
+    {
+      "fieldCode": "requestIsEncrypted",
+      "fieldName": "源请求是否加密",
+      "description": "用于 SOURCE 入站解密",
+      "required": true,
+      "fieldType": "switch",
+      "hidden": false,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-requestIsEncrypted"
+        },
+        {
+          "ref": "disableFollowUp-requestIsEncrypted"
+        }
+      ],
+      "disabled": true
+    },
+    {
+      "fieldCode": "responseIsEncrypted",
+      "fieldName": "响应是否加密",
+      "description": "",
+      "required": true,
+      "fieldType": "switch",
+      "hidden": true,
+      "dependencies": [
+        {
+          "ref": "showTargetApiField"
+        },
+        {
+          "ref": "hideTargetApiField"
+        }
+      ]
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "description": "",
+      "fieldType": "switch",
+      "required": true,
+      "disabled": true,
+      "dependencies": [
+        {
+          "ref": "enableFollowUp-status"
+        },
+        {
+          "ref": "disableFollowUp-status"
+        }
+      ]
+    }
+  ]
+}

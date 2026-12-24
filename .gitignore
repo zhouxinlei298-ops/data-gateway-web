@@ -1,0 +1,16 @@
+node_modules
+.DS_Store
+dist
+dist-ssr
+.vite
+coverage
+*.local
+*.history
+package-lock.json
+
+# Ignore accidental TypeScript build output in source directories.
+src/**/*.js
+src/**/*.js.map
+.idea/
+
+.acceptance-shots

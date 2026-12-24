@@ -1,0 +1,49 @@
+// AntDV Table 的全局视觉唯一入口：新页面禁止在组件或 :deep 中覆盖 th/td 基础样式。
+// AntDV 4.2.6 没有 Table header component token；文字/字重/背景必须从全局样式对齐 Arco 规格。
+// .ant-table-wrapper 前缀用于压过 CSS-in-JS 同特异性规则（后者注入顺序更晚）。
+.ant-table-wrapper .ant-table-thead > tr > th {
+  padding-block: 9px;
+  color: var(--sp-color-text-primary);
+  font-weight: 500;
+  background: var(--sp-color-surface-subtle);
+}
+
+// AntDV 表头伪元素分割线默认 #f0f0f0；对齐 Arco 后与 neutral-2 背景差异过小。
+// 复用行线契约（亮 neutral-3 / 暗 #484849），只覆盖这条派生线，不动全局 border token。
+.ant-table-wrapper
+  .ant-table-thead
+  > tr
+  > th:not(:last-child):not(.ant-table-selection-column):not(.ant-table-row-expand-icon-cell):not([colspan])::before {
+  background-color: var(--sp-color-table-row-border);
+}
+
+.ant-table-wrapper .ant-table.ant-table:not(.ant-table-bordered) .ant-table-tbody > tr > td {
+  padding-block: 9px;
+  color: var(--sp-color-text-primary);
+  // AntDV 无边框表格把分隔线画在下一行的 border-top；统一改成每行 border-bottom
+  // 时必须关闭 border-top，否则同一行线会叠加成 2px。
+  border-top: 0;
+  border-bottom: 1px solid var(--sp-color-table-row-border);
+}
+
+// 单元格底色保留较低特异性，确保 AntDV 的 hover / selected / expanded 状态仍能覆盖它。
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  background-color: var(--sp-color-surface-container);
+}
+
+// 隐藏测量行，避免其 td 也渲染出一条可见分隔线。
+.ant-table-wrapper .ant-table.ant-table:not(.ant-table-bordered) .ant-table-tbody > tr.ant-table-measure-row > td {
+  border-bottom: 0;
+}
+
+// Arco 历史构建（2.58.0）的单元格 padding：默认 9 / middle 7 / small 5（水平均为 16）。
+// 项目详情表使用 size="small"，保留 AntDV 的 small 档位而不是强行放大到默认行高。
+.ant-table-wrapper .ant-table.ant-table-middle .ant-table-thead > tr > th,
+.ant-table-wrapper .ant-table.ant-table-middle:not(.ant-table-bordered) .ant-table-tbody > tr > td {
+  padding-block: 7px;
+}
+
+.ant-table-wrapper .ant-table.ant-table-small .ant-table-thead > tr > th,
+.ant-table-wrapper .ant-table.ant-table-small:not(.ant-table-bordered) .ant-table-tbody > tr > td {
+  padding-block: 5px;
+}

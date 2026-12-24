@@ -1,0 +1,119 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "workflowId",
+        "fieldName": "工作流ID",
+        "description": "请输入工作流ID",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "fromNodeKey",
+        "fieldName": "起始节点",
+        "description": "请输入起始节点",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "toNodeKey",
+        "fieldName": "目标节点",
+        "description": "请输入目标节点",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "workflowId",
+        "fieldName": "工作流ID",
+        "fieldType": "text",
+        "width": 180,
+        "fixed": "left"
+      },
+      {
+        "fieldCode": "fromNodeKey",
+        "fieldName": "起始节点",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "toNodeKey",
+        "fieldName": "目标节点",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "conditionExpr",
+        "fieldName": "条件表达式",
+        "fieldType": "text",
+        "width": 220,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "fieldType": "text",
+        "align": "center",
+        "width": 80
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- ===== 数据网关 LOGO：多源汇入 → 六边形映射引擎 → 多路并行分发 =====
+       左侧异构源（青/金两色=异构格式）汇入，六边形引擎清洗，
+       右侧扇出三路目标（蓝族为主+青色回声=并行分发多目标）。
+       汇入/分发线段端点藏入引擎体内（先画线后画引擎），形成「插入即接通」的 plug-in 观感。 -->
+  <defs>
+    <linearGradient id="dgHub" x1="12" y1="24" x2="36" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d9dff"/>
+      <stop offset="1" stop-color="#0b46c4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 汇入线：异构源 → 引擎（收敛） -->
+  <g stroke-linecap="round" stroke-width="2.2" fill="none">
+    <path d="M4.8 12.2 14.5 23" stroke="#36cfc9"/>
+    <path d="M4.8 25.8 14.5 24.9" stroke="#f7ba1e"/>
+  </g>
+  <!-- 异构源节点（青=结构化流 / 金=文件批流，异构即异色） -->
+  <circle cx="3.2" cy="11" r="2.7" fill="#36cfc9"/>
+  <circle cx="3.2" cy="27" r="2.7" fill="#f7ba1e"/>
+
+  <!-- 分发线：引擎 → 多目标（扇出） -->
+  <g stroke="#7db6ff" stroke-linecap="round" stroke-width="2.2" fill="none">
+    <path d="M34.6 22.6 42.6 11.9"/>
+    <path d="M35 24 43.6 24"/>
+    <path d="M34.6 25.4 42.6 36.1"/>
+  </g>
+  <!-- 多目标节点（并行分发） -->
+  <circle cx="43.8" cy="10.8" r="2.7" fill="#1d63e8"/>
+  <circle cx="45.1" cy="24" r="2.7" fill="#2e80ff"/>
+  <circle cx="43.8" cy="37.2" r="2.7" fill="#36cfc9"/>
+
+  <!-- 六边形映射引擎（左亮右深=清洗流向） -->
+  <path d="M24 10.5 35.7 17.25 V30.75 L24 37.5 12.3 30.75 V17.25 Z" fill="url(#dgHub)"/>
+  <!-- 内层轮廓：引擎腔体 -->
+  <path d="M24 15 31.8 19.5 V28.5 L24 33 16.2 28.5 V19.5 Z"
+        fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1.3"/>
+  <!-- 清洗核心：菱形数据晶核 -->
+  <path d="M24 20.6 26.3 24 24 27.4 21.7 24 Z" fill="#ffffff"/>
+</svg>

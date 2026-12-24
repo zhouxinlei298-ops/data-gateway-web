@@ -1,0 +1,56 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户ID",
+        "description": "请输入租户ID",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "name",
+        "fieldName": "租户名称",
+        "description": "请输入租户名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "key": "false",
+              "label": "禁用",
+              "value": "false"
+            },
+            {
+              "key": "true",
+              "label": "启用",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  }
+}

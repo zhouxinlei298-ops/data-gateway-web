@@ -1,0 +1,6 @@
+# 公共依赖使用公共镜像，@sparkzxl 发布包使用 Nexus local-npm。
+registry=https://registry.npmmirror.com/
+@sparkzxl:registry=http://nexus.xianeyun.com:8081/repository/local-npm/
+
+# 可选认证配置：放入用户级 ~/.npmrc 或 CI secret，不要覆盖项目 .npmrc。
+//nexus.xianeyun.com:8081/repository/local-npm/:_auth=${NPM_AUTH}

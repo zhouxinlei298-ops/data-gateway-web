@@ -1,0 +1,30 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "name",
+        "fieldName": "名称",
+        "description": "请输入名称",
+        "fieldType": "text",
+        "span": 24
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "add",
+        "icon": "plus",
+        "label": "新建",
+        "intent": "primary"
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "headerName",
+        "fieldName": "Header键名",
+        "description": "请输入Header键名",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "headerName",
+        "fieldName": "Header名称",
+        "description": "请输入Header名称",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "headerKey",
+        "fieldName": "Header键名",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "headerName",
+        "fieldName": "Header名称",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "headerValue",
+        "fieldName": "Header固定值",
+        "fieldType": "text",
+        "width": 150,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "valueTypeName",
+        "fieldName": "Header值类型",
+        "fieldType": "text",
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "requiredName",
+        "fieldName": "必填项",
+        "fieldType": "text",
+        "align": "center",
+        "width": 100,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "version",
+        "fieldName": "版本号",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

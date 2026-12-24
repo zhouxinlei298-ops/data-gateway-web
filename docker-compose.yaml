@@ -1,0 +1,9 @@
+version: '3.1'
+services:
+  nginx:
+    image: data-gateway-web:latest
+    container_name: data-gateway-web
+    ports:
+      - 8080:80
+    environment:
+      PROXY_PASS_URL: http://apollo-user-center.apollo-dev.svc.cluster.local

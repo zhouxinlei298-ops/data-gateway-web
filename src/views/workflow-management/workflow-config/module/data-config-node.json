@@ -1,0 +1,161 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-task-node/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-task-node/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-task-node/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "fieldType": "text",
+      "hidden": true
+    },
+    {
+      "fieldCode": "workflowId",
+      "fieldName": "工作流ID",
+      "description": "请输入工作流ID",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "nodeKey",
+      "fieldName": "节点编码",
+      "description": "默认使用模型编码",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "nodeName",
+      "fieldName": "节点名称",
+      "description": "默认使用模型名称",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "nodeType",
+      "fieldName": "节点类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "workflowNodeType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "sourceModelCode",
+      "fieldName": "模型",
+      "description": "请选择节点对应的模型",
+      "fieldType": "select",
+      "required": true
+    },
+    {
+      "fieldCode": "sourceModelName",
+      "fieldName": "模型名称",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "runMode",
+      "fieldName": "运行模式",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "workflowRunMode"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "retryPolicy",
+      "fieldName": "重试策略",
+      "description": "请输入重试策略JSON",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "timeoutSeconds",
+      "fieldName": "超时秒数",
+      "description": "请输入超时秒数",
+      "fieldType": "number",
+      "required": false
+    },
+    {
+      "fieldCode": "failStrategy",
+      "fieldName": "失败策略",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "workflowFailStrategy"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "sort",
+      "fieldName": "排序",
+      "description": "请输入排序",
+      "fieldType": "number",
+      "required": true
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

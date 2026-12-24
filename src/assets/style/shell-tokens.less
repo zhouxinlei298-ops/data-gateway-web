@@ -1,0 +1,17 @@
+// 后台壳层高度与固定深色导航契约。
+// 导航栏高度唯一变量是 --sp-navbar-height；SpLayout 的 navbarHeight 只在需要实例级覆盖时写入同名变量。
+//
+// 顶栏颜色契约（对齐 auw 2026-12-03 裁决）：恒定中性深色 #17171a（与暗色 surface-page 同值），
+// 亮暗两态同一颜色、切主题顶部不变；不随主题翻转，也不使用蓝调 #1d2433。
+// 文字/描边保持白系（两态均为深底白字）。
+:root {
+  --sp-navbar-height: 60px;
+  --sp-shell-footer-height: 64px;
+  --sp-shell-topbar-bg: #17171a;
+  --sp-shell-topbar-border: rgb(255 255 255 / 10%);
+  --sp-shell-topbar-text: #fff;
+  --sp-shell-topbar-text-secondary: rgb(255 255 255 / 72%);
+  --sp-shell-topbar-text-tertiary: rgb(255 255 255 / 62%);
+  --sp-shell-topbar-action-hover-bg: rgb(255 255 255 / 12%);
+  --sp-shell-topbar-control-border: rgb(255 255 255 / 18%);
+}

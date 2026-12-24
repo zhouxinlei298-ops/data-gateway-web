@@ -1,0 +1,67 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/value-mapping/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/value-mapping/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/value-mapping/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "mappingName",
+      "fieldName": "映射名称",
+      "description": "请输入映射名称",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "mappingCode",
+      "fieldName": "映射编码",
+      "description": "请输入映射编码",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "description",
+      "fieldName": "描述",
+      "description": "请输入描述",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "appId",
+        "fieldName": "所属应用",
+        "description": "请选择所属应用",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/application/list",
+            "parameter": {
+              "status": true
+            },
+            "method": "POST"
+          },
+          "convert": "{\"key\":\"appId\",\"label\":\"appName\",\"value\":\"appId\"}"
+        }
+      },
+      {
+        "fieldCode": "protocol",
+        "fieldName": "协议类型",
+        "description": "请选择协议类型",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/dict/listByDataTypes",
+            "parameter": {
+              "dataType": "ip_protocol"
+            },
+            "method": "POST"
+          },
+          "props": {
+            "batch": true
+          }
+        }
+      },
+      {
+        "fieldCode": "cidrIp",
+        "fieldName": "IP网段",
+        "description": "请输入IP网段",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "appName",
+        "fieldName": "应用名称",
+        "fieldType": "text",
+        "width": 190
+      },
+      {
+        "fieldCode": "protocol",
+        "fieldName": "协议类型",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "cidrIp",
+        "fieldName": "IP网段（CIDR格式）/IP",
+        "fieldType": "text",
+        "width": 250
+      },
+      {
+        "fieldCode": "port",
+        "fieldName": "端口范围",
+        "fieldType": "text",
+        "width": 200
+      },
+      {
+        "fieldCode": "description",
+        "fieldName": "描述",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

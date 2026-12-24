@@ -1,0 +1,34 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "workflowId",
+        "fieldName": "工作流ID",
+        "description": "请输入工作流ID",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "businessKeyCode",
+        "fieldName": "业务标识编码",
+        "description": "请输入业务标识编码",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  }
+}

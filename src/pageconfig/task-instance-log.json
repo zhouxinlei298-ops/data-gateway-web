@@ -1,0 +1,75 @@
+{
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "requestId",
+        "fieldName": "请求ID",
+        "fieldType": "text",
+        "width": 200,
+        "fixed": "left"
+      },
+      {
+        "fieldCode": "modelName",
+        "fieldName": "接口名称",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "ipAddress",
+        "fieldName": "请求IP",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "requestTime",
+        "fieldName": "请求时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "duration",
+        "fieldName": "耗时（毫秒）",
+        "fieldType": "text",
+        "align": "center",
+        "width": 120
+      },
+      {
+        "fieldCode": "responseStatus",
+        "fieldName": "响应状态码",
+        "fieldType": "text",
+        "align": "center",
+        "width": 120
+      },
+      {
+        "fieldCode": "responseBody",
+        "fieldName": "响应体",
+        "fieldType": "text",
+        "align": "center",
+        "tooltip": { "position": "top" },
+        "width": 220
+      },
+      {
+        "fieldCode": "errorCode",
+        "fieldName": "错误码",
+        "fieldType": "text",
+        "align": "center",
+        "width": 120
+      },
+      {
+        "fieldCode": "errorMessage",
+        "fieldName": "错误信息",
+        "fieldType": "text",
+        "tooltip": { "position": "top" },
+        "width": 250
+      }
+    ],
+    "buttonList": [],
+    "pagination": {
+      "total": "total",
+      "range": [5, 10, 20, 30]
+    }
+  }
+}

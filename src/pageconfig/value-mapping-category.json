@@ -1,0 +1,30 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "mappingName",
+        "fieldName": "映射名称",
+        "description": "请输入映射名称",
+        "fieldType": "text",
+        "span": 24
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "add",
+        "icon": "plus",
+        "label": "新建",
+        "intent": "primary"
+      }
+    ]
+  }
+}

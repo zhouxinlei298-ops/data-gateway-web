@@ -1,0 +1,191 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "workflowKey",
+        "fieldName": "工作流标识",
+        "description": "请输入工作流标识",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "workflowName",
+        "fieldName": "工作流名称",
+        "description": "请输入工作流名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "bizType",
+        "fieldName": "业务类型",
+        "description": "请选择业务类型",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/dict/listByDataTypes",
+            "parameter": {
+              "dataType": "workflowBizType"
+            },
+            "method": "POST"
+          },
+          "props": {
+            "batch": true
+          }
+        }
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "data": [
+            {
+              "key": "1",
+              "label": "启用",
+              "value": true
+            },
+            {
+              "key": "0",
+              "label": "禁用",
+              "value": false
+            }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "workflowKey",
+        "fieldName": "工作流标识",
+        "fieldType": "text",
+        "width": 180,
+        "fixed": "left",
+        "tooltip": true
+      },
+      {
+        "fieldCode": "workflowName",
+        "fieldName": "工作流名称",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "bizTypeName",
+        "fieldName": "业务类型",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "version",
+        "fieldName": "版本",
+        "fieldType": "text",
+        "align": "center",
+        "width": 80
+      },
+      {
+        "fieldCode": "orchestrationEnabledName",
+        "fieldName": "编排连线",
+        "fieldType": "text",
+        "align": "center",
+        "width": 100
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "fieldType": "slot",
+        "align": "center",
+        "width": 96,
+        "slotKey": "status"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 330,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "custom",
+            "method": "configure",
+            "label": "配置",
+            "intent": "primary"
+          },
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "custom",
+            "method": "warmUp",
+            "label": "预热",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      },
+      {
+        "eventType": "custom",
+        "method": "createNewVersion",
+        "label": "创建新版本",
+        "icon": "plus",
+        "intent": "primary"
+      },
+      {
+        "eventType": "custom",
+        "method": "clearCache",
+        "label": "清除缓存",
+        "icon": "refresh",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [5, 10, 20, 30]
+    }
+  }
+}

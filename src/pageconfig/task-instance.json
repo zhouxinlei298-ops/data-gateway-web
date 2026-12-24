@@ -1,0 +1,173 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "monthRange",
+        "fieldName": "日期范围",
+        "description": "请输入日期范围",
+        "defaultValue": "today",
+        "rangeDays": "7",
+        "fieldType": "date_mark_range_select",
+        "datasource": {
+          "type": "http",
+          "config": {
+            "url": "/admin/transform-task-instance/statDates",
+            "parameter": {},
+            "method": "GET"
+          }
+        }
+      },
+      {
+        "fieldCode": "taskId",
+        "fieldName": "转换任务",
+        "description": "请选择任务",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/transform-task/list",
+            "parameter": {
+              "status": true
+            },
+            "method": "POST"
+          },
+          "convert": "{\"key\":\"id\",\"label\":\"taskName\",\"value\":\"taskId\"}"
+        }
+      },
+      {
+        "fieldCode": "id",
+        "fieldName": "实例ID",
+        "description": "请输入任务实例ID",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "local",
+          "data": [
+            { "label": "成功", "value": 3 },
+            { "label": "失败", "value": 4 },
+            { "label": "处理中", "value": 2 },
+            { "label": "待处理", "value": 1 }
+          ]
+        }
+      },
+      {
+        "fieldCode": "sourceDecryptData",
+        "fieldName": "数据搜索",
+        "description": "请输入请求数据模糊搜索",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "id",
+        "fieldName": "实例",
+        "fieldType": "slot",
+        "slotKey": "instance",
+        "width": 240,
+        "fixed": "left",
+        "tooltip": true
+      },
+      {
+        "fieldCode": "rpcType",
+        "fieldName": "RPC 类型",
+        "fieldType": "text",
+        "width": 100
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "slot",
+        "slotKey": "status",
+        "width": 90
+      },
+      {
+        "fieldCode": "ApplicationTracer",
+        "fieldName": "应用链路",
+        "align": "left",
+        "fieldType": "slot",
+        "width": 260,
+        "slotKey": "applicationTracer"
+      },
+      {
+        "fieldCode": "retryCount",
+        "fieldName": "重试次数",
+        "align": "center",
+        "fieldType": "text",
+        "width": 90
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 240,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "查看",
+            "intent": "primary"
+          },
+          {
+            "eventType": "update",
+            "method": "executeData",
+            "label": "重试",
+            "intent": "primary"
+          },
+          {
+            "eventType": "update",
+            "method": "logData",
+            "label": "任务日志",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [],
+    "pagination": {
+      "total": "total",
+      "range": [5, 10, 20, 30]
+    }
+  }
+}

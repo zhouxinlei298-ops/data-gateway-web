@@ -1,0 +1,138 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "appId",
+        "fieldName": "应用ID",
+        "description": "请输入应用ID",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "appName",
+        "fieldName": "应用名称",
+        "description": "请输入应用名称",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "appId",
+        "fieldName": "应用ID",
+        "fieldType": "slot",
+        "width": 190,
+        "slotKey": "appId"
+      },
+      {
+        "fieldCode": "appTypeName",
+        "fieldName": "应用类型",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "appName",
+        "fieldName": "应用名称",
+        "fieldType": "text",
+        "width": 190
+      },
+      {
+        "fieldCode": "rpcTypeName",
+        "fieldName": "RPC类型",
+        "fieldType": "text",
+        "width": 90
+      },
+      {
+        "fieldCode": "endpoint",
+        "fieldName": "服务端点URL",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 80,
+        "activeField": "status"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "upload",
+        "label": "应用导入",
+        "icon": "upload",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "export",
+        "label": "应用导出",
+        "icon": "download",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "refreshCache",
+        "label": "刷新缓存",
+        "icon": "refresh",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

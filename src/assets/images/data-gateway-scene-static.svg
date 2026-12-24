@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 960" fill="none">
+  <!-- ===== 数据网关登录插画 · 亮色静态版（reduced-motion） ===== -->
+  <!-- 主题：中心网关节点，左侧数据源，右侧业务系统，流动数据链路 -->
+
+  <defs>
+    <linearGradient id="gwCore" x1="290" y1="330" x2="590" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e9f3ff"/>
+      <stop offset="1" stop-color="#cfe4fd"/>
+    </linearGradient>
+    <linearGradient id="gwCoreInner" x1="370" y1="410" x2="510" y2="550" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e4f0ff"/>
+    </linearGradient>
+    <radialGradient id="gwHalo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#dcecff" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#bcd8fb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flowStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7fb0f4" stop-opacity="0.45"/>
+      <stop offset="0.5" stop-color="#4a8dee" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#7fb0f4" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="gwNodeBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12bff1"/>
+      <stop offset="1" stop-color="#116bfb"/>
+    </linearGradient>
+    <linearGradient id="gwNodePurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#6517ee"/>
+    </linearGradient>
+    <linearGradient id="gwNodeGreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#0ea5a4"/>
+    </linearGradient>
+    <linearGradient id="gwNodeOrange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <linearGradient id="gwNodePink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f472b6"/>
+      <stop offset="1" stop-color="#db2777"/>
+    </linearGradient>
+    <linearGradient id="gwNodeCyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景装饰：点阵网格 -->
+  <g fill="#3d86e8" opacity="0.16">
+    <circle cx="700" cy="120" r="3"/><circle cx="740" cy="120" r="3"/><circle cx="780" cy="120" r="3"/>
+    <circle cx="700" cy="160" r="3"/><circle cx="740" cy="160" r="3"/><circle cx="780" cy="160" r="3"/>
+    <circle cx="700" cy="200" r="3"/><circle cx="740" cy="200" r="3"/><circle cx="780" cy="200" r="3"/>
+    <circle cx="80" cy="760" r="3"/><circle cx="120" cy="760" r="3"/><circle cx="160" cy="760" r="3"/>
+    <circle cx="80" cy="800" r="3"/><circle cx="120" cy="800" r="3"/><circle cx="160" cy="800" r="3"/>
+    <circle cx="80" cy="840" r="3"/><circle cx="120" cy="840" r="3"/><circle cx="160" cy="840" r="3"/>
+  </g>
+
+  <!-- 中心光环 -->
+  <circle cx="440" cy="480" r="310" fill="url(#gwHalo)" opacity="0.70"/>
+  <circle cx="440" cy="480" r="262" stroke="#6f9df0" stroke-opacity="0.42" stroke-width="2" stroke-dasharray="4 12"/>
+  <circle cx="440" cy="480" r="300" stroke="#9bbcf8" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="2 15"/>
+
+  <!-- ===== 左右业务节点经中心网关互联 ===== -->
+  <g stroke-width="4" fill="none">
+    <path id="lane1" d="M 216 258 C 300 258, 330 380, 440 424 C 550 380, 580 258, 664 258" stroke="#2464d9" stroke-opacity="0.72"/>
+    <path id="lane2" d="M 216 480 L 664 480" stroke="#2464d9" stroke-opacity="0.72"/>
+    <path id="lane3" d="M 216 702 C 300 702, 330 580, 440 536 C 550 580, 580 702, 664 702" stroke="#2464d9" stroke-opacity="0.72"/>
+  </g>
+  <!-- 静态数据包：无动画资源仍保留左右链路方向感 -->
+  <g fill="#1677ff" opacity="0.86">
+    <circle cx="300" cy="312" r="4.6"/>
+    <circle cx="580" cy="312" r="4.6" fill="#ffffff"/>
+    <circle cx="300" cy="480" r="5"/>
+    <circle cx="580" cy="480" r="5" fill="#ffffff"/>
+    <circle cx="300" cy="608" r="4.6"/>
+    <circle cx="580" cy="608" r="4.6" fill="#ffffff"/>
+  </g>
+
+  <!-- 中央聚焦光晕 -->
+  <circle cx="440" cy="480" r="188" fill="#ffffff" fill-opacity="0.14"/>
+
+  <!-- ===== 中心网关节点 ===== -->
+  <g>
+    <!-- 外六边形 -->
+    <path d="M 440 320 L 570 392 L 570 568 L 440 640 L 310 568 L 310 392 Z"
+          fill="url(#gwCore)" stroke="#ffffff" stroke-width="4"/>
+    <path d="M 440 352 L 543 410 L 543 550 L 440 608 L 337 550 L 337 410 Z"
+          fill="url(#gwCoreInner)" stroke="#8ab8f4" stroke-width="1.6"/>
+    <!-- 内部：汇聚-分发符号（三进三出的路由管线） -->
+    <g stroke="#1677ff" stroke-width="6" stroke-linecap="round">
+      <path d="M 372 430 H 408"/>
+      <path d="M 372 480 H 400"/>
+      <path d="M 372 530 H 408"/>
+      <path d="M 472 430 H 508"/>
+      <path d="M 480 480 H 508"/>
+      <path d="M 472 530 H 508"/>
+    </g>
+    <!-- 中央路由菱形 -->
+    <rect x="408" y="448" width="64" height="64" rx="14" transform="rotate(45 440 480)"
+          fill="#ffffff" stroke="#ffffff" stroke-width="3"/>
+    <g stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M 420 472 H 452 M 445 465 L 453 472 L 445 479"/>
+      <path d="M 460 488 H 428 M 435 481 L 427 488 L 435 495"/>
+    </g>
+    <!-- 网关状态点 -->
+    <circle cx="440" cy="352" r="5" fill="#12b76a"/>
+    <circle cx="440" cy="352" r="9" fill="#12b76a" fill-opacity="0.22"/>
+  </g>
+
+  <!-- ===== 左列：数据源节点 ===== -->
+  <!-- 数据库 -->
+  <g opacity="0.78">
+    <rect x="128" y="216" width="88" height="84" rx="20" fill="url(#gwNodeBlue)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+    <g stroke="#ffffff" stroke-width="4" fill="none">
+      <ellipse cx="172" cy="248" rx="24" ry="9"/>
+      <path d="M 148 248 V 272 C 148 277 158 281 172 281 C 186 281 196 277 196 272 V 248"/>
+      <path d="M 148 260 C 148 265 158 269 172 269 C 186 269 196 265 196 260" stroke-width="3"/>
+    </g>
+  </g>
+  <!-- API 服务 -->
+  <g opacity="0.78">
+    <rect x="128" y="438" width="88" height="84" rx="20" fill="url(#gwNodePurple)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+    <g stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none">
+      <path d="M 158 462 L 146 480 L 158 498"/>
+      <path d="M 186 462 L 198 480 L 186 498"/>
+      <path d="M 176 456 L 168 504" stroke-width="3.5"/>
+    </g>
+  </g>
+  <!-- 消息队列 -->
+  <g opacity="0.78">
+    <rect x="128" y="660" width="88" height="84" rx="20" fill="url(#gwNodeGreen)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+    <g stroke="#ffffff" stroke-width="4.5" stroke-linecap="round">
+      <path d="M 148 686 H 196"/>
+      <path d="M 148 702 H 196"/>
+      <path d="M 148 718 H 178"/>
+    </g>
+    <circle cx="190" cy="718" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- ===== 右列：业务系统节点 ===== -->
+  <!-- 云平台 -->
+  <g opacity="0.78">
+    <rect x="664" y="216" width="88" height="84" rx="20" fill="url(#gwNodeOrange)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+    <path d="M 708 286 C 694 286 688 276 690 268 C 684 252 700 240 712 246 C 718 234 736 236 740 248 C 752 248 756 264 748 272 C 750 282 740 286 732 286 Z" transform="translate(-12 0)"
+          fill="rgba(255,255,255,0.35)" stroke="#ffffff" stroke-width="4"/>
+  </g>
+  <!-- 业务应用 -->
+  <g opacity="0.78">
+    <rect x="664" y="438" width="88" height="84" rx="20" fill="url(#gwNodePink)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+    <g>
+      <rect x="148" y="0" width="0" height="0"/>
+      <rect x="680" y="460" width="56" height="44" rx="6" fill="#e8f2ff" stroke="#ffffff" stroke-width="3.5"/>
+      <path d="M 680 472 H 736" stroke="#ffffff" stroke-width="3"/>
+      <circle cx="687" cy="466" r="2.4" fill="#1677ff"/>
+      <circle cx="694" cy="466" r="2.4" fill="#ffffff"/>
+      <path d="M 690 492 L 696 486 L 702 492 L 710 482" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+  <!-- 数据分析 -->
+  <g opacity="0.78">
+    <rect x="664" y="660" width="88" height="84" rx="20" fill="url(#gwNodeCyan)" stroke="rgba(255,255,255,0.55)" stroke-width="1.6"/>
+    <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+      <path d="M 686 724 V 700"/>
+      <path d="M 708 724 V 688"/>
+      <path d="M 730 724 V 678"/>
+    </g>
+    <path d="M 682 690 L 702 680 L 722 670 L 738 664" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="738" cy="664" r="4" fill="#ffffff"/>
+  </g>
+</svg>

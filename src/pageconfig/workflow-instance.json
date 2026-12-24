@@ -1,0 +1,152 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "workflowInstanceId",
+        "fieldName": "实例ID",
+        "description": "请输入实例ID",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "workflowKey",
+        "fieldName": "工作流标识",
+        "description": "请输入工作流标识",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "businessKeyCode",
+        "fieldName": "业务标识编码",
+        "description": "请输入业务标识编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "businessKeyValue",
+        "fieldName": "业务标识值",
+        "description": "请输入业务标识值",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "businessObjectName",
+        "fieldName": "业务对象名称",
+        "description": "请输入业务对象名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/dict/listByDataTypes",
+            "parameter": {
+              "dataType": "workflowInstanceStatus"
+            },
+            "method": "POST"
+          },
+          "props": {
+            "batch": true
+          }
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "workflowInstanceId",
+        "fieldName": "实例ID",
+        "fieldType": "text",
+        "width": 200,
+        "fixed": "left"
+      },
+      {
+        "fieldCode": "workflowKey",
+        "fieldName": "工作流标识",
+        "fieldType": "text",
+        "width": 160
+      },
+      {
+        "fieldCode": "workflowVersion",
+        "fieldName": "版本",
+        "fieldType": "text",
+        "align": "center",
+        "width": 80
+      },
+      {
+        "fieldCode": "businessKeyName",
+        "fieldName": "业务标识",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "businessKeyValue",
+        "fieldName": "业务标识值",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "businessObjectName",
+        "fieldName": "业务对象名称",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "fieldType": "text",
+        "align": "center",
+        "width": 90
+      },
+      {
+        "fieldCode": "startedAt",
+        "fieldName": "开始时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 100,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "custom",
+            "method": "detail",
+            "label": "详情",
+            "intent": "primary"
+          }
+        ]
+      }
+    ],
+    "buttonList": [],
+    "pagination": {
+      "total": "total",
+      "range": [5, 10, 20, 30]
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "queryForm": {
+    "ref": "tenantSignatureQuery",
+    "fieldList": [
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户",
+        "fieldType": "select",
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/tenant/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"tenantId\", \"label\": \"name\", \"value\": \"tenantId\"}"
+        }
+      },
+      {
+        "fieldCode": "accessKeyId",
+        "fieldName": "访问密钥",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            { "label": "启用", "value": "true" },
+            { "label": "禁用", "value": "false" }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "search",
+        "eventType": "query",
+        "label": "查询",
+        "intent": "primary",
+        "icon": "search"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "label": "重置",
+        "icon": "refresh"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tenantSignatureTable",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户ID",
+        "fieldType": "text",
+        "width": 160
+      },
+      {
+        "fieldCode": "accessKeyId",
+        "fieldName": "访问密钥",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "accessKeySecretMasked",
+        "fieldName": "签名密钥",
+        "fieldType": "slot",
+        "slotKey": "secret",
+        "width": 120
+      },
+      {
+        "fieldCode": "signAlgorithm",
+        "fieldName": "签名算法",
+        "fieldType": "text",
+        "width": 220
+      },
+      {
+        "fieldCode": "keyVersion",
+        "fieldName": "密钥版本",
+        "fieldType": "text",
+        "width": 110
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "slot",
+        "slotKey": "status",
+        "width": 90
+      },
+      {
+        "fieldCode": "updatedAt",
+        "fieldName": "更新时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "method": "edit",
+            "eventType": "update",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "method": "delete",
+            "eventType": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "add",
+        "eventType": "save",
+        "label": "新增",
+        "intent": "primary",
+        "icon": "plus"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50]
+    }
+  },
+  "editForm": {
+    "ref": "tenantSignatureEdit",
+    "layout": "vertical",
+    "eventList": [
+      {
+        "eventType": "load",
+        "type": "http",
+        "config": {
+          "url": "/admin/tenant-signature/getById",
+          "method": "GET"
+        }
+      },
+      {
+        "eventType": "submit-save",
+        "type": "http",
+        "config": {
+          "url": "/admin/tenant-signature/save",
+          "method": "POST"
+        }
+      },
+      {
+        "eventType": "submit-update",
+        "type": "http",
+        "config": {
+          "url": "/admin/tenant-signature/update",
+          "method": "POST"
+        }
+      }
+    ],
+    "fieldList": [
+      {
+        "fieldCode": "id",
+        "fieldName": "ID",
+        "fieldType": "text",
+        "hidden": true
+      },
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/tenant/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"tenantId\", \"label\": \"name\", \"value\": \"tenantId\"}"
+        }
+      },
+      {
+        "fieldCode": "accessKeyId",
+        "fieldName": "访问密钥",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "accessKeySecret",
+        "fieldName": "签名密钥",
+        "fieldType": "password",
+        "required": true
+      },
+      {
+        "fieldCode": "signAlgorithm",
+        "fieldName": "签名算法",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            { "label": "SPARK1-HMAC-SHA256", "value": "SPARK1-HMAC-SHA256" }
+          ]
+        }
+      },
+      {
+        "fieldCode": "keyVersion",
+        "fieldName": "密钥版本",
+        "fieldType": "number",
+        "required": true
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "switch",
+        "required": true
+      }
+    ]
+  }
+}

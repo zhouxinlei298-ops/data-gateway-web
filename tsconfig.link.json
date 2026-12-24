@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "vue": ["node_modules/vue"],
+      "dayjs": ["node_modules/dayjs"],
+      "@sparkzxl/ui-components": ["../../apollo-user-project/spark/sparkzxl-component-library/packages/ui-components/dist/index.d.ts"],
+      "@sparkzxl/design-tokens": ["../../apollo-user-project/spark/sparkzxl-component-library/packages/design-tokens/src/index.ts"],
+      "@sparkzxl/shared-types": ["../../apollo-user-project/spark/sparkzxl-component-library/packages/shared-types/src/index.ts"],
+      "antdv-next/locale": ["node_modules/antdv-next/dist/locale/index.d.ts"],
+      "antdv-next/locale/*": ["node_modules/antdv-next/dist/locale/*.d.ts"]
+    }
+  }
+}

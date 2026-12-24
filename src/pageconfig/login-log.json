@@ -1,0 +1,110 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "account",
+        "fieldName": "账号",
+        "description": "请输入账号",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "userName",
+        "fieldName": "姓名",
+        "description": "请输入姓名",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "createdAtList",
+        "fieldName": "时间范围",
+        "description": "",
+        "fieldType": "datetime_range_select",
+        "required": false
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "requestIp",
+        "fieldName": "登录IP",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "account",
+        "fieldName": "登录账号",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "userName",
+        "fieldName": "登录姓名",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "description",
+        "fieldName": "用户行为",
+        "align": "center",
+        "fieldType": "text",
+        "width": 200
+      },
+      {
+        "fieldCode": "loginDate",
+        "fieldName": "登录时间",
+        "align": "center",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "browser",
+        "fieldName": "浏览器名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

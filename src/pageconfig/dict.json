@@ -1,0 +1,83 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "dataType",
+        "fieldName": "类型",
+        "description": "全部类型",
+        "fieldType": "select",
+        "required": false,
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": []
+        }
+      },
+      {
+        "fieldCode": "dataCode",
+        "fieldName": "数据编码",
+        "description": "请输入数据编码",
+        "fieldType": "text",
+        "required": false
+      },
+      {
+        "fieldCode": "dataName",
+        "fieldName": "数据名称",
+        "description": "请输入数据名称",
+        "fieldType": "text",
+        "required": false
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "全部",
+        "fieldType": "select",
+        "required": false,
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {"key": "true", "label": "启用", "value": "true"},
+            {"key": "false", "label": "停用", "value": "false"}
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {"method": "search", "label": "查询", "eventType": "query", "intent": "primary", "icon": "search"},
+      {"method": "reset", "label": "重置", "eventType": "reset", "icon": "refresh"}
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "rowKey": "id",
+    "refreshMethod": "search",
+    "fieldList": [
+      {"fieldCode": "dataTypeName", "fieldName": "类型", "fieldType": "slot", "slotKey": "dataType", "width": 190},
+      {"fieldCode": "dataCode", "fieldName": "数据编码", "fieldType": "text", "width": 170},
+      {"fieldCode": "dataName", "fieldName": "数据名称", "fieldType": "text", "width": 150},
+      {"fieldCode": "dataValue", "fieldName": "数据值", "align": "left", "fieldType": "text", "width": 170},
+      {"fieldCode": "sort", "fieldName": "排序", "align": "center", "fieldType": "text", "width": 70},
+      {"fieldCode": "statusName", "fieldName": "状态", "align": "center", "fieldType": "status", "width": 90, "activeField": "status"},
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {"method": "edit", "label": "编辑", "eventType": "update", "intent": "primary"},
+          {"method": "delete", "label": "删除", "eventType": "delete", "intent": "danger"}
+        ]
+      }
+    ],
+    "buttonList": [
+      {"method": "add", "label": "新建字典项", "eventType": "save", "intent": "primary", "icon": "plus"}
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50, 100]
+    }
+  }
+}

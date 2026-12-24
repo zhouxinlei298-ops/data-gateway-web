@@ -1,0 +1,5 @@
+{
+  "$comment": "data-gateway-web 当前沿用组件库默认品牌契约；如需换品牌，只覆盖 --sp-* key。",
+  "light": {},
+  "dark": {}
+}

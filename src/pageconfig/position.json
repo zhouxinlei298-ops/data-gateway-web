@@ -1,0 +1,119 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "name",
+        "fieldName": "职位名称",
+        "description": "请输入职位名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "organizationId",
+        "fieldName": "组织机构",
+        "description": "请选择组织机构",
+        "fieldType": "select_tree",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/organization/fullTree",
+            "parameter": {},
+            "method": "GET"
+          }
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "name",
+        "fieldName": "职位名称",
+        "fieldType": "text",
+        "width": 220
+      },
+      {
+        "fieldCode": "organizationName",
+        "fieldName": "组织名称",
+        "fieldType": "text",
+        "width": 220
+      },
+      {
+        "fieldCode": "describe",
+        "fieldName": "描述",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 80,
+        "activeField": "status"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

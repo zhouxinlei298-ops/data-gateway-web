@@ -1,0 +1,19 @@
+@charset "utf-8";
+/**
+ * @author zhouxinlei
+ * @description 过渡动画
+ */
+
+.fade-transform-enter-active {
+  transition: all 0.3s ease-out;
+}
+
+.fade-transform-leave-active {
+  transition: all 0.3s cubic-bezier(1, 0.5, 0.8, 1);
+}
+
+.fade-transform-enter-from,
+.fade-transform-leave-to {
+  transform: translateX(20px);
+  opacity: 0;
+}

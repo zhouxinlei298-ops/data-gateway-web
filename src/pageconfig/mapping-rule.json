@@ -1,0 +1,144 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "ruleCode",
+        "fieldName": "规则编码",
+        "description": "请输入规则编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "ruleName",
+        "fieldName": "规则名称",
+        "description": "请输入规则名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "ruleType",
+        "fieldName": "规则类型",
+        "description": "请选择规则类型",
+        "fieldType": "select",
+        "datasource": {
+          "data": [],
+          "type": "local"
+        }
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "data": [
+            {
+              "key": "1",
+              "label": "启用",
+              "value": true
+            },
+            {
+              "key": "0",
+              "label": "禁用",
+              "value": false
+            }
+          ],
+          "type": "local"
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "ruleCode",
+        "fieldName": "规则编码",
+        "fieldType": "text",
+        "width": 190,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "ruleName",
+        "fieldName": "规则名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "ruleTypeName",
+        "fieldName": "规则类型",
+        "fieldType": "text",
+        "width": 120,
+        "align": "center"
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "fieldType": "text",
+        "width": 90,
+        "align": "center"
+      },
+      {
+        "fieldCode": "updatedAt",
+        "fieldName": "更新时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        10,
+        20,
+        30,
+        50
+      ]
+    }
+  }
+}

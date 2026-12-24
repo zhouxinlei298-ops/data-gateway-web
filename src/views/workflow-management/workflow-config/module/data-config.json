@@ -1,0 +1,85 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-definition/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-definition/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-definition/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "fieldType": "text",
+      "hidden": true
+    },
+    {
+      "fieldCode": "workflowKey",
+      "fieldName": "工作流标识",
+      "description": "请输入工作流标识",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "workflowName",
+      "fieldName": "工作流名称",
+      "description": "请输入工作流名称",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "bizType",
+      "fieldName": "业务类型",
+      "description": "请选择业务类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "workflowBizType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "version",
+      "fieldName": "版本",
+      "description": "请输入版本",
+      "fieldType": "number",
+      "required": true
+    },
+    {
+      "fieldCode": "orchestrationEnabled",
+      "fieldName": "启用编排连线",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

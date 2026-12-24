@@ -1,0 +1,291 @@
+{
+  "queryForm": {
+    "ref": "smsQuery",
+    "fieldList": [
+      {
+        "fieldCode": "configCode",
+        "fieldName": "配置编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "provider",
+        "fieldName": "厂商",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "阿里云",
+              "value": "ALIYUN"
+            },
+            {
+              "label": "腾讯云",
+              "value": "TENCENT"
+            }
+          ]
+        }
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "启用",
+              "value": "true"
+            },
+            {
+              "label": "禁用",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "search",
+        "eventType": "query",
+        "label": "查询",
+        "intent": "primary",
+        "icon": "search"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "label": "重置",
+        "icon": "refresh"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "smsTable",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "configCode",
+        "fieldName": "配置编码",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "configName",
+        "fieldName": "配置名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "provider",
+        "fieldName": "厂商",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "signName",
+        "fieldName": "签名",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "sdkAppId",
+        "fieldName": "腾讯云 SmsSdkAppId",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "accessKeySecretMasked",
+        "fieldName": "Secret",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "slot",
+        "width": 180,
+        "slotKey": "status"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "method": "edit",
+            "eventType": "update",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "method": "delete",
+            "eventType": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "add",
+        "eventType": "save",
+        "label": "新增",
+        "intent": "primary",
+        "icon": "plus"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50]
+    }
+  },
+  "editForm": {
+    "ref": "smsEdit",
+    "layout": "vertical",
+    "eventList": [
+      {
+        "eventType": "load",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-config/getById",
+          "method": "GET"
+        }
+      },
+      {
+        "eventType": "submit-save",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-config/save",
+          "method": "POST"
+        }
+      },
+      {
+        "eventType": "submit-update",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-config/update",
+          "method": "POST"
+        }
+      }
+    ],
+    "fieldList": [
+      {
+        "fieldCode": "id",
+        "fieldName": "ID",
+        "fieldType": "text",
+        "hidden": true
+      },
+      {
+        "fieldCode": "configCode",
+        "fieldName": "配置编码",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "configName",
+        "fieldName": "配置名称",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "provider",
+        "fieldName": "厂商",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "阿里云",
+              "value": "ALIYUN"
+            },
+            {
+              "label": "腾讯云",
+              "value": "TENCENT"
+            }
+          ]
+        }
+      },
+      {
+        "fieldCode": "signName",
+        "fieldName": "短信签名",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "accessKeyId",
+        "fieldName": "AccessKeyId",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "accessKeySecret",
+        "fieldName": "Secret",
+        "description": "新增必填，修改时留空保留",
+        "fieldType": "password"
+      },
+      {
+        "fieldCode": "sdkAppId",
+        "fieldName": "腾讯云 SmsSdkAppId",
+        "fieldType": "text",
+        "dependencies": [
+          {
+            "ref": "showTencent",
+            "targetField": "sdkAppId"
+          },
+          {
+            "ref": "hideTencent",
+            "targetField": "sdkAppId"
+          }
+        ]
+      },
+      {
+        "fieldCode": "region",
+        "fieldName": "腾讯云地域",
+        "fieldType": "text",
+        "dependencies": [
+          {
+            "ref": "showTencent",
+            "targetField": "region"
+          },
+          {
+            "ref": "hideTencent",
+            "targetField": "region"
+          }
+        ]
+      },
+      {
+        "fieldCode": "endpoint",
+        "fieldName": "阿里云 Endpoint",
+        "fieldType": "text",
+        "dependencies": [
+          {
+            "ref": "showAliyun",
+            "targetField": "endpoint"
+          },
+          {
+            "ref": "hideAliyun",
+            "targetField": "endpoint"
+          }
+        ]
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "switch",
+        "required": true
+      },
+      {
+        "fieldCode": "remark",
+        "fieldName": "备注",
+        "fieldType": "textarea"
+      }
+    ]
+  }
+}

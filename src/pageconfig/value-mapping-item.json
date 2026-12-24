@@ -1,0 +1,74 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "valueMappingId",
+        "fieldName": "映射规则",
+        "description": "全部规则",
+        "fieldType": "select",
+        "required": false,
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": []
+        }
+      },
+      {
+        "fieldCode": "sourceValue",
+        "fieldName": "源值",
+        "description": "请输入源值",
+        "fieldType": "text",
+        "required": false
+      },
+      {
+        "fieldCode": "targetValue",
+        "fieldName": "目标值",
+        "description": "请输入目标值",
+        "fieldType": "text",
+        "required": false
+      }
+    ],
+    "buttonList": [
+      {"method": "search", "label": "查询", "eventType": "query", "intent": "primary", "icon": "search"},
+      {"method": "reset", "label": "重置", "eventType": "reset", "icon": "refresh"}
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "rowKey": "id",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "sourceToTarget",
+        "fieldName": "源值 → 目标值",
+        "fieldType": "slot",
+        "slotKey": "sourceToTarget",
+        "width": 300
+      },
+      {"fieldCode": "sort", "fieldName": "排序", "fieldType": "text", "width": 86, "align": "left"},
+      {
+        "fieldCode": "updatedAt",
+        "fieldName": "更新时间",
+        "fieldType": "slot",
+        "slotKey": "updatedAt",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "left",
+        "fieldType": "operation",
+        "width": 139,
+        "buttonList": [
+          {"method": "edit", "label": "编辑", "eventType": "update", "intent": "primary"},
+          {"method": "delete", "label": "删除", "eventType": "delete", "intent": "danger"}
+        ]
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50, 100]
+    }
+  }
+}

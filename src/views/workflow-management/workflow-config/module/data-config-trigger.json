@@ -1,0 +1,138 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-trigger/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-trigger/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-trigger/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "fieldType": "text",
+      "hidden": true
+    },
+    {
+      "fieldCode": "workflowId",
+      "fieldName": "工作流ID",
+      "description": "请输入工作流ID",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "triggerType",
+      "fieldName": "触发类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "workflowTriggerType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "startModelCode",
+      "fieldName": "开始节点模型",
+      "description": "由开始节点自动带出",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "businessKeyCode",
+      "fieldName": "业务标识字段",
+      "description": "请选择业务标识字段",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "businessKeyName",
+      "fieldName": "业务标识名称",
+      "description": "由业务标识字段自动带出",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "businessKeyExpr",
+      "fieldName": "业务标识表达式",
+      "description": "由业务标识字段自动带出",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "businessObjectNameCode",
+      "fieldName": "业务对象名称字段",
+      "description": "请选择业务对象名称字段",
+      "fieldType": "text",
+      "required": false
+    },
+    {
+      "fieldCode": "businessObjectName",
+      "fieldName": "业务对象名称",
+      "description": "由业务对象名称字段自动带出",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "businessObjectNameExpr",
+      "fieldName": "业务对象名称表达式",
+      "description": "由业务对象名称字段自动带出",
+      "fieldType": "text",
+      "hidden": true,
+      "required": false
+    },
+    {
+      "fieldCode": "matchCondition",
+      "fieldName": "匹配条件",
+      "description": "请输入匹配条件",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "priority",
+      "fieldName": "优先级",
+      "description": "请输入优先级",
+      "fieldType": "number",
+      "required": true
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

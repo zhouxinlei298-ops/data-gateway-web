@@ -1,0 +1,162 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "sourceModelCode",
+        "fieldName": "模型",
+        "description": "请选择模型",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/model/filterList",
+            "parameter": {
+              "status": true
+            },
+            "method": "POST"
+          },
+          "convert": "{\"key\":\"code\",\"label\":\"name\",\"value\":\"code\"}"
+        }
+      },
+      {
+        "fieldCode": "taskName",
+        "fieldName": "任务名称",
+        "description": "请输入任务名称",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "taskId",
+        "fieldName": "任务ID",
+        "fieldType": "text",
+        "width": 200,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "taskName",
+        "fieldName": "任务名称",
+        "fieldType": "text",
+        "width": 250,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "ApplicationTracer",
+        "fieldName": "应用链路",
+        "align": "left",
+        "fieldType": "slot",
+        "width": 300,
+        "slotKey": "applicationTracer"
+      },
+      {
+        "fieldCode": "transformChain",
+        "fieldName": "转换配置",
+        "align": "left",
+        "fieldType": "slot",
+        "width": 150,
+        "slotKey": "transformChain"
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 80,
+        "activeField": "status"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "view",
+            "method": "view",
+            "label": "查看"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "upload",
+        "label": "任务导入",
+        "icon": "upload",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "export",
+        "label": "任务导出",
+        "icon": "download",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "refreshCache",
+        "label": "刷新缓存",
+        "icon": "refresh",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

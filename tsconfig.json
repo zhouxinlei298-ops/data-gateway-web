@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "moduleResolution": "node",
+    "strict": true,
+    "jsx": "preserve",
+    "allowJs": true,
+    "sourceMap": true,
+    "noImplicitAny": false,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+      "antdv-next/locale": [
+        "node_modules/antdv-next/dist/locale/index.d.ts"
+      ],
+      "antdv-next/locale/*": [
+        "node_modules/antdv-next/dist/locale/*.d.ts"
+      ]
+    },
+    "lib": [
+      "es2020",
+      "dom"
+    ]
+  },
+  "include": [
+    "src/**/*",
+    "src/**/*.vue",
+    "src/types/auto-imports.d.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

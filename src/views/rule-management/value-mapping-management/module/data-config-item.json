@@ -1,0 +1,68 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/value-mapping-item/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/value-mapping-item/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/value-mapping-item/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "valueMappingId",
+      "fieldName": "所属规则ID",
+      "description": "",
+      "fieldType": "text",
+      "required": true,
+      "hidden": true
+    },
+    {
+      "fieldCode": "sourceValue",
+      "fieldName": "源值",
+      "description": "请输入源值",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "targetValue",
+      "fieldName": "目标值",
+      "description": "请输入目标值",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "sort",
+      "fieldName": "排序",
+      "description": "请输入排序",
+      "fieldType": "number",
+      "required": false
+    }
+  ]
+}

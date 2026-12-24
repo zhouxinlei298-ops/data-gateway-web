@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- ===== 数据网关 FAVICON：映射引擎本体（logo 的 16px 可读简化版） =====
+       六边形引擎（左亮右深=清洗流向）+ 白色数据晶核 + 青色在线点；
+       汇入/分发线在小尺寸下不可读，favicon 不携带，引擎本体即品牌。 -->
+  <defs>
+    <linearGradient id="dgFav" x1="6" y1="24" x2="42" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4d9dff"/>
+      <stop offset="1" stop-color="#0b46c4"/>
+    </linearGradient>
+  </defs>
+  <!-- 六边形引擎（与 logo 同构，满幅铺排保住 16px 存在感） -->
+  <path d="M24 3 42.2 13.5 V34.5 L24 45 5.8 34.5 V13.5 Z" fill="url(#dgFav)"/>
+  <!-- 数据晶核：加大的白菱形（16px 下仍可读） -->
+  <path d="M24 15.5 29.5 24 24 32.5 18.5 24 Z" fill="#ffffff"/>
+  <path d="M24 19.4 26.9 24 24 28.6 21.1 24 Z" fill="#4d9dff"/>
+  <!-- 青色在线点（品牌回声） -->
+  <circle cx="38.5" cy="10.5" r="4.2" fill="#36cfc9"/>
+</svg>

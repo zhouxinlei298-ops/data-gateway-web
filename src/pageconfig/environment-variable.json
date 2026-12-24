@@ -1,0 +1,114 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "variableKey",
+        "fieldName": "变量键名",
+        "description": "请输入变量键名",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "variableName",
+        "fieldName": "变量名称",
+        "description": "请输入变量名称",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "variableKey",
+        "fieldName": "变量键名",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "variableName",
+        "fieldName": "变量名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "variableValue",
+        "fieldName": "变量固定值",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "valueTypeName",
+        "fieldName": "变量值类型",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "requiredName",
+        "fieldName": "必填项",
+        "fieldType": "text",
+        "align": "center",
+        "width": 100
+      },
+      {
+        "fieldCode": "version",
+        "fieldName": "版本号",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

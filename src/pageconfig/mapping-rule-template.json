@@ -1,0 +1,132 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "ruleType",
+        "fieldName": "规则类型",
+        "description": "请选择规则类型",
+        "fieldType": "select",
+        "datasource": {
+          "data": [],
+          "type": "local"
+        }
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "data": [
+            {
+              "key": "1",
+              "label": "启用",
+              "value": true
+            },
+            {
+              "key": "0",
+              "label": "禁用",
+              "value": false
+            }
+          ],
+          "type": "local"
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "templateCode",
+        "fieldName": "模板编码",
+        "fieldType": "text",
+        "width": 220,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "templateName",
+        "fieldName": "模板名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "ruleTypeName",
+        "fieldName": "规则类型",
+        "fieldType": "text",
+        "width": 120,
+        "align": "center"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "slot",
+        "slotKey": "status",
+        "width": 110,
+        "align": "center"
+      },
+      {
+        "fieldCode": "sort",
+        "fieldName": "排序",
+        "fieldType": "text",
+        "width": 80,
+        "align": "center"
+      },
+      {
+        "fieldCode": "remark",
+        "fieldName": "备注",
+        "fieldType": "text",
+        "width": 240,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 160,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "custom",
+            "method": "detail",
+            "label": "详情",
+            "intent": "primary"
+          },
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ]
+  }
+}

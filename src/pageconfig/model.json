@@ -1,0 +1,164 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "code",
+        "fieldName": "模型编码",
+        "description": "请输入模型编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "type",
+        "fieldName": "模型类型",
+        "description": "请选择模型类型",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/dict/listByDataTypes",
+            "parameter": {
+              "dataType": "applicationType"
+            },
+            "method": "POST"
+          },
+          "props": {
+            "batch": true
+          }
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "typeName",
+        "fieldName": "模型类型",
+        "fieldType": "text",
+        "width": 150,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "tenantScopeOperation",
+        "fieldName": "租户范围",
+        "fieldType": "operation",
+        "width": 90,
+        "buttonList": [
+          {
+            "eventType": "view",
+            "method": "viewTenantScope",
+            "label": "查看范围",
+            "intent": "primary"
+          }
+        ]
+      },
+      {
+        "fieldCode": "code",
+        "fieldName": "模型编码",
+        "fieldType": "text",
+        "width": 200
+      },
+      {
+        "fieldCode": "name",
+        "fieldName": "模型名称",
+        "fieldType": "text",
+        "width": 200,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "version",
+        "fieldName": "版本号",
+        "align": "left",
+        "fieldType": "text",
+        "width": 80
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 80,
+        "activeField": "status"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "upload",
+        "label": "模型导入",
+        "icon": "upload",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "export",
+        "label": "模型导出",
+        "icon": "download",
+        "intent": "primary"
+      },
+      {
+        "eventType": "save",
+        "method": "refreshCache",
+        "label": "刷新缓存",
+        "icon": "refresh",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [5, 10, 20, 30]
+    }
+  }
+}

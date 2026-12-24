@@ -1,0 +1,254 @@
+{
+  "queryForm": {
+    "ref": "smsQuery",
+    "fieldList": [
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户",
+        "fieldType": "select",
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/tenant/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"tenantId\", \"label\": \"name\", \"value\": \"tenantId\"}"
+        }
+      },
+      {
+        "fieldCode": "smsConfigId",
+        "fieldName": "短信配置",
+        "fieldType": "select",
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/sms-config/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"id\", \"label\": \"configName\", \"value\": \"id\"}"
+        }
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "启用",
+              "value": "true"
+            },
+            {
+              "label": "禁用",
+              "value": "false"
+            }
+          ]
+        }
+      },
+      {
+        "fieldCode": "isDefault",
+        "fieldName": "默认配置",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "是",
+              "value": "true"
+            },
+            {
+              "label": "否",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "search",
+        "eventType": "query",
+        "label": "查询",
+        "intent": "primary",
+        "icon": "search"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "label": "重置",
+        "icon": "refresh"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "smsTable",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户ID",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "tenantName",
+        "fieldName": "租户名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "smsConfigName",
+        "fieldName": "短信配置名称",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "isDefault",
+        "fieldName": "默认配置",
+        "fieldType": "slot",
+        "width": 180,
+        "slotKey": "isDefault"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "slot",
+        "width": 180,
+        "slotKey": "status"
+      },
+      {
+        "fieldCode": "mountedAt",
+        "fieldName": "挂载时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "method": "edit",
+            "eventType": "update",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "method": "delete",
+            "eventType": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "add",
+        "eventType": "save",
+        "label": "新增",
+        "intent": "primary",
+        "icon": "plus"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50]
+    }
+  },
+  "editForm": {
+    "ref": "smsEdit",
+    "layout": "vertical",
+    "eventList": [
+      {
+        "eventType": "load",
+        "type": "http",
+        "config": {
+          "url": "/admin/tenant-sms-config/getById",
+          "method": "GET"
+        }
+      },
+      {
+        "eventType": "submit-save",
+        "type": "http",
+        "config": {
+          "url": "/admin/tenant-sms-config/save",
+          "method": "POST"
+        }
+      },
+      {
+        "eventType": "submit-update",
+        "type": "http",
+        "config": {
+          "url": "/admin/tenant-sms-config/update",
+          "method": "POST"
+        }
+      }
+    ],
+    "fieldList": [
+      {
+        "fieldCode": "id",
+        "fieldName": "ID",
+        "fieldType": "text",
+        "hidden": true
+      },
+      {
+        "fieldCode": "tenantId",
+        "fieldName": "租户",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/tenant/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"tenantId\", \"label\": \"name\", \"value\": \"tenantId\"}"
+        },
+        "dependencies": [
+          {
+            "ref": "tenantLocked"
+          }
+        ]
+      },
+      {
+        "fieldCode": "smsConfigId",
+        "fieldName": "短信配置",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/sms-config/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"id\", \"label\": \"configName\", \"value\": \"id\"}"
+        }
+      },
+      {
+        "fieldCode": "isDefault",
+        "fieldName": "默认配置",
+        "fieldType": "switch",
+        "required": true
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "switch",
+        "required": true
+      }
+    ]
+  }
+}

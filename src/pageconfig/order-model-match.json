@@ -1,0 +1,151 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "modelCode",
+        "fieldName": "模型编码",
+        "description": "请输入模型编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "modelName",
+        "fieldName": "模型名称",
+        "description": "请输入模型名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "orderField",
+        "fieldName": "订单字段",
+        "description": "请输入订单字段",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "data": [
+            {
+              "key": "1",
+              "label": "启用",
+              "value": true
+            },
+            {
+              "key": "0",
+              "label": "禁用",
+              "value": false
+            }
+          ],
+          "type": "local"
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "modelCode",
+        "fieldName": "模型编码",
+        "fieldType": "text",
+        "width": 150,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "modelName",
+        "fieldName": "模型名称",
+        "fieldType": "text",
+        "width": 220,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "orderField",
+        "fieldName": "订单字段",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "orderFieldName",
+        "fieldName": "订单字段名称",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 80,
+        "activeField": "status"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

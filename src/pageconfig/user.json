@@ -1,0 +1,163 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "userType",
+        "fieldName": "用户类型",
+        "description": "请选择用户类型",
+        "fieldType": "select",
+        "datasource": {
+          "multiple": false,
+          "type": "http",
+          "config": {
+            "url": "/admin/dict/listByDataTypes",
+            "parameter": {
+              "dataType": "userType"
+            },
+            "method": "POST"
+          },
+          "props": {
+            "batch": true
+          }
+        }
+      },
+      {
+        "fieldCode": "username",
+        "fieldName": "账号",
+        "description": "请输入账号",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "name",
+        "fieldName": "姓名",
+        "description": "请输入姓名",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "rbacModel",
+        "fieldName": "权限模型",
+        "fieldType": "text",
+        "width": 100
+      },
+      {
+        "fieldCode": "userTypeName",
+        "fieldName": "用户类型",
+        "fieldType": "text",
+        "width": 100
+      },
+      {
+        "fieldCode": "username",
+        "fieldName": "账号",
+        "fieldType": "text",
+        "fixed": "left",
+        "width": 130
+      },
+      {
+        "fieldCode": "name",
+        "fieldName": "姓名",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "phoneNumber",
+        "fieldName": "手机号",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "gender",
+        "fieldName": "性别",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "statusName",
+        "fieldName": "状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 80,
+        "activeField": "status"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "fixed": "right",
+        "width": 260,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "custom",
+            "method": "resetPassword",
+            "label": "密码重置",
+            "intent": "normal"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          },
+          {
+            "eventType": "delete",
+            "method": "deletePhysical",
+            "label": "物理删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

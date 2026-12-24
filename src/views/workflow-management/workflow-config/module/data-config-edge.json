@@ -1,0 +1,71 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-edge/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-edge/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/workflow-edge/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "fieldType": "text",
+      "hidden": true
+    },
+    {
+      "fieldCode": "workflowId",
+      "fieldName": "工作流ID",
+      "description": "请输入工作流ID",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "fromNodeKey",
+      "fieldName": "起始节点",
+      "description": "请输入起始节点编码",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "toNodeKey",
+      "fieldName": "目标节点",
+      "description": "请输入目标节点编码",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "conditionExpr",
+      "fieldName": "条件表达式",
+      "description": "请输入条件表达式",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

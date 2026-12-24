@@ -1,0 +1,103 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/dict/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/dict/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/dict/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "dataType",
+      "fieldName": "字典类别",
+      "description": "请输入字典类别",
+      "fieldType": "text",
+      "required": true,
+      "hidden": true
+    },
+    {
+      "fieldCode": "dataCode",
+      "fieldName": "数据编码",
+      "description": "请输入数据编码",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "dataName",
+      "fieldName": "数据名称",
+      "description": "请输入数据名称",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "dataValue",
+      "fieldName": "数据值",
+      "description": "请输入数据值",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "dataTags",
+      "fieldName": "数据标签",
+      "description": "请输入数据标签",
+      "fieldType": "text",
+      "required": false
+    },
+    {
+      "fieldCode": "universalStandardCode",
+      "fieldName": "通用标准代码",
+      "description": "请输入通用标准代码",
+      "fieldType": "text",
+      "required": false
+    },
+    {
+      "fieldCode": "sort",
+      "fieldName": "排序",
+      "description": "请选择排序",
+      "fieldType": "number",
+      "required": false
+    },
+    {
+      "fieldCode": "remark",
+      "fieldName": "描述",
+      "description": "请输入描述",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

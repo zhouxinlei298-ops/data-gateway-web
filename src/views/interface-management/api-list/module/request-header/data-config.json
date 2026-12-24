@@ -1,0 +1,138 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/api-header/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/api-header/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/api-header/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "apiId",
+      "fieldName": "关联接口 ID",
+      "description": "",
+      "fieldType": "text",
+      "required": true,
+      "hidden": true
+    },
+    {
+      "fieldCode": "apiName",
+      "fieldName": "接口名称",
+      "description": "",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false,
+      "disabled": true
+    },
+    {
+      "fieldCode": "headerKey",
+      "fieldName": "Header键名",
+      "description": "请输入Header键名",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false
+    },
+    {
+      "fieldCode": "headerName",
+      "fieldName": "Header名称",
+      "description": "请输入Header名称",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false
+    },
+    {
+      "fieldCode": "valueType",
+      "fieldName": "Header值类型",
+      "description": "请选择Header值类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "fieldValueType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "headerValue",
+      "fieldName": "Header固定值",
+      "description": "请输入Header固定值",
+      "fieldType": "text",
+      "required": false,
+      "hidden": false
+    },
+    {
+      "fieldCode": "generatorExpr",
+      "fieldName": "动态生成表达式",
+      "description": "请输入动态生成表达式",
+      "fieldType": "text",
+      "required": false,
+      "hidden": false
+    },
+    {
+      "fieldCode": "version",
+      "fieldName": "版本号",
+      "description": "",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false
+    },
+    {
+      "fieldCode": "description",
+      "fieldName": "描述",
+      "description": "请输入描述",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "required",
+      "fieldName": "是否必填",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

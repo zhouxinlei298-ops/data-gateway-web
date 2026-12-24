@@ -1,0 +1,83 @@
+{
+  "ref": "tenantEditForm",
+  "layout": "inline",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/tenant/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/tenant/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/tenant/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "tenantId",
+      "fieldName": "租户id",
+      "description": "请输入租户id",
+      "fieldType": "text",
+      "required": true,
+      "dependencies": [{ "ref": "tenantIdEnabled" }, { "ref": "tenantIdDisabled" }]
+    },
+    {
+      "fieldCode": "name",
+      "fieldName": "租户名称",
+      "description": "请输入名称",
+      "fieldType": "text",
+      "required": true
+    },
+    {
+      "fieldCode": "contact",
+      "fieldName": "联系人",
+      "description": "请输入联系人",
+      "fieldType": "text",
+      "required": false
+    },
+    {
+      "fieldCode": "phoneNumber",
+      "fieldName": "手机号",
+      "description": "请输入手机号",
+      "fieldType": "text",
+      "required": false
+    },
+    {
+      "fieldCode": "expirationDateTime",
+      "fieldName": "过期时间",
+      "description": "请输入过期时间",
+      "fieldType": "date_time_select",
+      "required": false
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}

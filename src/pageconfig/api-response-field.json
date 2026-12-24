@@ -1,0 +1,123 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "fieldCode",
+        "fieldName": "字段编码",
+        "description": "请输入字段编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "fieldName",
+        "fieldName": "字段名称",
+        "description": "请输入字段名称",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "fieldCode",
+        "fieldName": "字段编码",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "fieldName",
+        "fieldName": "字段名称",
+        "fieldType": "text",
+        "width": 180,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "fieldType",
+        "fieldName": "字段类型",
+        "fieldType": "text",
+        "width": 150
+      },
+      {
+        "fieldCode": "fieldPath",
+        "fieldName": "字段路径",
+        "fieldType": "text",
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "requiredName",
+        "fieldName": "必填项",
+        "fieldType": "text",
+        "align": "center",
+        "width": 100
+      },
+      {
+        "fieldCode": "defaultValue",
+        "fieldName": "默认值",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建",
+        "icon": "plus",
+        "intent": "primary"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

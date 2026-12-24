@@ -1,0 +1,143 @@
+{
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "orderNo",
+        "fieldName": "订单号",
+        "description": "请输入订单号",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "orderName",
+        "fieldName": "订单名称",
+        "description": "请输入订单名称",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "orderStatus",
+        "fieldName": "订单状态",
+        "description": "请选择订单状态",
+        "fieldType": "select",
+        "datasource": {
+          "data": [
+            {
+              "key": "0",
+              "label": "未完成",
+              "value": "false"
+            },
+            {
+              "key": "1",
+              "label": "已完成",
+              "value": "true"
+            }
+          ],
+          "type": "local"
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "orderNo",
+        "fieldName": "订单号",
+        "fieldType": "text",
+        "width": 230,
+        "fixed": "left",
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "orderName",
+        "fieldName": "订单名称",
+        "fieldType": "text",
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "workflowName",
+        "fieldName": "工作流名称",
+        "align": "left",
+        "fieldType": "text",
+        "width": 160,
+        "tooltip": {
+          "position": "top"
+        }
+      },
+      {
+        "fieldCode": "orderStatusName",
+        "fieldName": "订单状态",
+        "align": "center",
+        "fieldType": "status",
+        "width": 100,
+        "activeField": "orderStatus"
+      },
+      {
+        "fieldCode": "createdAt",
+        "fieldName": "创建时间",
+        "fieldType": "text",
+        "width": 180
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 160,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "viewOrder",
+            "label": "查看订单",
+            "intent": "primary"
+          },
+          {
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "delete",
+        "method": "clearOrderInstance",
+        "label": "清理订单实例",
+        "icon": "delete",
+        "intent": "danger"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+}

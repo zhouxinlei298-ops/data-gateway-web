@@ -1,0 +1,104 @@
+{
+  "requestTableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "fieldMapping",
+        "fieldName": "字段映射",
+        "align": "left",
+        "fieldType": "slot",
+        "width": 360,
+        "fixed": "left",
+        "slotKey": "fieldMapping"
+      },
+      {
+        "fieldCode": "mappingModeName",
+        "fieldName": "映射模式",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "composeDescription",
+        "fieldName": "映射配置",
+        "fieldType": "text",
+        "tooltip": true
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 150,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "intent": "danger",
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除"
+          }
+        ]
+      }
+    ],
+    "buttonList": [],
+    "pagination": null
+  },
+  "responseTableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "fieldMapping",
+        "fieldName": "字段映射",
+        "align": "left",
+        "fieldType": "slot",
+        "width": 360,
+        "fixed": "left",
+        "slotKey": "fieldMapping"
+      },
+      {
+        "fieldCode": "mappingModeName",
+        "fieldName": "映射模式",
+        "fieldType": "text",
+        "width": 120
+      },
+      {
+        "fieldCode": "composeDescription",
+        "fieldName": "映射配置",
+        "fieldType": "text",
+        "tooltip": true
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "align": "center",
+        "fieldType": "operation",
+        "width": 120,
+        "fixed": "right",
+        "buttonList": [
+          {
+            "eventType": "update",
+            "method": "edit",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "intent": "danger",
+            "eventType": "delete",
+            "method": "delete",
+            "label": "删除"
+          }
+        ]
+      }
+    ],
+    "buttonList": [],
+    "pagination": null
+  }
+}

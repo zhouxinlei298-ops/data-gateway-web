@@ -1,0 +1,240 @@
+{
+  "queryForm": {
+    "ref": "smsQuery",
+    "fieldList": [
+      {
+        "fieldCode": "smsConfigId",
+        "fieldName": "短信配置",
+        "fieldType": "select",
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/sms-config/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"id\", \"label\": \"configName\", \"value\": \"id\"}"
+        }
+      },
+      {
+        "fieldCode": "templateCode",
+        "fieldName": "业务编码",
+        "fieldType": "text"
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "select",
+        "datasource": {
+          "type": "local",
+          "multiple": false,
+          "data": [
+            {
+              "label": "启用",
+              "value": "true"
+            },
+            {
+              "label": "禁用",
+              "value": "false"
+            }
+          ]
+        }
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "search",
+        "eventType": "query",
+        "label": "查询",
+        "intent": "primary",
+        "icon": "search"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "label": "重置",
+        "icon": "refresh"
+      }
+    ]
+  },
+  "tableConfig": {
+    "ref": "smsTable",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "templateCode",
+        "fieldName": "业务编码",
+        "fieldType": "text",
+        "width": 140,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "templateName",
+        "fieldName": "模板名称",
+        "fieldType": "slot",
+        "slotKey": "templateName",
+        "width": 180,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "providerTemplateId",
+        "fieldName": "厂商模板ID",
+        "fieldType": "text",
+        "width": 150,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "contentTemplate",
+        "fieldName": "内容模板",
+        "fieldType": "text",
+        "width": 320,
+        "tooltip": true
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "slot",
+        "width": 80,
+        "slotKey": "status"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "fieldType": "operation",
+        "width": 150,
+        "buttonList": [
+          {
+            "method": "preview",
+            "eventType": "view",
+            "label": "预览",
+            "intent": "primary"
+          },
+          {
+            "method": "edit",
+            "eventType": "update",
+            "label": "编辑",
+            "intent": "primary"
+          },
+          {
+            "method": "delete",
+            "eventType": "delete",
+            "label": "删除",
+            "intent": "danger"
+          }
+        ]
+      }
+    ],
+    "buttonList": [
+      {
+        "method": "add",
+        "eventType": "save",
+        "label": "新增",
+        "intent": "primary",
+        "icon": "plus"
+      }
+    ],
+    "pagination": {
+      "total": "total",
+      "range": [10, 20, 50]
+    }
+  },
+  "editForm": {
+    "ref": "smsEdit",
+    "layout": "vertical",
+    "eventList": [
+      {
+        "eventType": "load",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-template/getById",
+          "method": "GET"
+        }
+      },
+      {
+        "eventType": "submit-save",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-template/save",
+          "method": "POST"
+        }
+      },
+      {
+        "eventType": "submit-update",
+        "type": "http",
+        "config": {
+          "url": "/admin/sms-template/update",
+          "method": "POST"
+        }
+      }
+    ],
+    "fieldList": [
+      {
+        "fieldCode": "id",
+        "fieldName": "ID",
+        "fieldType": "text",
+        "hidden": true
+      },
+      {
+        "fieldCode": "smsConfigId",
+        "fieldName": "短信配置",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/sms-config/list",
+            "method": "POST",
+            "parameter": {}
+          },
+          "convert": "{\"key\": \"id\", \"label\": \"configName\", \"value\": \"id\"}"
+        }
+      },
+      {
+        "fieldCode": "templateCode",
+        "fieldName": "业务编码",
+        "fieldType": "select",
+        "required": true,
+        "datasource": {
+          "type": "http",
+          "multiple": false,
+          "config": {
+            "url": "/admin/sms-template/business-codes",
+            "method": "GET"
+          },
+          "convert": "{\"key\": \"value\", \"label\": \"label\", \"value\": \"value\"}"
+        }
+      },
+      {
+        "fieldCode": "templateName",
+        "fieldName": "模板名称",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "providerTemplateId",
+        "fieldName": "厂商模板ID",
+        "fieldType": "text",
+        "required": true
+      },
+      {
+        "fieldCode": "contentTemplate",
+        "fieldName": "内容模板",
+        "fieldType": "textarea",
+        "required": true
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "启用",
+        "fieldType": "switch",
+        "required": true
+      },
+      {
+        "fieldCode": "remark",
+        "fieldName": "备注",
+        "fieldType": "textarea"
+      }
+    ]
+  }
+}

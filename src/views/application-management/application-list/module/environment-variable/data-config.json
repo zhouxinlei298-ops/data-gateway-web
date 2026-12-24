@@ -1,0 +1,129 @@
+{
+  "ref": "editForm",
+  "eventList": [
+    {
+      "eventType": "load",
+      "type": "http",
+      "config": {
+        "url": "/admin/environment-variable/getById",
+        "method": "GET"
+      }
+    },
+    {
+      "eventType": "submit-save",
+      "type": "http",
+      "config": {
+        "url": "/admin/environment-variable/save",
+        "method": "POST"
+      }
+    },
+    {
+      "eventType": "submit-update",
+      "type": "http",
+      "config": {
+        "url": "/admin/environment-variable/update",
+        "method": "POST"
+      }
+    }
+  ],
+  "fieldList": [
+    {
+      "fieldCode": "id",
+      "fieldName": "主键",
+      "description": "",
+      "fieldType": "text",
+      "required": false,
+      "hidden": true
+    },
+    {
+      "fieldCode": "appId",
+      "fieldName": "关联APP ID",
+      "description": "",
+      "fieldType": "text",
+      "required": true,
+      "hidden": true
+    },
+    {
+      "fieldCode": "variableKey",
+      "fieldName": "变量键名",
+      "description": "请输入变量键名",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false
+    },
+    {
+      "fieldCode": "variableName",
+      "fieldName": "变量名称",
+      "description": "请输入变量名称",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false
+    },
+    {
+      "fieldCode": "valueType",
+      "fieldName": "变量值类型",
+      "description": "请选择变量值类型",
+      "fieldType": "select",
+      "required": true,
+      "datasource": {
+        "multiple": false,
+        "type": "http",
+        "config": {
+          "url": "/admin/dict/listByDataTypes",
+          "parameter": {
+            "dataType": "fieldValueType"
+          },
+          "method": "POST"
+        },
+        "props": {
+          "batch": true
+        }
+      }
+    },
+    {
+      "fieldCode": "variableValue",
+      "fieldName": "变量固定值",
+      "description": "请输入变量固定值",
+      "fieldType": "text",
+      "required": false,
+      "hidden": false
+    },
+    {
+      "fieldCode": "generatorExpr",
+      "fieldName": "动态生成表达式",
+      "description": "请输入动态生成表达式",
+      "fieldType": "text",
+      "required": false,
+      "hidden": false
+    },
+    {
+      "fieldCode": "version",
+      "fieldName": "版本号",
+      "description": "",
+      "fieldType": "text",
+      "required": true,
+      "hidden": false
+    },
+    {
+      "fieldCode": "description",
+      "fieldName": "描述",
+      "description": "请输入描述",
+      "fieldType": "textarea",
+      "required": false
+    },
+    {
+      "fieldCode": "required",
+      "fieldName": "是否必填",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    },
+    {
+      "fieldCode": "status",
+      "fieldName": "状态",
+      "description": "",
+      "fieldType": "switch",
+      "required": true
+    }
+  ]
+}
