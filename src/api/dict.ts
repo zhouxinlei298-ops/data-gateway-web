@@ -25,6 +25,7 @@ const api = {
   listByDataTypes: '/admin/dict/listByDataTypes',
   deleteDict: '/admin/dict/delete',
   batchSaveDict: '/admin/dict/batch-save',
+  refreshCache: '/admin/dict/refreshCache',
 };
 
 /** 字典项分页查询（服务端分页 + 服务端筛选） */
@@ -100,4 +101,8 @@ export interface DictSaveItem {
 
 export function batchSaveDict(param: { dataType: string; dictList: DictSaveItem[] }) {
   return httpClient.post<boolean>({ url: api.batchSaveDict, data: param });
+}
+
+export function refreshCache() {
+  return httpClient.post<boolean>({ url: api.refreshCache });
 }

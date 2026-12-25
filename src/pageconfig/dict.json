@@ -73,7 +73,8 @@
       }
     ],
     "buttonList": [
-      {"method": "add", "label": "新建字典项", "eventType": "save", "intent": "primary", "icon": "plus"}
+      {"method": "add", "label": "新建字典项", "eventType": "save", "intent": "primary", "icon": "plus"},
+      {"eventType": "save", "method": "refreshCache", "label": "刷新缓存", "icon": "reload", "intent": "primary"}
     ],
     "pagination": {
       "total": "total",

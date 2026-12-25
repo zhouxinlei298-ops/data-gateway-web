@@ -70,7 +70,7 @@
   import type { FormRecord, TableRecord } from '@/types';
   import type { PageParam } from '@/types/global';
   import jsonConfig from '@/pageconfig/dict.json';
-  import { deleteDict, dictCategoryList, pageDict } from '@/api/dict';
+    import { deleteDict, dictCategoryList, pageDict, refreshCache } from '@/api/dict';
   import dictEditConfig from './module/data-config.json';
   import BatchDictEditModal from './module/BatchDictEditModal.vue';
   import CategoryManagerDrawer from './module/CategoryManagerDrawer.vue';
@@ -226,12 +226,26 @@
     editFormVisible.value = true;
   };
 
+  const handleRefreshCache = async () => {
+    const loadingMsg = Message.loading({ content: '正在刷新缓存，请稍候...', duration: 0 });
+    try {
+      await refreshCache();
+      Message.success('缓存刷新成功');
+      await refreshAfterMutation();
+    } catch {
+      Message.error('缓存刷新失败');
+    } finally {
+      loadingMsg();
+    }
+  };
+
   const handleTableEvent = useEventHandle({
     add: addData,
     delete: deleteData,
     edit: editData,
     success: refreshAfterMutation,
     search: getDictList,
+    refreshCache: handleRefreshCache,
     afterClose: () => {
       editFormVisible.value = false;
       editParam.value = {};
