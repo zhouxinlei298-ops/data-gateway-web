@@ -19,8 +19,8 @@
     <ApiDetailModal :data="detailParam" :open="detailFormVisible" @event="handleEvent" />
     <ImportWizard
       v-model:visible="importVisible"
-      title="导入接口配置"
-      entity-label="接口"
+      title="导入资源配置"
+      entity-label="数据资源"
       action="/api/admin/api/import"
       @success="fetchData"
     />
@@ -44,7 +44,7 @@
   import dataConfig from './module/data-config.json';
 
   const { loading, setLoading } = useLoading(true);
-  const editFormTitle = ref('新建接口');
+  const editFormTitle = ref('新建资源');
   const editFormVisible = ref(false);
   const detailFormVisible = ref(false);
   const importVisible = ref(false);
@@ -72,7 +72,7 @@
   });
 
   const addData = () => {
-    editFormTitle.value = '新建接口';
+    editFormTitle.value = '新建资源';
     editFormVisible.value = true;
     editParam.value = generateApiInitFormModel();
   };

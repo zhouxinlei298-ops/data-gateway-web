@@ -21,7 +21,7 @@
             <span class="task-instance-executor__info-value">{{ formModel.taskName || '-' }}</span>
           </div>
           <div class="task-instance-executor__info-item">
-            <span class="task-instance-executor__info-label">RPC类型</span>
+            <span class="task-instance-executor__info-label">资源形式</span>
             <span class="task-instance-executor__info-value">
               <SpATag color="magenta">{{ formModel.rpcType }}</SpATag>
             </span>

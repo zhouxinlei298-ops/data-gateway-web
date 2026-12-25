@@ -37,7 +37,7 @@
     },
     {
       "fieldCode": "apiId",
-      "fieldName": "关联接口 ID",
+      "fieldName": "关联资源 ID",
       "description": "",
       "fieldType": "text",
       "required": true,
@@ -45,7 +45,7 @@
     },
     {
       "fieldCode": "apiName",
-      "fieldName": "接口名称",
+      "fieldName": "资源名称",
       "description": "",
       "fieldType": "text",
       "required": true,

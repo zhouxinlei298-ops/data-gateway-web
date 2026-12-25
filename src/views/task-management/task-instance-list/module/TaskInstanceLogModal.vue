@@ -21,7 +21,7 @@
           </header>
           <dl class="task-log-summary__grid">
             <div>
-              <dt>RPC 类型</dt>
+              <dt>资源形式</dt>
               <dd>{{ instance.rpcType || '-' }}</dd>
             </div>
             <div>

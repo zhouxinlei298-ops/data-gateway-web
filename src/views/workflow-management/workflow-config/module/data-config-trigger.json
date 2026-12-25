@@ -62,7 +62,7 @@
     },
     {
       "fieldCode": "startModelCode",
-      "fieldName": "开始节点模型",
+      "fieldName": "开始节点数据模型",
       "description": "由开始节点自动带出",
       "fieldType": "text",
       "hidden": true,

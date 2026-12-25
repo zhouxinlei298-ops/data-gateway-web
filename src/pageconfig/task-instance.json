@@ -96,7 +96,7 @@
       },
       {
         "fieldCode": "rpcType",
-        "fieldName": "RPC 类型",
+        "fieldName": "资源形式",
         "fieldType": "text",
         "width": 100
       },

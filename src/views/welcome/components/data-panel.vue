@@ -6,7 +6,7 @@
           <SpAAvatar :size="54" class="col-avatar">
             <SpSvgIcon name="workspace-model" :width="60" :height="60" />
           </SpAAvatar>
-          <SpAStatistic title="模型数量" :value="countData.apiModelCount" :value-from="0" animation>
+          <SpAStatistic title="数据模型数量" :value="countData.apiModelCount" :value-from="0" animation>
             <template #suffix>
               <span class="unit">个</span>
             </template>
@@ -30,9 +30,9 @@
           <SpAAvatar :size="54" class="col-avatar">
             <SpSvgIcon name="workspace-api" :width="60" :height="60" />
           </SpAAvatar>
-          <SpAStatistic title="接口数量" :value="countData.apiCount" :value-from="0" animation show-group-separator>
+          <SpAStatistic title="数据资源数量" :value="countData.apiCount" :value-from="0" animation show-group-separator>
             <template #suffix>
-              <span class="unit">个接口</span>
+              <span class="unit">个数据资源</span>
             </template>
           </SpAStatistic>
         </SpASpace>

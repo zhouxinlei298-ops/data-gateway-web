@@ -67,14 +67,14 @@
           <section v-else-if="item.key === 'models'" class="task-view__section">
             <dl class="task-view__grid">
               <div class="task-view__chain">
-                <dt>模型链路</dt>
+                <dt>数据模型链路</dt>
                 <dd>
                   <span class="task-view__chain-node" :title="task.sourceModelName || ''">
-                    <SpATag color="processing">{{ task.sourceModelName || '源模型未配置' }}</SpATag>
+                    <SpATag color="processing">{{ task.sourceModelName || '源数据模型未配置' }}</SpATag>
                   </span>
                   <SpIcon name="ArrowRightOutlined" class="task-view__chain-arrow" />
                   <span class="task-view__chain-node" :title="task.targetModelName || ''">
-                    <SpATag color="processing">{{ task.targetModelName || '目标模型未配置' }}</SpATag>
+                    <SpATag color="processing">{{ task.targetModelName || '目标数据模型未配置' }}</SpATag>
                   </span>
                 </dd>
               </div>
@@ -126,7 +126,7 @@
   const viewTabs = [
     { key: 'basic', label: '基本信息' },
     { key: 'apps', label: '应用链路' },
-    { key: 'models', label: '模型与转换' },
+    { key: 'models', label: '数据模型与转换' },
   ];
 
   const task = ref<Record<string, any>>({});

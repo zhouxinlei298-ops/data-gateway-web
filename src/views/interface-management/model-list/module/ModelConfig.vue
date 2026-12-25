@@ -10,7 +10,7 @@
     >
       <SpARow :gutter="16">
         <SpACol :span="12">
-          <SpAFormItem name="type" label="模型类型">
+          <SpAFormItem name="type" label="应用类型">
             <SpSelectDS v-model="formModel.type" :datasource="applicationTypeDataSource" />
           </SpAFormItem>
         </SpACol>

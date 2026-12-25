@@ -10,8 +10,8 @@
     >
       <SpARow :gutter="16" justify="start">
         <SpACol :span="12">
-          <SpAFormItem name="apiName" label="接口名称" required>
-            <SpAInput v-model:value="formModel.apiName" placeholder="请输入接口名称" disabled />
+          <SpAFormItem name="apiName" label="资源名称" required>
+            <SpAInput v-model:value="formModel.apiName" placeholder="请输入资源名称" disabled />
           </SpAFormItem>
         </SpACol>
         <SpACol :span="12">

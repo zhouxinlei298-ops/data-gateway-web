@@ -12,7 +12,7 @@
       },
       {
         "fieldCode": "modelName",
-        "fieldName": "接口名称",
+        "fieldName": "数据模型名称",
         "fieldType": "text",
         "width": 180,
         "tooltip": true

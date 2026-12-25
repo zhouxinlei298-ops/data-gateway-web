@@ -16,19 +16,19 @@
     <ModelDetailModal :data="detailParam" :open="detailFormVisible" @event="handleEvent" />
     <SpImportModal
       v-model:visible="importVisible"
-      title="导入模型配置"
+      title="导入数据模型配置"
       action="/api/admin/model/import"
       :extra-params="importData"
       @success="fetchData"
     >
       <template #extra-params>
-        <ImportModeField v-model="importData.importMode" entity-label="模型" />
+        <ImportModeField v-model="importData.importMode" entity-label="数据模型" />
         <div v-if="importData.importMode === 'FULL_COVER'" class="model-import-full-cover-confirm" role="alert">
           <p>
-            全量覆盖将删除全局模型目录中未出现在导入文件里的全部模型 （当前共
-            <b>{{ globalModelCount ?? '…' }}</b> 个）及其模型数据与租户范围，操作不可恢复。
+            全量覆盖将删除全局数据模型目录中未出现在导入文件里的全部数据模型 （当前共
+            <b>{{ globalModelCount ?? '…' }}</b> 个）及其数据元与租户范围，操作不可恢复。
           </p>
-          <p>模型为全局资源，删除影响所有租户；建议先导出备份，并确认导入文件完整。</p>
+          <p>数据模型为全局定义，删除影响所有租户；建议先导出备份，并确认导入文件完整。</p>
         </div>
       </template>
     </SpImportModal>
@@ -57,7 +57,7 @@
     y: (window.innerHeight * (100 - 55)) / 100,
   };
   const { loading, setLoading } = useLoading(false);
-  const editFormTitle = ref('新建模型');
+  const editFormTitle = ref('新建数据模型');
   const editFormVisible = ref(false);
   const detailFormVisible = ref(false);
   const importVisible = ref(false);
@@ -111,7 +111,7 @@
   fetchData();
 
   const addData = () => {
-    editFormTitle.value = '新建模型';
+    editFormTitle.value = '新建数据模型';
     editFormVisible.value = true;
   };
 

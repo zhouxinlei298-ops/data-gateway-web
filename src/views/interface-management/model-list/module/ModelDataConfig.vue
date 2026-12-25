@@ -92,7 +92,7 @@
   const queryParam = ref<any>({
     modelId: null,
   });
-  const editFormTitle = ref('新建模型数据');
+  const editFormTitle = ref('新建数据元');
   const editFormVisible = ref(false);
   const editFormConfig = ref();
   const editParam = ref<any>({});
@@ -182,7 +182,7 @@
     setLoading(false);
   };
   const addData = () => {
-    editFormTitle.value = '新建模型数据';
+    editFormTitle.value = '新建数据元';
     editParam.value = {
       modelId: modelData.value.id,
       modelName: modelData.value.name,
@@ -203,7 +203,7 @@
     }
   };
   const editData = (row: any) => {
-    editFormTitle.value = '修改模型数据';
+    editFormTitle.value = '修改数据元';
     editParam.value = { ...row };
     editParam.value.modelId = modelData.value.id;
     editParam.value.modelName = modelData.value.name;

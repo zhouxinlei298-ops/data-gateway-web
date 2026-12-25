@@ -3,7 +3,7 @@
     v-model:open="modalVisible"
     :width="modalWidth"
     title-align="start"
-    :title="'接口详情'"
+    :title="'数据资源详情'"
     :styles="{ body: { padding: '0' } }"
     cancel-text="关闭"
     :footer="readonlyModalFooter"
@@ -122,10 +122,10 @@
   const modalVisible = ref(props.open);
   const apiConfigTabActive = ref<string | number>('apiConfig');
   const apiDetailTabs = [
-    { key: 'apiConfig', label: '接口配置' },
-    { key: 'apiRequestFieldConfig', label: '请求字段' },
+    { key: 'apiConfig', label: '数据资源' },
+    { key: 'apiRequestFieldConfig', label: '资源入参字段' },
     { key: 'apiRequestHeaderConfig', label: '请求 Header' },
-    { key: 'apiResponseFieldConfig', label: '响应字段' },
+    { key: 'apiResponseFieldConfig', label: '资源出参字段' },
   ];
   const apiConfigVisible = ref(false);
   const apiRequestFieldConfigVisible = ref(false);
@@ -152,12 +152,12 @@
     {
       label: '字段数',
       value: fieldStats.value.total ?? '-',
-      hint: '请求字段总数',
+      hint: '资源入参字段总数',
     },
     {
       label: '必填数',
       value: fieldStats.value.required ?? '-',
-      hint: '请求字段中必填项数量',
+      hint: '资源入参字段中必填项数量',
     },
   ]);
 

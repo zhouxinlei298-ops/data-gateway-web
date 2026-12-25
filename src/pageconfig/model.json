@@ -10,8 +10,8 @@
       },
       {
         "fieldCode": "type",
-        "fieldName": "模型类型",
-        "description": "请选择模型类型",
+        "fieldName": "应用类型",
+        "description": "请选择应用类型",
         "fieldType": "select",
         "datasource": {
           "multiple": false,
@@ -51,7 +51,7 @@
     "fieldList": [
       {
         "fieldCode": "typeName",
-        "fieldName": "模型类型",
+        "fieldName": "应用类型",
         "fieldType": "text",
         "width": 150,
         "tooltip": true
@@ -137,14 +137,14 @@
       {
         "eventType": "save",
         "method": "upload",
-        "label": "模型导入",
+        "label": "数据模型导入",
         "icon": "upload",
         "intent": "primary"
       },
       {
         "eventType": "save",
         "method": "export",
-        "label": "模型导出",
+        "label": "数据模型导出",
         "icon": "download",
         "intent": "primary"
       },

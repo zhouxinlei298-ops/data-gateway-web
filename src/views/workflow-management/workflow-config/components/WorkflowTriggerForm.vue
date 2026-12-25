@@ -4,7 +4,7 @@
       <div class="workflow-trigger-panel__header">
         <div class="workflow-trigger-panel__heading">
           <div class="workflow-trigger-panel__title">触发规则</div>
-          <div class="workflow-trigger-panel__subtitle">工作流入口模型和业务标识识别规则</div>
+          <div class="workflow-trigger-panel__subtitle">工作流入口数据模型和业务标识识别规则</div>
         </div>
       </div>
       <SpAForm :model="triggerForm" layout="vertical" class="workflow-trigger-form">
@@ -16,15 +16,15 @@
           </SpACol>
           <SpACol :span="8">
             <SpAFormItem name="triggerType" label="触发类型" required>
-              <SpAInput value="模型" disabled />
+              <SpAInput value="数据模型" disabled />
             </SpAFormItem>
           </SpACol>
           <SpACol :span="8">
-            <SpAFormItem name="startModelCode" label="START 模型" required>
+            <SpAFormItem name="startModelCode" label="START 数据模型" required>
               <SpSelectDS
                 v-model="triggerForm.startModelCode"
                 :datasource="startModelDataSource"
-                placeholder="请选择工作流入口模型"
+                placeholder="请选择工作流入口数据模型"
                 @change="handleStartModelChange"
               />
             </SpAFormItem>
@@ -91,7 +91,7 @@
             <SpAFormItem name="matchCondition" label="匹配条件">
               <SpATextarea
                 v-model:value="triggerForm.matchCondition"
-                placeholder="可选，多工作流复用同一入口模型时按条件消歧，如 projectType=='A'。留空则按业务标识自动匹配"
+                placeholder="可选，多工作流复用同一入口数据模型时按条件消歧，如 projectType=='A'。留空则按业务标识自动匹配"
                 :auto-size="{ minRows: 3, maxRows: 5 }"
               />
             </SpAFormItem>
@@ -230,7 +230,7 @@
       return;
     }
     if (!triggerForm.value.startModelCode) {
-      message.warning('请选择START 模型');
+      message.warning('请选择START 数据模型');
       return;
     }
     if (!triggerForm.value.businessKeyCode) {

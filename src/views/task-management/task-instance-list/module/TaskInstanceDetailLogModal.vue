@@ -13,7 +13,7 @@
         <SpADescriptions title="任务实例" size="middle" :column="2" layout="horizontal" bordered>
           <SpADescriptionsItem label="任务实例ID">{{ formModel.id }}</SpADescriptionsItem>
           <SpADescriptionsItem label="任务名称">{{ formModel.taskName }}</SpADescriptionsItem>
-          <SpADescriptionsItem label="RPC类型">
+          <SpADescriptionsItem label="资源形式">
             <SpATag color="magenta">{{ formModel.rpcType }}</SpATag>
           </SpADescriptionsItem>
           <SpADescriptionsItem label="状态">

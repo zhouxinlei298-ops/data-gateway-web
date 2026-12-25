@@ -91,7 +91,7 @@
             <span class="workflow-constraints__index">01</span>
             <div>
               <strong>START 规则先行</strong>
-              <p>先配置入口模型与业务标识，再维护后续节点与连线。</p>
+              <p>先配置入口数据模型与业务标识，再维护后续节点与连线。</p>
             </div>
           </li>
           <li>
@@ -394,8 +394,8 @@
     if (key === 'node') {
       setField(config, 'sourceModelCode', {
         fieldType: 'select',
-        fieldName: '模型',
-        description: '请选择节点对应的模型',
+        fieldName: '数据模型',
+        description: '请选择节点对应的数据模型',
         datasource: makeHttpDatasource('/admin/model/filterList', { status: true }, { key: 'code', label: 'name', value: 'code' }),
       });
     }

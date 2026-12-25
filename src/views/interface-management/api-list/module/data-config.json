@@ -56,8 +56,8 @@
     },
     {
       "fieldCode": "modelCode",
-      "fieldName": "模型",
-      "description": "请选择模型",
+      "fieldName": "数据模型",
+      "description": "请选择数据模型",
       "required": true,
       "fieldType": "select",
       "datasource": {
@@ -84,8 +84,8 @@
     },
     {
       "fieldCode": "apiName",
-      "fieldName": "接口名称",
-      "description": "请输入接口名称",
+      "fieldName": "资源名称",
+      "description": "请输入资源名称",
       "fieldType": "text",
       "required": true,
       "dependencies": [
@@ -100,8 +100,8 @@
     },
     {
       "fieldCode": "apiRole",
-      "fieldName": "接口角色",
-      "description": "请选择接口角色",
+      "fieldName": "资源角色",
+      "description": "请选择资源角色",
       "fieldType": "select",
       "required": true,
       "defaultValue": "SOURCE",
@@ -168,8 +168,8 @@
     },
     {
       "fieldCode": "rpcType",
-      "fieldName": "RPC类型",
-      "description": "请输入RPC类型",
+      "fieldName": "资源形式",
+      "description": "请输入资源形式",
       "fieldType": "select",
       "required": true,
       "datasource": {
@@ -428,8 +428,8 @@
     },
     {
       "fieldCode": "description",
-      "fieldName": "接口描述",
-      "description": "请输入接口描述",
+      "fieldName": "资源描述",
+      "description": "请输入资源描述",
       "fieldType": "textarea",
       "required": false,
       "disabled": true,

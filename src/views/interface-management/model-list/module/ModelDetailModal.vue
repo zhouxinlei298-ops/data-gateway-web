@@ -3,7 +3,7 @@
     v-model:open="modalVisible"
     :width="modalSize.modalWith"
     title-align="start"
-    :title="'模型详情'"
+    :title="'数据模型详情'"
     :style="{ top: '24px' }"
     :styles="{ body: { padding: '0' } }"
     cancel-text="关闭"
@@ -21,7 +21,7 @@
           :stats="summaryStats"
         >
           <template #actions>
-            <SpAButton color="primary" variant="solid" :disabled="saveDisabled || saving" @click="handleSave">保存模型配置</SpAButton>
+            <SpAButton color="primary" variant="solid" :disabled="saveDisabled || saving" @click="handleSave">保存数据模型配置</SpAButton>
           </template>
         </DetailSummaryHeader>
         <SpATabs v-model:active-key="apiModelTabActive" class="model-detail-tabs" :items="modelDetailTabs" @change="handleTabClick">
@@ -94,8 +94,8 @@
   const modalVisible = ref(props.open);
   const apiModelTabActive = ref<string | number>('modelConfig');
   const modelDetailTabs = [
-    { key: 'modelConfig', label: '模型配置' },
-    { key: 'modelDataConfig', label: '模型字段' },
+    { key: 'modelConfig', label: '数据模型配置' },
+    { key: 'modelDataConfig', label: '数据元' },
   ];
   const modelConfigVisible = ref(true);
   const modelConfigRef = ref<Ref<ApiModelConfigComponent> | null>(null);
@@ -121,12 +121,12 @@
     {
       label: '字段数',
       value: fieldStats.value.total ?? '-',
-      hint: '模型字段总数',
+      hint: '数据元总数',
     },
     {
       label: '必填数',
       value: fieldStats.value.required ?? '-',
-      hint: '模型字段中必填项数量',
+      hint: '数据元中必填项数量',
     },
   ]);
 

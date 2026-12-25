@@ -4,8 +4,8 @@
     "fieldList": [
       {
         "fieldCode": "sourceModelCode",
-        "fieldName": "模型",
-        "description": "请选择模型",
+        "fieldName": "数据模型",
+        "description": "请选择数据模型",
         "fieldType": "select",
         "datasource": {
           "multiple": false,

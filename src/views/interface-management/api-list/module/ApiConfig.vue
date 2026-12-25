@@ -13,7 +13,7 @@
       <section id="api-config-section-1" class="api-config-section">
         <header class="api-config-section__head">
           <b>1 · 基础信息</b>
-          <span>接口名称、角色与所属模型</span>
+          <span>资源名称、角色与所属数据模型</span>
         </header>
         <SpARow :gutter="16">
           <SpACol :span="12">
@@ -22,22 +22,22 @@
             </SpAFormItem>
           </SpACol>
           <SpACol :span="12">
-            <SpAFormItem name="modelCode" label="模型" required>
+            <SpAFormItem name="modelCode" label="数据模型" required>
               <SpSelectDS v-model="formModel.modelCode" :datasource="modelFilterListDataSource" />
             </SpAFormItem>
           </SpACol>
           <SpACol :span="12">
-            <SpAFormItem name="apiName" label="接口名称" required>
-              <SpAInput v-model:value="formModel.apiName" placeholder="请输入接口名称" />
+            <SpAFormItem name="apiName" label="资源名称" required>
+              <SpAInput v-model:value="formModel.apiName" placeholder="请输入资源名称" />
             </SpAFormItem>
           </SpACol>
           <SpACol :span="12">
-            <SpAFormItem name="apiRole" label="接口角色" required>
+            <SpAFormItem name="apiRole" label="资源角色" required>
               <SpSelectDS v-model="formModel.apiRole" :datasource="apiRoleDataSource" :disabled="!!formModel.id" />
             </SpAFormItem>
           </SpACol>
           <SpACol :span="24">
-            <SpAFormItem name="description" label="接口描述">
+            <SpAFormItem name="description" label="资源描述">
               <SpATextarea
                 v-model:value="formModel.description"
                 :max-length="4000"
@@ -71,7 +71,7 @@
             </SpAFormItem>
           </SpACol>
           <SpACol :span="12">
-            <SpAFormItem name="rpcType" label="RPC类型" required>
+            <SpAFormItem name="rpcType" label="资源形式" required>
               <SpSelectDS v-model="formModel.rpcType" :datasource="rpcTypeDataSource" />
             </SpAFormItem>
           </SpACol>
@@ -316,8 +316,8 @@
     );
 
     apiRoleDataSource.value = dataSourceManager.createStaticSource([
-      { label: '源接口', value: 'SOURCE' },
-      { label: '目标接口', value: 'TARGET' },
+      { label: '源资源', value: 'SOURCE' },
+      { label: '目标资源', value: 'TARGET' },
     ]);
 
     await createDictDataSources();
@@ -363,12 +363,12 @@
   // 分步形态下后端报错无法定位步骤，故在此按步骤清单先行拦截
   const REQUIRED_FIELDS: Array<{ name: string; label: string; section: number; when?: (model: any) => boolean }> = [
     { name: 'appId', label: '所属应用', section: 1 },
-    { name: 'modelCode', label: '模型', section: 1 },
-    { name: 'apiName', label: '接口名称', section: 1 },
-    { name: 'apiRole', label: '接口角色', section: 1 },
+    { name: 'modelCode', label: '数据模型', section: 1 },
+    { name: 'apiName', label: '资源名称', section: 1 },
+    { name: 'apiRole', label: '资源角色', section: 1 },
     { name: 'apiPath', label: '接口路径', section: 2 },
     { name: 'apiType', label: '请求类型', section: 2 },
-    { name: 'rpcType', label: 'RPC类型', section: 2 },
+    { name: 'rpcType', label: '资源形式', section: 2 },
     { name: 'requestMethod', label: '请求方法', section: 2 },
     { name: 'requestFormat', label: '请求格式', section: 2 },
     { name: 'requestDataSchema', label: '请求结构解析', section: 2 },

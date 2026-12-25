@@ -25,7 +25,7 @@
           </SpAFormItem>
         </SpACol>
         <SpACol :span="12">
-          <SpAFormItem name="rpcType" label="RPC类型" required>
+          <SpAFormItem name="rpcType" label="接入协议" required>
             <SpSelectDS v-model="formModel.rpcType" :datasource="rpcTypeDataSource" />
           </SpAFormItem>
         </SpACol>

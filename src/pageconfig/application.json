@@ -56,7 +56,7 @@
       },
       {
         "fieldCode": "rpcTypeName",
-        "fieldName": "RPC类型",
+        "fieldName": "接入协议",
         "fieldType": "text",
         "width": 90
       },

@@ -37,8 +37,8 @@
     },
     {
       "fieldCode": "type",
-      "fieldName": "模型类型",
-      "description": "请选择模型类型",
+      "fieldName": "应用类型",
+      "description": "请选择应用类型",
       "fieldType": "select",
       "required": true,
       "datasource": {

@@ -2,7 +2,7 @@
   <ApiContractFieldWorkbench
     :field-rows="fieldSourceRows"
     :current-count="tableData.length"
-    field-title="响应字段明细"
+    field-title="资源出参字段明细"
     field-hint="字段编码、类型、必填与路径同时可见"
   >
     <template #filters>
@@ -60,7 +60,7 @@
   const queryParam = ref({
     apiId: apiData.value.id,
   });
-  const editFormTitle = ref('新建响应字段');
+  const editFormTitle = ref('新建资源出参字段');
   const editFormVisible = ref(false);
   const editParam = ref({});
   const pageParam = ref<PageParam>({ current: 1, size: 10 });
@@ -96,7 +96,7 @@
     apiData.value = data;
   };
   const addData = () => {
-    editFormTitle.value = '新建响应字段';
+    editFormTitle.value = '新建资源出参字段';
     editParam.value = {
       apiId: apiData.value.id,
       apiName: apiData.value.apiName,
@@ -119,7 +119,7 @@
     }
   };
   const editData = (row: any) => {
-    editFormTitle.value = '修改响应字段';
+    editFormTitle.value = '修改资源出参字段';
     editParam.value = {
       id: row.id,
       apiId: apiData.value.id,

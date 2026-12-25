@@ -37,7 +37,7 @@
     },
     {
       "fieldCode": "modelId",
-      "fieldName": "模型ID",
+      "fieldName": "数据模型ID",
       "description": "",
       "fieldType": "text",
       "required": true,
@@ -45,8 +45,8 @@
     },
     {
       "fieldCode": "modelTypeName",
-      "fieldName": "模型类型",
-      "description": "请输入模型类型",
+      "fieldName": "应用类型",
+      "description": "请输入应用类型",
       "fieldType": "text",
       "required": true,
       "hidden": false,

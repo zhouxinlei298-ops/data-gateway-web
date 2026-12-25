@@ -32,7 +32,7 @@
           </SpAFormItem>
         </SpACol>
         <SpACol :span="12">
-          <SpAFormItem name="sourceModelCode" label="源模型" required>
+          <SpAFormItem name="sourceModelCode" label="源数据模型" required>
             <SpSelectDS
               :key="`source-api-${formModel.sourceAppId || 'empty'}`"
               v-model="formModel.sourceModelCode"
@@ -41,7 +41,7 @@
           </SpAFormItem>
         </SpACol>
         <SpACol :span="12">
-          <SpAFormItem name="targetModelCode" label="目标模型" required>
+          <SpAFormItem name="targetModelCode" label="目标数据模型" required>
             <SpSelectDS
               :key="`target-api-${formModel.targetAppId || 'empty'}`"
               v-model="formModel.targetModelCode"

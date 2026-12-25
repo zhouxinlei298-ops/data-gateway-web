@@ -78,8 +78,8 @@
     },
     {
       "fieldCode": "sourceModelCode",
-      "fieldName": "模型",
-      "description": "请选择节点对应的模型",
+      "fieldName": "数据模型",
+      "description": "请选择节点对应的数据模型",
       "fieldType": "select",
       "required": true
     },
