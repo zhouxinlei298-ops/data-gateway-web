@@ -4,7 +4,7 @@
   "version": "1.0.1",
   "private": true,
   "author": "ArcoDesign Team",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "scripts": {
     "dev": "vite --config config/vite.config.dev.mts",
     "dev:restart": "vite --config config/vite.config.dev.mts --force",
