@@ -554,9 +554,12 @@ html[data-hero-phase='night'] #exchange::before {
   grid-template-columns: minmax(0, 1fr);
   margin: 0;
 }
+/* 单行结构：名称与字段同行，替代上下两行的竖排堆叠，板块高度约减一半 */
 .lp-facts--stack .lp-facts__row {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 4px;
+  grid-template-columns: 6.5em minmax(0, 1fr);
+  gap: 0 12px;
+  align-items: baseline;
+  padding-block: 8px;
 }
 .lp-facts--stack .lp-facts__row:last-child {
   box-shadow: none;
@@ -932,14 +935,6 @@ summary.lp-trio__head::-webkit-details-marker {
 
 .lp-trio .lp-facts--stack {
   margin-block-start: var(--s-2, 8px);
-}
-
-.lp-trio .lp-facts__row {
-  padding-block: 10px;
-}
-
-.lp-trio .lp-facts__row:last-child {
-  box-shadow: none;
 }
 
 /* 事件行清单：任务实例与任务日志用三列表达时间、事件、状态。 */
