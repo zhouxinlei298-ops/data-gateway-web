@@ -9,12 +9,13 @@
   padding: var(--space);
   gap: clamp(0.85rem, 1.65vw, 2rem);
   align-items: center;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto auto auto 1fr;
   grid-template-areas:
     'menu menu'
-    'work work'
-    'title side';
+    'title work'
+    'context work'
+    'action work';
 }
 .ts-exploded > * {
   margin: 0;
@@ -54,62 +55,20 @@
   justify-content: center;
 }
 .lp-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(460px, 560px);
-  grid-template-areas: 'content window';
-  align-items: start;
-  gap: clamp(1.5rem, 4vw, 5rem);
+  display: block;
   max-inline-size: 1600px;
   margin-inline: auto;
 }
 .lp-shell__content {
-  grid-area: content;
   min-inline-size: 0;
   container: lp-content / inline-size;
 }
-.lp-shell__window {
-  grid-area: window;
-  position: sticky;
-  z-index: 2;
-  top: clamp(1.25rem, 5vh, 4rem);
-  display: grid;
-  gap: 10px;
-  min-inline-size: 0;
-  padding-block-start: clamp(3rem, 8vw, 7rem);
-}
-.lp-shell__window > .aw {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 8%),
-    0 18px 36px -22px rgb(0 0 0 / 30%);
-}
-.lp-shell__window.is-closing {
-  visibility: hidden;
-  pointer-events: none;
-}
-.lp-shell__caption {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: var(--muted);
-}
 .lp-shell > [data-own='next'] {
-  grid-column: 1 / -1;
   inline-size: 100vw;
   max-inline-size: none;
   margin-inline-start: calc(50% - 50vw);
 }
-.hero-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 12px;
-}
-.hero-card {
-  display: grid;
-  gap: 6px;
-  min-inline-size: 0;
-}
-.hero-card__surface {
+.hero-window {
   --u-bg: var(--p-surface);
   --u-surface: color-mix(in oklab, var(--p-ink) 4%, var(--p-surface));
   --u-ink: var(--p-ink);
@@ -120,42 +79,22 @@
   --u-line-2: color-mix(in oklab, var(--u-ink) 15%, transparent);
   --u-fill: color-mix(in oklab, var(--u-ink) 3.5%, var(--u-bg));
   --u-tint: color-mix(in oklab, var(--u-accent) 12%, var(--u-bg));
-  display: grid;
+  display: block;
   min-inline-size: 0;
-  padding: 16px;
   overflow: hidden;
-  border: 1px solid var(--u-line);
-  border-radius: 12px;
-  background: var(--u-bg);
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 8%),
-    0 10px 20px -10px rgb(0 0 0 / 24%);
 }
-.hero-card__surface .awv {
-  min-inline-size: 0;
-}
-.hero-card__surface .awc__radios {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.hero-card__surface .awc__source,
-.hero-card__surface .aw-rules,
-.hero-card__surface .aw-chain,
-.hero-card__surface .awc__actions {
-  display: none;
-}
-.ts-exploded > .side {
-  grid-area: side;
-  display: grid;
-  gap: var(--s-4, 16px);
-  align-self: end;
-}
-.ts-exploded > .side > .context {
+.ts-exploded > .context {
+  grid-area: context;
   font-size: clamp(1rem, 1.1vw, 1.125rem);
   line-height: 1.55;
   color: var(--muted);
+  max-inline-size: 41ch;
+  align-self: end;
 }
-.ts-exploded > .side > .action {
+.ts-exploded > .action {
+  grid-area: action;
   justify-self: start;
+  align-self: start;
   min-inline-size: min-content;
   overflow-wrap: break-word;
 }
@@ -340,113 +279,36 @@
 }
 
 /* 界面样式库的 main > :is(section, .section) 给 main 下每个 section 设了上下内边距，特异性高过技能生成的
-   .ts-exploded；这里以更高的特异性找回开场的四向内边距，并加大窗口组与标题之间的行距。 */
-main > section.ts-exploded {
+   .ts-exploded；这里以更高的特异性找回开场的四向内边距，并加大窗口组与标题之间的行距。
+   首屏在 .lp-shell__content 内，不在 main 的直接子级，选择器必须落在 .lp-hero 上。 */
+.lp-hero {
   position: relative;
   padding: var(--space);
   row-gap: clamp(1.25rem, 2.4vw, 2.5rem);
   color: var(--ink);
 }
 
-/* ---------- 本页的组装：窗口在左，两张部件卡在右上下排开 ----------
-   三者并排、互不遮挡；部件卡只留各自最要紧的几行。 */
-.xas {
-  display: grid;
-  grid-template-columns: minmax(0, 880px) minmax(300px, 372px);
-  grid-template-rows: auto auto;
-  grid-template-areas:
-    'base a'
-    'base b';
-  gap: clamp(0.75rem, 1.2vw, 1rem) clamp(1rem, 2vw, 1.75rem);
-  inline-size: min(100%, 1280px);
-  margin-inline: auto;
-}
-.xas__base {
-  grid-area: base;
-  min-inline-size: 0;
-}
-.xas__part {
-  display: flex;
-  flex-direction: column;
-  min-inline-size: 0;
-}
-.xas__part--a {
-  grid-area: a;
-}
-.xas__part--b {
-  grid-area: b;
-}
-/* 窗口与两张卡片等高：谁高谁定高度，窗口底部不留空 */
-.xas__base > .aw {
-  block-size: 100%;
-}
-.xas__part > .aw {
-  flex: 1;
-}
-.xas .aw--bare .aw__card {
-  block-size: 100%;
-}
-/* 部件卡里的取值模式排成两列 */
-.xas .awc__radios {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-/* 首屏里的窗口与卡片：阴影紧贴边缘。默认阴影向下偏移三四十像素、再扩散五六十像素，会盖到下方的标题上 */
-.xas .aw.ui-panel:not(.aw--bare),
-.xas .aw--bare .aw__card {
+/* 首屏窗口：阴影紧贴边缘。默认阴影向下偏移三四十像素、再扩散五六十像素，会盖到下方的标题上 */
+.hero-window .aw.ui-panel {
   box-shadow:
     0 1px 2px rgb(0 0 0 / 8%),
     0 10px 20px -10px rgb(0 0 0 / 24%);
 }
-/* 部件卡只留各自最要紧的几行 */
-.xas .aw--bare .awc__source,
-.xas .aw--bare .aw-rules,
-.xas .aw--bare .aw-chain,
-.xas .aw--bare .awc__actions {
-  display: none;
-}
-.xas__name {
-  display: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--muted);
-}
 
 /* 较矮的视口（如 760–860px 高）：收紧开场的行距，让「进入管理控制台」完整留在首屏 */
 @media (max-height: 860px) {
-  main > section.ts-exploded {
+  .lp-hero {
     row-gap: var(--s-5, 24px);
   }
 }
 
-/* 平板（761–1100px）：标题与行动排成一行；窗口占满一行，两张部件卡并排放在它下面 */
+/* 平板（761–1100px）：左右分栏收成单列，标题与说明在上，两张部件卡在下面 */
 @media (max-width: 1100px) {
-  .lp-shell {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'window' 'content';
-  }
-  .lp-shell__window {
-    position: relative;
-    top: auto;
-    order: -1;
-    padding: 2rem max(var(--gut, 24px), 1.5rem) 0;
-  }
-  .lp-shell__window > .aw {
-    inline-size: min(100%, 860px);
-    margin-inline: auto;
-  }
-  .lp-shell__caption {
-    inline-size: min(100%, 860px);
-    margin-inline: auto;
-  }
   .ts-exploded {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'work' 'title' 'side';
-  }
-  .ts-exploded > .side {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--s-5, 24px);
+    grid-template-areas: 'menu' 'title' 'context' 'action' 'work';
+    align-content: start;
   }
 }
 
@@ -455,68 +317,32 @@ main > section.ts-exploded {
   .ts-exploded {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'title' 'side' 'work';
+    grid-template-areas: 'menu' 'title' 'context' 'action' 'work';
     min-block-size: auto;
-  }
-  .ts-exploded > .side {
-    grid-template-columns: minmax(0, 1fr);
-    align-self: start;
-  }
-  .hero-cards {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container lp-content (min-width: 761px) {
   .ts-exploded {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'work' 'title' 'side';
-    align-content: start;
-    min-block-size: auto;
-    row-gap: clamp(1rem, 2vw, 1.75rem);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'menu menu'
+      'title work'
+      'context work'
+      'action work';
   }
   .ts-exploded > .title {
-    white-space: nowrap;
-    font-size: clamp(2.2rem, 3.6cqw, 3.5rem);
-    align-self: start;
-  }
-  .ts-exploded > .side {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
+    font-size: clamp(2.25rem, 4.1vw, 3.9rem);
     align-self: start;
   }
 }
-@media (min-width: 761px) and (max-width: 1100px) {
-  .xas {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    grid-template-areas:
-      'base base'
-      'a b';
-  }
-}
-
 /* 手机：单列，标题与行动在上，窗口和部件卡按名称纵向堆叠 */
 @media (max-width: 760px) {
-  .lp-shell {
-    display: block;
-  }
-  .lp-shell__window {
-    padding: 1rem 1rem 0;
-  }
-  .lp-shell__window > .aw {
-    box-shadow:
-      0 1px 2px rgb(0 0 0 / 8%),
-      0 12px 24px -18px rgb(0 0 0 / 30%);
-  }
-  .hero-cards {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .ts-exploded {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'title' 'side' 'work';
+    grid-template-areas: 'menu' 'title' 'context' 'action' 'work';
     min-block-size: auto;
     row-gap: var(--s-4, 16px);
   }
@@ -535,21 +361,8 @@ main > section.ts-exploded {
     font-size: clamp(1.65rem, 8vw, 2.5rem);
     align-self: start;
   }
-  .ts-exploded > .side {
-    grid-template-columns: minmax(0, 1fr);
-    align-self: start;
-  }
   .ts-exploded > .work {
     margin-block-start: var(--s-2, 8px);
-  }
-  .xas {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto;
-    grid-template-areas: 'base' 'a' 'b';
-  }
-  .xas__name {
-    display: block;
-    margin-block-end: 6px;
   }
 }
 
@@ -568,8 +381,9 @@ main > section.ts-exploded {
   }
 }
 
-/* 首屏按本地时段切换背景，深色时段同步提亮关键词和主按钮。 */
-html[data-hero-phase='dawn'] main > section.ts-exploded {
+/* 首屏按本地时段切换背景，深色时段同步提亮关键词和主按钮。
+   首屏在 .lp-shell__content 内，不在 main 的直接子级，规则必须挂在 .lp-hero 上。 */
+html[data-hero-phase='dawn'] .lp-hero {
   background:
     var(--g-fine-dither),
     radial-gradient(60% 46% at 28% 82%, color-mix(in oklab, var(--p-accent) 22%, transparent), transparent 76%),
@@ -577,8 +391,8 @@ html[data-hero-phase='dawn'] main > section.ts-exploded {
     linear-gradient(to bottom, var(--lp-hero-bg, var(--p-bg)) calc(100% - 160px), var(--bg));
 }
 
-html[data-hero-phase='dusk'] main > section.ts-exploded,
-html[data-hero-phase='night'] main > section.ts-exploded {
+html[data-hero-phase='dusk'] .lp-hero,
+html[data-hero-phase='night'] .lp-hero {
   --ink: var(--p-inv-ink);
   --muted: var(--p-inv-muted);
   --heading-key: color-mix(in oklab, var(--p-accent) 70%, white);
@@ -591,24 +405,29 @@ html[data-hero-phase='night'] main > section.ts-exploded {
     linear-gradient(to bottom, var(--p-inv-bg), color-mix(in oklab, var(--p-inv-bg) 82%, var(--p-accent)));
 }
 
-html[data-hero-phase='dusk'] main > section.ts-exploded {
+html[data-hero-phase='dusk'] .lp-hero {
   background:
     var(--g-fine-dither),
     radial-gradient(50% 34% at 74% 22%, color-mix(in oklab, var(--p-accent) 14%, transparent), transparent 76%),
     linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 92%, var(--p-accent)), var(--p-inv-bg));
 }
 
-html[data-hero-phase='night'] main > section.ts-exploded::after {
+/* 黄昏与夜晚：整屏星空。四层错位点阵（一层偶发亮星 + 三层渐暗远星）；
+   白点落在白色窗口与近白文字上不可见，深底上构成星空 */
+html[data-hero-phase='dusk'] .lp-hero::after,
+html[data-hero-phase='night'] .lp-hero::after {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 60%, transparent) 1px, transparent 1.7px),
-    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 35%, transparent) 1px, transparent 1.7px);
-  background-size: 143px 118px, 211px 173px;
-  background-position: 12% 20%, 76% 12%;
-  opacity: 0.55;
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 70%, transparent) 1.3px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 42%, transparent) 1.2px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 26%, transparent) 1px, transparent 1.7px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 15%, transparent) 1px, transparent 1.7px);
+  background-size: 736px 656px, 300px 264px, 408px 368px, 604px 548px;
+  background-position: 40px 60px, 156px 98px, 72px 224px, 274px 40px;
+  opacity: 0.7;
 }
 
 html[data-hero-phase='dusk'] .ts-exploded > .work .aw,
@@ -616,8 +435,8 @@ html[data-hero-phase='night'] .ts-exploded > .work .aw {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%), 0 24px 48px -20px rgb(0 0 0 / 55%);
 }
 
-html[data-hero-phase='dusk'] .ts-exploded > .side > .action > .ts-button,
-html[data-hero-phase='night'] .ts-exploded > .side > .action > .ts-button,
+html[data-hero-phase='dusk'] .ts-exploded > .action > .ts-button,
+html[data-hero-phase='night'] .ts-exploded > .action > .ts-button,
 .bg-deep :is(.lp-close, .action) > .ts-button {
   --ts-fill: var(--p-accent);
   --ts-label: var(--p-accent-ink);

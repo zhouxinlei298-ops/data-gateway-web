@@ -1,5 +1,7 @@
 <script setup lang="ts">
   import { computed, ref } from 'vue';
+  import AppWindow from './AppWindow.vue';
+  import MappingCard from './MappingCard.vue';
   import UiIcon from './UiIcon.vue';
   import { MAPPING_MODES, type MappingModeId } from './window-data';
   import { setLandingMappingMode, setLandingWindowView } from './window-state';
@@ -47,11 +49,15 @@
       </div>
       <div class="grid">
         <div class="span-10 start-2 lp-trial__win">
+          <AppWindow view="mappingEdit" :mode="mode" />
           <p class="lp-trial__label">页面级示例窗口 · 请求字段映射配置</p>
           <p class="lp-trial__value">{{ current.label }} · {{ current.source }}</p>
           <p class="lp-trial__hint">窗口已同步显示对应的规则区块与生效顺序</p>
         </div>
         <div class="span-10 start-2">
+          <div class="lp-trial__card">
+            <MappingCard :mode="current" />
+          </div>
           <fieldset class="lp-switch">
             <legend class="lp-switch__legend">取值模式</legend>
             <div class="lp-switch__row lp-switch__row--4">

@@ -1,4 +1,7 @@
 <script setup lang="ts">
+  import AppWindow from './AppWindow.vue';
+  import SignatureCard from './SignatureCard.vue';
+
   const SECURITY: readonly { name: string; fact: string }[] = [
     { name: '签名', fact: '签名算法 SPARK1-HMAC-SHA256，密钥版本随请求头携带' },
     { name: '防重放', fact: '校验时间戳与随机数，同一随机数在有效期内不可重复使用' },
@@ -32,26 +35,17 @@
             </div>
           </dl>
         </div>
-        <div class="span-7 start-6 lp-split__win lp-config-brief">
-          <p class="lp-config-brief__label">管理控制台 · 签名密钥</p>
-          <ul
-            ><li v-for="item in SECURITY" :key="item.name"
-              ><b>{{ item.name }}</b
-              ><span>{{ item.fact }}</span></li
-            ></ul
-          >
+        <div class="span-7 start-6 lp-split__win">
+          <div class="lp-trial__card">
+            <SignatureCard />
+          </div>
+          <AppWindow view="signature" />
         </div>
       </div>
 
       <div class="grid lp-split lp-block">
-        <div class="span-7 start-1 lp-split__win lp-config-brief">
-          <p class="lp-config-brief__label">管理控制台 · 租户管理</p>
-          <ul
-            ><li v-for="item in TENANT" :key="item.name"
-              ><b>{{ item.name }}</b
-              ><span>{{ item.fact }}</span></li
-            ></ul
-          >
+        <div class="span-7 start-1 lp-split__win">
+          <AppWindow view="tenant" />
         </div>
         <div class="span-5 start-8 lp-split__copy">
           <h3>管理面：每个租户各管各的</h3>

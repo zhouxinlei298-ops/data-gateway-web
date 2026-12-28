@@ -20,7 +20,8 @@
       .filter((column) => !column.narrow)
       .map(() => widthOf(visible++))
       .join(' ');
-    return { wide, narrow };
+    /* 窄模板的列数就是可见列数：隐藏的次要列不再占轨，剩下的单元格不会挤进隐式列 */
+    return { wide, narrow, narrowCount: visible };
   });
 
   const isText = (cell: TableCell): cell is string => typeof cell === 'string';
@@ -29,7 +30,11 @@
 <template>
   <div class="awt-block">
     <p v-if="title" class="awt-block__title">{{ title }}</p>
-    <div class="awt awt--dyn" :style="{ '--tpl-wide': templates.wide, '--tpl-narrow': templates.narrow }">
+    <div
+      class="awt awt--dyn"
+      :class="'awt--cols-' + templates.narrowCount"
+      :style="{ '--tpl-wide': templates.wide, '--tpl-narrow': templates.narrow }"
+    >
       <div class="awt__row awt__head">
         <span v-for="column in columns" :key="column.label" :class="{ 'awt--md': column.narrow }">{{ column.label }}</span>
       </div>

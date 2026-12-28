@@ -64,6 +64,15 @@ main :is(h1, h2, h3) {
   line-height: 1.55;
   color: var(--muted);
 }
+/* 列举式长句的末行孤字：pretty 让断点后移，末行至少两个字。
+   不支持的引擎（Firefox）优雅降级为普通断行 */
+main li,
+main dd,
+.lp-stats__note,
+.lp-note,
+.lp-close__note {
+  text-wrap: pretty;
+}
 .lp-note b {
   color: var(--ink);
   font-weight: 600;
@@ -148,7 +157,8 @@ main > section.lp-stages {
 .lp-stages__pin {
   display: grid;
   align-content: start;
-  block-size: 25.5rem;
+  block-size: min(40rem, 78vh);
+  overflow: clip;
 }
 .lp-stages__heading {
   margin: 0 0 var(--s-6, 32px);
@@ -219,12 +229,9 @@ main > section.lp-stages {
 /* 取值模式：控件在结果下面，每个按钮上写着选它之后的差别 */
 .lp-trial__win {
   margin-block-end: var(--s-5, 24px);
-}
-.lp-trial__win {
   display: grid;
-  gap: 4px;
-  padding: 18px 20px;
-  border-block: 1px solid color-mix(in oklab, var(--ink) 15%, transparent);
+  gap: 12px;
+  justify-items: start;
 }
 .lp-trial__label {
   margin: 0;
@@ -239,13 +246,6 @@ main > section.lp-stages {
 }
 .lp-trial__hint {
   margin: 0;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-.lp-stage-sync {
-  display: block;
-  padding: 16px 20px;
-  border-block: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
   font-size: 0.9375rem;
   color: var(--muted);
 }
@@ -427,8 +427,15 @@ main > section.lp-stages {
 
 /* 页脚：与深色结尾段连成一片——保留深色侧的文字与表面变量，不再画一次顶部冷光 */
 .lp-foot.bg-deep {
-  background-image: none;
   background-color: var(--bg);
+  /* 页脚与深色结尾段连成一片，同时铺上同参数的星点 */
+  background-image:
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 70%, transparent) 1.3px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 42%, transparent) 1.2px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 26%, transparent) 1px, transparent 1.7px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 15%, transparent) 1px, transparent 1.7px);
+  background-size: 736px 656px, 300px 264px, 408px 368px, 604px 548px;
+  background-position: 40px 60px, 156px 98px, 72px 224px, 274px 40px;
 }
 .lp-foot.bg-deep::before {
   display: none;
@@ -503,38 +510,26 @@ main > section.lp-stages {
 .lp-split__win {
   min-inline-size: 0;
 }
-.lp-config-brief {
-  display: grid;
-  gap: 12px;
-  align-content: start;
-  padding-block: 14px;
-  border-block: 1px solid color-mix(in oklab, var(--ink) 15%, transparent);
+/* 板块内自带的产品窗口：随内容在流内滚动，宽度与相邻板块保持一致 */
+.lp-trial__win > .aw {
+  inline-size: min(100%, 62rem);
+  margin-inline: auto;
 }
-.lp-config-brief__label {
-  margin: 0;
-  font-size: 0.875rem;
-  color: var(--muted);
+.lp-trial__card {
+  margin-block-end: var(--s-4, 16px);
 }
-.lp-config-brief ul {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.lp-split__win > .aw,
+.lp-panel > .aw,
+.lp-trial__win > .aw,
+.lp-step__win > .aw,
+.lp-stages__pin > .aw {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 6%),
+    0 18px 36px -22px rgb(0 0 0 / 26%);
 }
-.lp-config-brief li {
-  display: grid;
-  grid-template-columns: minmax(6rem, 0.7fr) minmax(0, 1.3fr);
-  gap: 16px;
-  align-items: baseline;
-}
-.lp-config-brief li b {
-  font-weight: 600;
-  color: var(--ink);
-}
-.lp-config-brief li span {
-  line-height: 1.5;
-  color: var(--muted);
+/* 功能全景板块的窗口独立成一块，与上方三卡清单留出呼吸 */
+.lp-panel {
+  margin-block-start: var(--s-7, 48px);
 }
 .lp-facts--stack {
   grid-template-columns: minmax(0, 1fr);
@@ -713,16 +708,44 @@ main > section.lp-stages {
   font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--muted);
+  /* 列举式说明断行后末行常只剩一两个字，pretty 让断点后移到至少两字 */
+  text-wrap: pretty;
 }
 
 /* ---------- 深色结尾段：强调色换成更亮的一级，标题里的关键词再提亮一些 ---------- */
 /* 渐变在页脚之前收尾，页脚接上同样的纯色，中间没有分界 */
 [data-own='next'].bg-deep {
+  position: relative;
   min-height: auto !important;
   padding-block: clamp(3.5rem, 8vw, 7rem) !important;
   background-size: 100% 100%;
   background-repeat: no-repeat;
   background-color: var(--bg);
+}
+/* 黄昏与夜晚：深色结尾段铺星空。kit 的 .bg-deep 占用元素背景与 ::before，星点走 ::after；
+   与首屏/中段同参数，整页密度一致 */
+html[data-hero-phase='dusk'] [data-own='next'].bg-deep::after,
+html[data-hero-phase='night'] [data-own='next'].bg-deep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 70%, transparent) 1.3px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 42%, transparent) 1.2px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 26%, transparent) 1px, transparent 1.7px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 15%, transparent) 1px, transparent 1.7px);
+  background-size: 736px 656px, 300px 264px, 408px 368px, 604px 548px;
+  background-position: 40px 60px, 156px 98px, 72px 224px, 274px 40px;
+  opacity: 0.7;
+}
+/* kit 深色段的角光第二色调回退沙米色（--g-hue-2 默认），整页转蓝黑后右下角成突兀灰白；
+   深色时段换成主色，与页面光斑同语言 */
+html[data-hero-phase='dusk'] [data-own='next'].bg-deep,
+html[data-hero-phase='night'] [data-own='next'].bg-deep,
+html[data-hero-phase='dusk'] .lp-foot.bg-deep,
+html[data-hero-phase='night'] .lp-foot.bg-deep {
+  --g-hue-t: var(--p-accent);
 }
 /* 大字关键词略提亮；小字（步骤序号）提亮更多，保证 4.5:1 */
 .bg-deep .lp-key {
@@ -1006,10 +1029,33 @@ html[data-hero-phase='night'] body {
   --lp-key-from: color-mix(in oklab, var(--p-accent) 55%, white);
   --lp-key-to: color-mix(in oklab, var(--p-accent) 80%, white);
   background-image:
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 70%, transparent) 1.3px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 42%, transparent) 1.2px, transparent 2px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 26%, transparent) 1px, transparent 1.7px),
+    radial-gradient(circle, color-mix(in oklab, var(--p-inv-ink) 15%, transparent) 1px, transparent 1.7px),
     radial-gradient(36% 30% at 10% 6%, color-mix(in oklab, var(--p-accent) 13%, transparent), transparent 72%),
     radial-gradient(28% 26% at 88% 20%, color-mix(in oklab, var(--p-accent) 10%, transparent), transparent 72%),
     radial-gradient(40% 32% at 52% 58%, color-mix(in oklab, var(--p-accent) 8%, transparent), transparent 74%),
     radial-gradient(32% 28% at 18% 88%, color-mix(in oklab, var(--p-accent) 10%, transparent), transparent 72%);
+  /* 星点层与首屏同参数，接缝处密度一致；光斑层各自铺满 */
+  background-size:
+    736px 656px,
+    300px 264px,
+    408px 368px,
+    604px 548px,
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    100% 100%;
+  background-position:
+    40px 60px,
+    156px 98px,
+    72px 224px,
+    274px 40px,
+    0 0,
+    0 0,
+    0 0,
+    0 0;
 }
 
 html[data-hero-phase='dusk'] body .aw,

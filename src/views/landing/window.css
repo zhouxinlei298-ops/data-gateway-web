@@ -353,6 +353,17 @@
   word-break: break-word;
   white-space: normal;
 }
+/* 链路单元格里并排着「源」「目标」两个标签与箭头，窄容器下整体宽度超过轨道；
+   允许换行并把标签收紧，单元格不再撑宽整行 */
+.awt__row > .aw-link {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.aw-link__tag {
+  flex: none;
+}
 .awt__name {
   font-weight: 500;
 }
@@ -653,6 +664,33 @@
 @container aw (width < 600px) {
   .awt--dyn {
     --tpl: var(--tpl-narrow, minmax(0, 1.7fr) minmax(0, 1fr));
+  }
+
+  /* 隐藏的次要列（awt--md）从网格流里摘掉后，剩下的单元格会落进隐式列把行撑宽；
+     显式声明可见列数，网格只保留这些轨，单元格不再溢出。 */
+  .awt--cols-1.awt__row,
+  .awt--cols-1 .awt__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .awt--cols-2.awt__row,
+  .awt--cols-2 .awt__row {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+
+  .awt--cols-3.awt__row,
+  .awt--cols-3 .awt__row {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .awt--cols-4.awt__row,
+  .awt--cols-4 .awt__row {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .awt--cols-5.awt__row,
+  .awt--cols-5 .awt__row {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   }
 
   /* 固定多列模板在隐藏次要列后按可见列数收紧，避免剩余列挤入空轨后被省略号截断。 */

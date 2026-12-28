@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import AppWindow from './AppWindow.vue';
   import { onBeforeUnmount, onMounted, ref } from 'vue';
 
   /** 功能全景：三个顶栏分组，每一项都是管理控制台里的一个菜单，括号里是它的主要字段。 */
@@ -88,6 +89,9 @@
             </div>
           </dl>
         </component>
+      </div>
+      <div class="lp-panel" data-reveal="fade">
+        <AppWindow view="apps" />
       </div>
     </div>
   </section>

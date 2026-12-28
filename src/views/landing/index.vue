@@ -1,6 +1,4 @@
 <script setup lang="ts">
-  import AppWindow from './module/AppWindow.vue';
-  import { onBeforeUnmount, onMounted, ref } from 'vue';
   import ConfigLine from './module/ConfigLine.vue';
   import ExchangeMap from './module/ExchangeMap.vue';
   import ExchangeStage from './module/ExchangeStage.vue';
@@ -11,49 +9,10 @@
   import OpenApi from './module/OpenApi.vue';
   import SecurityTenant from './module/SecurityTenant.vue';
   import { CONSOLE_HREF, SERVER_REPOS, WEB_REPOS } from './links';
-  import { landingMappingMode, landingWindowView, setLandingWindowView } from './module/window-state';
-
-  const SECTION_VIEWS = {
-    features: 'apps',
-    map: 'apps',
-    exchange: 'apps',
-    modes: 'mappingEdit',
-    config: 'model',
-    security: 'signature',
-    openapi: 'apps',
-  } as const;
-  const isClosing = ref(false);
-  let sectionObserver: IntersectionObserver | undefined;
-
-  onMounted(() => {
-    sectionObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.target.id === 'next') {
-            isClosing.value = entry.isIntersecting;
-            return;
-          }
-          if (!entry.isIntersecting) return;
-          const view = SECTION_VIEWS[(entry.target as HTMLElement).id as keyof typeof SECTION_VIEWS];
-          if (view) setLandingWindowView(view);
-        });
-      },
-      { rootMargin: '-35% 0px -45% 0px' },
-    );
-    document
-      .querySelectorAll<HTMLElement>('.lp-shell__content > section[id], #next')
-      .forEach((section) => sectionObserver?.observe(section));
-  });
-
-  onBeforeUnmount(() => sectionObserver?.disconnect());
 </script>
 
 <template>
   <main id="top" class="lp-shell">
-    <aside class="lp-shell__window" :class="{ 'is-closing': isClosing }" aria-label="数据网关管理控制台示例窗口">
-      <AppWindow :view="landingWindowView" :mode="landingMappingMode" />
-      <p class="lp-shell__caption">窗口内容会随数据交换步骤与映射模式切换</p>
-    </aside>
     <div class="lp-shell__content">
       <HeroOpening />
       <FeatureMap />

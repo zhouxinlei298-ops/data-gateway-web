@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import AppWindow from './AppWindow.vue';
+
   /** 配置主线：数据模型 → 数据资源 → 规则 → 任务 → 工作流。每一块的事实都是该页面的字段或选项。 */
   const BLOCKS: Readonly<{
     view: 'model' | 'resource' | 'valuemap' | 'workflow';
@@ -74,14 +76,8 @@
             </div>
           </dl>
         </div>
-        <div class="lp-split__win lp-config-brief" :class="block.flip ? 'span-7 start-1' : 'span-7 start-6'">
-          <p class="lp-config-brief__label">管理控制台 · {{ block.view }}</p>
-          <ul>
-            <li v-for="item in block.facts" :key="item.name"
-              ><b>{{ item.name }}</b
-              ><span>{{ item.fact }}</span></li
-            >
-          </ul>
+        <div class="lp-split__win" :class="block.flip ? 'span-7 start-1' : 'span-7 start-6'">
+          <AppWindow :view="block.view" />
         </div>
       </div>
     </div>

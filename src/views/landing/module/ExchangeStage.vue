@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue';
+  import AppWindow from './AppWindow.vue';
   import { beatOf, useScrollProgress } from './use-stage';
   import type { WindowView } from './window-data';
   import { setLandingWindowView } from './window-state';
@@ -76,15 +77,14 @@
                 <h3>{{ step.title }}</h3>
                 <p>{{ step.text }}</p>
               </div>
-              <div v-if="!pinnable" class="lp-step__win" aria-hidden="true">
-                <span>{{ step.view }}</span>
-                <b>页面级窗口将切换到这一步</b>
+              <div v-if="!pinnable" class="lp-step__win">
+                <AppWindow :view="step.view" />
               </div>
             </li>
           </ol>
         </div>
-        <div v-if="pinnable" class="lp-stages__pin" aria-hidden="true">
-          <span class="lp-stage-sync">示例窗口已切换到：{{ current.title }}</span>
+        <div v-if="pinnable" class="lp-stages__pin">
+          <AppWindow :key="current.view" :view="current.view" />
         </div>
       </div>
     </div>
