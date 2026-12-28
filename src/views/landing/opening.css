@@ -8,14 +8,14 @@
   min-block-size: min(100svh, max(78vw, 46rem));
   padding: var(--space);
   gap: clamp(0.85rem, 1.65vw, 2rem);
-  align-items: center;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  grid-template-rows: auto auto auto 1fr;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
   grid-template-areas:
-    'menu menu'
-    'title work'
-    'context work'
-    'action work';
+    'menu'
+    'title'
+    'context'
+    'action';
 }
 .ts-exploded > * {
   margin: 0;
@@ -45,14 +45,9 @@
   font-weight: 520;
   letter-spacing: normal;
   line-height: 1.08;
-  text-align: start;
-  align-self: end;
-}
-.ts-exploded > .work {
-  grid-area: work;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  text-align: center;
+  justify-self: center;
+  max-inline-size: 20ch;
 }
 .lp-shell {
   display: block;
@@ -68,35 +63,23 @@
   max-inline-size: none;
   margin-inline-start: calc(50% - 50vw);
 }
-.hero-window {
-  --u-bg: var(--p-surface);
-  --u-surface: color-mix(in oklab, var(--p-ink) 4%, var(--p-surface));
-  --u-ink: var(--p-ink);
-  --u-muted: var(--p-muted);
-  --u-accent: var(--p-accent);
-  --u-accent-ink: var(--p-accent-ink);
-  --u-line: color-mix(in oklab, var(--u-ink) 9%, transparent);
-  --u-line-2: color-mix(in oklab, var(--u-ink) 15%, transparent);
-  --u-fill: color-mix(in oklab, var(--u-ink) 3.5%, var(--u-bg));
-  --u-tint: color-mix(in oklab, var(--u-accent) 12%, var(--u-bg));
-  display: block;
-  min-inline-size: 0;
-  overflow: hidden;
-}
 .ts-exploded > .context {
   grid-area: context;
   font-size: clamp(1rem, 1.1vw, 1.125rem);
   line-height: 1.55;
   color: var(--muted);
   max-inline-size: 41ch;
-  align-self: end;
+  text-align: center;
+  justify-self: center;
 }
 .ts-exploded > .action {
   grid-area: action;
-  justify-self: start;
+  justify-self: center;
   align-self: start;
   min-inline-size: min-content;
   overflow-wrap: break-word;
+  display: flex;
+  justify-content: center;
 }
 .ts-exploded > .menu > .menu__home {
   display: inline-flex;
@@ -265,6 +248,11 @@
   justify-self: stretch;
   box-sizing: border-box;
 }
+/* 首屏的动作按钮居中：kit 的 stretch 是为左对齐场景准备的，这里只改对齐方式，
+   容器查询与字号机制保持原样 */
+.ts-exploded > .action:has(> .ts-button:only-child) {
+  justify-self: center;
+}
 :is(.ts-exploded .action, .lp-close) > .ts-button {
   font-size: clamp(1rem, min(0.95rem + 0.27vw, 7.15cqi), 1.375rem);
   font-weight: 550;
@@ -290,15 +278,8 @@
      没有这层，首屏只是 body 底色透上来，与下面各段没有层次差。 */
   background:
     var(--g-fine-dither),
-    radial-gradient(56% 46% at 66% 44%, color-mix(in oklab, var(--p-accent) 13%, transparent), transparent 80%),
+    radial-gradient(58% 48% at 50% 42%, color-mix(in oklab, var(--p-accent) 13%, transparent), transparent 80%),
     linear-gradient(to bottom, var(--lp-hero-bg, var(--p-bg)) calc(100% - 160px), var(--bg));
-}
-
-/* 首屏窗口：阴影紧贴边缘。默认阴影向下偏移三四十像素、再扩散五六十像素，会盖到下方的标题上 */
-.hero-window .aw.ui-panel {
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 8%),
-    0 10px 20px -10px rgb(0 0 0 / 24%);
 }
 
 /* 较矮的视口（如 760–860px 高）：收紧开场的行距，让「进入管理控制台」完整留在首屏 */
@@ -308,47 +289,42 @@
   }
 }
 
-/* 平板（761–1100px）：左右分栏收成单列，标题与说明在上，两张部件卡在下面 */
+/* 平板（761–1100px）：首屏单列居中 */
 @media (max-width: 1100px) {
   .ts-exploded {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'title' 'context' 'action' 'work';
+    grid-template-areas: 'menu' 'title' 'context' 'action';
     align-content: start;
   }
 }
 
-/* 桌面壳层的内容列也可能窄于视口断点，按容器宽度收成单列，避免标题与行动区重叠。 */
+/* 桌面壳层的内容列也可能窄于视口断点，按容器宽度收成单列。 */
 @container lp-content (max-width: 760px) {
   .ts-exploded {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'title' 'context' 'action' 'work';
+    grid-template-areas: 'menu' 'title' 'context' 'action';
     min-block-size: auto;
   }
 }
 
 @container lp-content (min-width: 761px) {
   .ts-exploded {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: auto auto auto 1fr;
-    grid-template-areas:
-      'menu menu'
-      'title work'
-      'context work'
-      'action work';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas: 'menu' 'title' 'context' 'action';
   }
   .ts-exploded > .title {
     font-size: clamp(2.25rem, 4.1vw, 3.9rem);
-    align-self: start;
   }
 }
-/* 手机：单列，标题与行动在上，窗口和部件卡按名称纵向堆叠 */
+/* 手机：单列居中 */
 @media (max-width: 760px) {
   .ts-exploded {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    grid-template-areas: 'menu' 'title' 'context' 'action' 'work';
+    grid-template-areas: 'menu' 'title' 'context' 'action';
     min-block-size: auto;
     row-gap: var(--s-4, 16px);
   }
@@ -365,10 +341,6 @@
   }
   .ts-exploded > .title {
     font-size: clamp(1.65rem, 8vw, 2.5rem);
-    align-self: start;
-  }
-  .ts-exploded > .work {
-    margin-block-start: var(--s-2, 8px);
   }
 }
 
@@ -407,14 +379,14 @@ html[data-hero-phase='night'] .lp-hero {
   --lp-key-to: color-mix(in oklab, var(--p-accent) 80%, white);
   background:
     var(--g-fine-dither),
-    radial-gradient(52% 38% at 72% 24%, color-mix(in oklab, var(--p-accent) 18%, transparent), transparent 78%),
+    radial-gradient(54% 40% at 50% 30%, color-mix(in oklab, var(--p-accent) 18%, transparent), transparent 78%),
     linear-gradient(to bottom, var(--p-inv-bg), color-mix(in oklab, var(--p-inv-bg) 82%, var(--p-accent)));
 }
 
 html[data-hero-phase='dusk'] .lp-hero {
   background:
     var(--g-fine-dither),
-    radial-gradient(50% 34% at 74% 22%, color-mix(in oklab, var(--p-accent) 14%, transparent), transparent 76%),
+    radial-gradient(52% 36% at 50% 28%, color-mix(in oklab, var(--p-accent) 14%, transparent), transparent 76%),
     linear-gradient(to bottom, color-mix(in oklab, var(--p-inv-bg) 92%, var(--p-accent)), var(--p-inv-bg));
 }
 
@@ -434,11 +406,6 @@ html[data-hero-phase='night'] .lp-hero::after {
   background-size: 736px 656px, 300px 264px, 408px 368px, 604px 548px;
   background-position: 40px 60px, 156px 98px, 72px 224px, 274px 40px;
   opacity: 0.7;
-}
-
-html[data-hero-phase='dusk'] .ts-exploded > .work .aw,
-html[data-hero-phase='night'] .ts-exploded > .work .aw {
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 7%), 0 24px 48px -20px rgb(0 0 0 / 55%);
 }
 
 html[data-hero-phase='dusk'] .ts-exploded > .action > .ts-button,

@@ -1,10 +1,9 @@
 <script setup lang="ts">
   import { CONSOLE_HREF } from '../links';
-  import AppWindow from './AppWindow.vue';
 
   /**
-   * 开场：左侧标题、说明与动作，右侧一个完整的管理控制台窗口。
-   * 窗口随页面一起滚动，不做常驻侧栏。
+   * 开场：只留标题、说明与一个动作，全部居中。
+   * 首屏不放示例窗口，示例留给下面的板块，首屏只负责把话说完。
    */
 </script>
 
@@ -30,9 +29,5 @@
     <div class="action"
       ><a class="ts-button" :href="CONSOLE_HREF"><span>进入管理控制台</span></a></div
     >
-
-    <div class="work hero-window">
-      <AppWindow view="apps" />
-    </div>
   </section>
 </template>
