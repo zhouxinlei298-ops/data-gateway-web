@@ -3,16 +3,16 @@
   import SignatureCard from './SignatureCard.vue';
 
   const SECURITY: readonly { name: string; fact: string }[] = [
-    { name: '签名', fact: '签名算法 SPARK1-HMAC-SHA256，密钥版本随请求头携带' },
-    { name: '防重放', fact: '校验时间戳与随机数，同一随机数在有效期内不可重复使用' },
+    { name: '签名', fact: 'SPARK1-HMAC-SHA256，密钥版本随请求头携带' },
+    { name: '防重放', fact: '校验时间戳与随机数，有效期内不可重复使用' },
     { name: '加密', fact: '请求体按数据资源配置用国密 SM4 加密' },
-    { name: '访问规则', fact: '按应用规则里的 IP 网段放行来源地址' },
+    { name: '访问规则', fact: '按应用规则的 IP 网段放行来源地址' },
   ];
   const TENANT: readonly { name: string; fact: string }[] = [
     { name: '按租户隔离', fact: '应用、数据资源、规则、任务按租户标识隔离' },
-    { name: '全局与授权', fact: '数据模型全局维护，按租户范围授权；映射规则与规则模板全局共享' },
-    { name: '签名密钥', fact: '每个租户一套签名密钥，密钥始终遮蔽显示' },
-    { name: '短信', fact: '短信中心按租户挂载短信配置，支持阿里云与腾讯云' },
+    { name: '全局与授权', fact: '模型全局维护、按租户授权，规则全局共享' },
+    { name: '签名密钥', fact: '每租户一套，始终遮蔽显示' },
+    { name: '短信', fact: '按租户挂载配置，支持阿里云与腾讯云' },
   ];
 </script>
 

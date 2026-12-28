@@ -96,8 +96,8 @@ main dd,
   display: grid;
   grid-template-columns: minmax(8em, 12rem) minmax(0, 1fr);
   gap: 16px;
-  padding-block: 14px;
-  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--ink) 13%, transparent);
+  padding-block: 10px;
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--ink) 9%, transparent);
 }
 .lp-facts dt {
   margin: 0;
@@ -526,6 +526,25 @@ main > section.lp-stages {
   box-shadow:
     0 1px 2px rgb(0 0 0 / 6%),
     0 18px 36px -22px rgb(0 0 0 / 26%);
+}
+
+/* 交换流程是全页最长的一段，给它一层独立的主色光晕做视觉锚点，
+   白色产品窗口浮在光晕上，段落不再是一整片平铺的空白 */
+#exchange {
+  position: relative;
+  isolation: isolate;
+}
+#exchange::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(72% 62% at 50% 46%, color-mix(in oklab, var(--p-accent) 9%, transparent), transparent 72%);
+}
+html[data-hero-phase='dusk'] #exchange::before,
+html[data-hero-phase='night'] #exchange::before {
+  background: radial-gradient(72% 62% at 50% 46%, color-mix(in oklab, var(--p-accent) 15%, transparent), transparent 72%);
 }
 /* 功能全景板块的窗口独立成一块，与上方三卡清单留出呼吸 */
 .lp-panel {

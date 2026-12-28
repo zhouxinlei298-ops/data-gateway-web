@@ -4,9 +4,9 @@
     { name: '第一版入口', fact: '不要求签名', code: 'POST /openapi/exchangeData' },
     { name: '第二版入口', fact: '不要求签名', code: 'POST /openapi/V2/exchangeData' },
     { name: '第三版入口', fact: '需要签名与加密', code: 'POST /openapi/V3/exchangeData' },
-    { name: '客户端 SDK', fact: 'Java 8（Spring Boot 2）与 Java 21（Spring Boot 3）两个版本' },
-    { name: '短信', fact: '阿里云与腾讯云，按租户挂载短信配置' },
-    { name: '告警', fact: '钉钉与企业微信告警接口，只有服务端接口' },
+    { name: '客户端 SDK', fact: 'Java 8 / Spring Boot 2 与 Java 21 / Spring Boot 3' },
+    { name: '短信', fact: '阿里云与腾讯云' },
+    { name: '告警', fact: '钉钉与企业微信' },
     { name: '源码', fact: '托管在 Gitee 与 GitHub' },
   ];
   const EVENTS: readonly { time: string; event: string; status: string; ok: boolean }[] = [
@@ -34,7 +34,7 @@
           </dd>
         </div>
       </dl>
-      <p class="lp-note lp-note--tight">下面是任务实例与运行数据的示例记录，失败实例可进入「任务日志」查看请求报文与错误信息。</p>
+      <p class="lp-note lp-note--tight">任务实例与运行数据的示例记录，失败实例可进入「任务日志」查看报文与错误。</p>
       <div class="lp-events" data-reveal="fade">
         <div class="lp-events__head"><span>发生时间</span><span>任务 / 事件</span><span>状态</span></div>
         <div v-for="row in EVENTS" :key="row.time + row.event" class="lp-events__row">
