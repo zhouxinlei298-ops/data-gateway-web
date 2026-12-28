@@ -14,3 +14,6 @@ src/**/*.js.map
 .idea/
 
 .acceptance-shots
+
+# 落地页的本地检查产物（look 截图、style 生成的草稿）
+.taste-skill/

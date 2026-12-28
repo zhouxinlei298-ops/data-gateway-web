@@ -66,6 +66,7 @@ data-gateway-web/
 │   ├── App.vue       # 根组件
 │   └── main.ts       # 应用入口
 ├── config/           # Vite 构建配置（dev / prod / optimize）
+├── landing/          # 落地页入口页（站点访问 /landing/），源码在 src/views/landing/
 ├── public/           # 公共静态资源
 ├── scripts/          # 辅助脚本
 ├── Dockerfile        # 容器构建（多阶段 node → nginx）
@@ -98,11 +99,26 @@ pnpm run build
 # 普通构建（跳过类型检查的打包配置）
 pnpm run build:normal
 
+# 只构建落地页到 dist/landing/（需先有一次管理后台构建提供公共文件）
+pnpm run build:landing
+
 # 代码检查与自动修复
 pnpm run lint:eslint
+
+# 全量门禁：组件契约脚本 + ESLint（不自动修改）
+pnpm run lint:check
 ```
 
 > `pnpm run build` 会先执行 `vue-tsc --noEmit --skipLibCheck` 做整库类型检查，类型错误会导致构建失败。
+
+## 落地页
+
+落地页 `/landing/` 是同仓的独立入口：入口页 `landing/index.html`，源码 `src/views/landing/`，由 `config/vite.config.landing.mts` 单独构建到 `dist/landing/`。它不并入管理后台的入口和 vendor 块，管理后台的产物不变；`pnpm run build` 依次产出两者，现有 Nginx 规则（`try_files $uri $uri/ /index.html`）即可访问 `/landing/`。
+
+- 页面只用一个应用窗口组件（`src/views/landing/module/AppWindow.vue`），各板块切换它的视图；窗口里的数据是演示用的示例，右上角标注「示例」。
+- 主色、文字色取自 `src/assets/style/sp-palette.less`（见 `src/views/landing/tokens.less`），落地页源码里不写主色字面量。
+- 界面样式库、图标与字体的静态文件在 `public/assets/` 与 `public/landing/`，由管理后台那次构建拷贝到站点根；只跑 `pnpm run build:landing` 不会拷贝公共文件，新增 `public/` 下的文件后要跑完整构建。
+- 关系图的内容与工作区文档库里的 archify 架构图同源：`docs/data-gateway/process/landing-exchange-overview.html`。
 
 ## 环境变量
 

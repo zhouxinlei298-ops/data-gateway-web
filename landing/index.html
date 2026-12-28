@@ -1,0 +1,66 @@
+<!doctype html>
+<html
+  lang="zh-CN"
+  data-type="software"
+  data-radius="soft"
+  data-action="accent"
+  data-buttons="solid"
+  data-density="regular"
+  data-heading-reveal="fade"
+  data-motion
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>数据网关 · 多租户数据交换网关系统 V1.0</title>
+    <meta
+      name="description"
+      content="多租户数据交换网关系统 V1.0：统一接入外部应用推送的数据，依次完成来源 IP 校验、应用识别、签名验证、加解密、结构校验与字段映射，再按转换任务分发到目标应用，响应沿原路转换后返回。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="数据网关 · 多租户数据交换网关系统 V1.0" />
+    <meta property="og:description" content="一个网关，打通上下游所有系统。校验、转换、分发与运行数据都在一条链路上完成。" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+    <!-- CSP：只放行同源脚本与样式，字体走同源与 data:（font.css 内嵌字体），不接第三方 CDN。 -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    />
+    <!-- 界面样式库，顺序按 starter：system → motion → backgrounds → layout → icons → ui -->
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+    <link rel="stylesheet" href="/landing/font.css" />
+    <link rel="stylesheet" href="/landing/menu.css" />
+    <!-- 调色板与字体变量：主色、文字色取自管理后台的 sp-palette.less（见 tokens.less），置于 layout.css 之后 -->
+    <link rel="stylesheet" href="/src/views/landing/tokens.less" />
+    <!-- 页面自有样式，置于界面样式库之后 -->
+    <link rel="stylesheet" href="/src/views/landing/landing.css" />
+    <script src="/landing/boot.js"></script>
+    <script src="/assets/backgrounds/backgrounds.js"></script>
+  </head>
+  <body class="bg-paper bg-ruled">
+    <noscript>
+      <p
+        style="
+          margin: 24px;
+          font:
+            16px/1.6 system-ui,
+            sans-serif;
+        "
+      >
+        此页面需要启用 JavaScript 才能展示。<a href="/">进入管理控制台</a>
+      </p>
+    </noscript>
+    <div id="landing"></div>
+    <script type="module" src="/src/views/landing/main.ts"></script>
+  </body>
+</html>

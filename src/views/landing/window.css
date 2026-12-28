@@ -1,0 +1,661 @@
+/* 应用窗口：页面上唯一的产品视觉。全部取色自界面样式库的 --fx-* 通道，字号不小于 13px，窄容器下自动收列。 */
+.aw {
+  --ui-radius: 12px;
+  --ui-font: var(--font-text);
+  --ui-mono: var(--font-mono);
+  --fx-bg: var(--p-surface);
+  --fx-ink: var(--p-ink);
+  --fx-muted: var(--p-muted);
+  --fx-accent: var(--p-accent);
+  --fx-accent-ink: var(--p-accent-ink);
+  --fx-surface: color-mix(in oklab, var(--p-ink) 4%, var(--p-surface));
+  container: aw / inline-size;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  margin: 0;
+  overflow: hidden;
+  text-align: start;
+  letter-spacing: normal;
+}
+.aw .ui-icon {
+  stroke-width: 2;
+}
+.aw__bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  block-size: 40px;
+  padding: 0 12px 0 14px;
+  border-bottom: 1px solid var(--u-line);
+  background: var(--u-fill);
+  white-space: nowrap;
+}
+.aw__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--u-ink);
+}
+.aw__logo {
+  display: block;
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+}
+/* 顶栏三个分组：当前分组用主色淡底，同后台的菜单选中 */
+.aw__groups {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-inline-start: 8px;
+}
+.aw__groups > span {
+  display: inline-flex;
+  align-items: center;
+  block-size: 26px;
+  padding: 0 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw__groups > .is-on {
+  background: var(--u-tint);
+  color: var(--u-accent-text);
+  font-weight: 500;
+}
+
+/* 视图切换：新视图淡入上浮 */
+.awv {
+  display: grid;
+  gap: 12px;
+  animation: aw-in 260ms var(--u-ease) both;
+}
+@keyframes aw-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .awv {
+    animation: none;
+  }
+}
+
+/* 卡片：弹窗与开场部件 */
+.aw__card {
+  display: grid;
+  align-content: start;
+  inline-size: min(100%, 460px);
+  padding: 20px 22px;
+  background: var(--u-bg);
+  border: 1px solid var(--u-line);
+  border-radius: 12px;
+  box-shadow: var(--u-shadow-sm);
+}
+/* bare：只留一张卡片，不带窗口外壳 */
+.aw--bare {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+.aw--bare .aw__bar {
+  display: none;
+}
+.aw--bare .aw__card {
+  inline-size: 100%;
+  box-shadow: var(--u-shadow);
+}
+.awv--dialog {
+  justify-items: center;
+}
+.awc__head {
+  display: grid;
+  gap: 4px;
+}
+.awv h4 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--u-ink);
+}
+.awc__head p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--u-muted);
+}
+.awc__label {
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.awc__field {
+  display: grid;
+  gap: 6px;
+}
+/* 取值模式：单选按钮组，选中项用主色描边与淡底 */
+.awc__radios {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.awc__radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--u-bg);
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+  font-size: 13px;
+  color: var(--u-ink);
+  white-space: nowrap;
+}
+.awc__radio > i {
+  flex: none;
+  inline-size: 12px;
+  block-size: 12px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+}
+.awc__radio.is-on {
+  background: var(--u-tint);
+  color: var(--u-accent-text);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1.5px var(--u-accent);
+}
+.awc__radio.is-on > i {
+  border: 3px solid var(--u-accent);
+  background: var(--u-bg);
+  box-shadow: none;
+}
+.awc__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.awc__actions .ui-btn {
+  min-inline-size: 72px;
+  block-size: 32px;
+  font-size: 13px;
+}
+
+/* 规则区块与生效顺序 */
+.aw-rules {
+  display: grid;
+  gap: 6px;
+}
+.aw-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--u-fill);
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw-rule b {
+  min-inline-size: 0;
+  font-weight: 500;
+  color: var(--u-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.aw-chain {
+  display: grid;
+  gap: 6px;
+}
+.aw-chain__label {
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw-chain ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aw-chain li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--u-ink);
+}
+.aw-chain li:not(:last-child)::after {
+  content: '→';
+  color: var(--u-soft);
+}
+
+/* 管理控制台：侧栏 + 主区 */
+.aw__body {
+  display: grid;
+  grid-template-columns: 172px minmax(0, 1fr);
+}
+.aw__side {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  padding: 10px 8px;
+  border-inline-end: 1px solid var(--u-line);
+  background: var(--u-fill);
+}
+.aw__nav {
+  display: flex;
+  align-items: center;
+  block-size: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw__nav.is-on {
+  background: var(--u-tint);
+  color: var(--u-accent-text);
+  font-weight: 500;
+}
+.aw__main {
+  min-inline-size: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.aw__crumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  block-size: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--u-line);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.aw__crumb > span:first-child {
+  color: var(--u-muted);
+}
+.aw__crumb i {
+  font-style: normal;
+  color: var(--u-soft);
+}
+.aw__crumb b {
+  font-weight: 500;
+  color: var(--u-ink);
+}
+.aw__search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  block-size: 28px;
+  min-inline-size: 0;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--u-bg);
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+  color: var(--u-soft);
+}
+.aw__search .ui-icon {
+  inline-size: 14px;
+  block-size: 14px;
+}
+.aw__view {
+  min-inline-size: 0;
+  padding: 12px 16px 16px;
+}
+
+/* 表格：行间靠留白，线只出现在表头下 */
+.awt-block {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.awt-block__title {
+  margin: 0;
+  padding: 4px 4px 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--u-ink);
+}
+.awt {
+  display: grid;
+}
+.awt__row {
+  display: grid;
+  align-items: center;
+  gap: 0 12px;
+  min-block-size: 36px;
+  padding: 4px;
+  font-size: 13px;
+  color: var(--u-ink);
+}
+.awt > .awt__head {
+  color: var(--u-soft);
+  box-shadow: inset 0 -1px 0 var(--u-line);
+}
+.awt__row > span {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.awt__name {
+  font-weight: 500;
+}
+.awt__row.is-sel {
+  background: var(--u-tint);
+}
+.aw-mono {
+  font-family: var(--ui-mono);
+}
+.aw-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--u-muted);
+}
+.aw-st::before {
+  content: '';
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.aw-st--on {
+  color: var(--u-accent-text);
+}
+.aw-st--fail {
+  color: #b42318;
+}
+/* 应用链路：源应用 → 目标应用 */
+.aw-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aw-link__tag {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--u-fill-2);
+  font-style: normal;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--u-muted);
+}
+.aw-link .ui-icon,
+.aw-pair .ui-icon {
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+  color: var(--u-soft);
+}
+/* 转换配置：已启用环节数 / 4 + 查看转换配置 */
+.aw-config {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.aw-config b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.aw-config span {
+  color: var(--u-accent-text);
+}
+/* 两行的单元格：实例 ID + 任务名、源字段 → 目标字段 */
+.aw-two {
+  display: grid;
+  gap: 1px;
+}
+.aw-two b {
+  font-weight: 500;
+}
+.aw-two span {
+  color: var(--u-muted);
+}
+/* 值映射：源值 → 目标值 */
+.aw-pair {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.aw-pair b {
+  font-weight: 500;
+}
+.aw-detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--u-tint);
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw-detail b {
+  color: var(--u-accent-text);
+  font-weight: 500;
+}
+.aw-detail .ui-icon {
+  flex: none;
+  color: var(--u-accent);
+}
+
+/* 键值行 */
+.aw-kv {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.aw-kv__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 34px;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw-kv__row b {
+  min-inline-size: 0;
+  font-weight: 400;
+  color: var(--u-ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 流程节点：一条线串起向导的三步，已完成的节点用主色描边 */
+.aw-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.aw-node {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--u-bg);
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+}
+.aw-node b {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--u-ink);
+  white-space: nowrap;
+}
+.aw-node span {
+  font-size: 13px;
+  color: var(--u-muted);
+  white-space: nowrap;
+}
+.aw-node:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline-start: calc(100% + 4px);
+  inline-size: 20px;
+  block-size: 1px;
+  background: var(--u-line-2);
+}
+.aw-node.is-gate {
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--u-accent) 50%, transparent);
+}
+.aw-help {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+
+/* 租户管理：卡片网格 */
+.aw-tenants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.aw-tenant {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--u-bg);
+  box-shadow: inset 0 0 0 1px var(--u-line-2);
+}
+.aw-tenant--new {
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  min-block-size: 104px;
+  border: 1px dashed var(--u-line-2);
+  box-shadow: none;
+  color: var(--u-accent-text);
+}
+.aw-tenant--new b {
+  font-size: 13px;
+  font-weight: 500;
+}
+.aw-tenant__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.aw-tenant__head b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--u-ink);
+}
+.aw-tenant__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--u-muted);
+}
+.aw-tenant__row b {
+  font-weight: 400;
+  color: var(--u-ink);
+}
+
+/* 窄容器：先收起顶栏分组与次要列，再收起侧栏 */
+@container aw (width < 760px) {
+  .awt--lg {
+    display: none;
+  }
+}
+@container aw (width < 600px) {
+  .aw__side {
+    display: none;
+  }
+  .aw__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .aw__groups {
+    display: none;
+  }
+  .awt--md {
+    display: none;
+  }
+  .aw__search {
+    display: none;
+  }
+  .aw-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .aw-node:not(:last-child)::after {
+    top: calc(100% + 4px);
+    inset-inline-start: 16px;
+    inline-size: 1px;
+    block-size: 12px;
+  }
+  .aw-tenants {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .awc__radios {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- 主色与管理后台一致 ----------
+   界面样式库默认「实底按钮用墨色」；这里改成主色蓝，选中态用一级淡蓝（同后台的菜单与表格选中）。 */
+.aw .ui-btn:not(.ui-btn--ghost, .ui-btn--quiet) {
+  background: var(--u-accent);
+  color: var(--u-accent-ink);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 18%),
+    0 1px 2px rgb(0 0 0 / 16%);
+}
+
+/* 通用表格视图：列模板由数据给出，宽窄两套；窄窗口里次要列（awt--md）收起后自动改用窄模板 */
+.awt--dyn {
+  --tpl: var(--tpl-wide, minmax(0, 1.7fr) minmax(0, 1fr));
+}
+.awt--dyn.awt__row,
+.awt--dyn .awt__row {
+  grid-template-columns: var(--tpl);
+}
+.awt--dyn .awt__row > .ui-chip {
+  justify-self: start;
+}
+@container aw (width < 600px) {
+  .awt--dyn {
+    --tpl: var(--tpl-narrow, minmax(0, 1.7fr) minmax(0, 1fr));
+  }
+}
+
+/* 极窄屏：长地址不再把单元格撑出窗口 */
+.aw-kv,
+.aw-kv__row,
+.aw-link,
+.aw-detail {
+  min-inline-size: 0;
+}

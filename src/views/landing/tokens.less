@@ -1,0 +1,41 @@
+/* 落地页的调色板与字体变量（界面样式库的 --p-* 通道）。
+ * 主色、文字色与后台同源：全部取自 sp-palette.less。换品牌色只改那里。 */
+@import (reference) '../../assets/style/sp-palette.less';
+
+:root {
+  /* 页面底色：一级淡蓝混白，近白但不是纯白，白色窗口与卡片浮在它上面才有层次 */
+  --p-bg: color-mix(in oklab, @arcoblue-1 70%, #ffffff);
+  --p-surface: #ffffff;
+  --p-ink: @gray-10;
+  --p-muted: @gray-8;
+  --p-accent: @arcoblue-6;
+  --p-accent-ink: #ffffff;
+  --p-action: @arcoblue-6;
+  --p-action-ink: #ffffff;
+  --p-accent-soft: @arcoblue-1;
+  --p-accent-deep: @arcoblue-9;
+  /* 深色侧（结尾）：带主色蓝调的深色。取主色的色相混入文字主色，不用色阶里偏靛的第九、十级蓝 */
+  --p-inv-bg: color-mix(in oklab, @arcoblue-6 20%, @gray-10);
+  --p-inv-surface: color-mix(in oklab, @arcoblue-6 14%, @gray-9);
+  --p-inv-ink: #ffffff;
+  --p-inv-muted: @gray-4;
+  /* 深色侧的按钮仍用主色：亮一级的蓝上白字对比度不够，主色蓝上是 5.2:1 */
+  --p-inv-accent: @arcoblue-6;
+  --p-inv-accent-ink: #ffffff;
+  --p-inv-action: @arcoblue-6;
+  --p-inv-action-ink: #ffffff;
+  /* 标题：主体用后台的文字主色（沉稳的蓝黑），每个标题里只给一个关键词上主色 */
+  --heading-ink: @gray-10;
+  --heading-key: @arcoblue-6;
+
+  --font-display:
+    'Instrument Sans', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-text:
+    'Instrument Sans', 'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.02em;
+  --display-stretch: 96%;
+  --ly-scale: 1.04;
+}
