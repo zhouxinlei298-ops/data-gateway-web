@@ -14,7 +14,8 @@
   <section id="next" class="section own ground-inverse bg-deep" data-own="next" aria-labelledby="next-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="next-h" data-reveal="heading"><em class="lp-key">四步</em>接入一个应用</h2>
+        <p class="lp-sec-tag">08 · 四步接入</p>
+        <h2 id="next-h" data-reveal="heading"><em class="lp-key">四步</em><span class="lp-keep">接入一个应用</span></h2>
       </div>
       <div class="grid">
         <ol class="span-12 lp-next">

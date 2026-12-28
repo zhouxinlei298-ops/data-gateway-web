@@ -17,7 +17,8 @@
   <section id="security" class="section own" data-own="security" aria-labelledby="security-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="security-h" data-reveal="heading">签名、加密与<em class="lp-key">租户隔离</em></h2>
+        <p class="lp-sec-tag">06 · 安全与租户</p>
+        <h2 id="security-h" data-reveal="heading"><span class="lp-keep">签名、加密与</span><em class="lp-key">租户隔离</em></h2>
         <p class="t-lead">数据面按应用身份验签解密，管理面按租户隔离配置。</p>
       </div>
 

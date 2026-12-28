@@ -61,7 +61,8 @@
     <div class="lp-stages__stage">
       <div class="lp-stages__wrap">
         <div class="lp-stages__copy">
-          <h2 id="exchange-h" class="lp-stages__heading">一次数据交换，<em class="lp-key">六步</em>走完</h2>
+          <p class="lp-sec-tag">03 · 交换流程</p>
+          <h2 id="exchange-h" class="lp-stages__heading"><span class="lp-keep">一次数据交换，</span><em class="lp-key">六步</em>走完</h2>
           <ol class="lp-steps">
             <li
               v-for="(step, index) in STEPS"

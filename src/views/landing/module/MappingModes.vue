@@ -41,7 +41,8 @@
   <section id="modes" class="section own" data-own="modes" aria-labelledby="modes-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="modes-h" data-reveal="heading">四种映射模式，<em class="lp-key">规则</em>跟着变</h2>
+        <p class="lp-sec-tag">04 · 映射模式</p>
+        <h2 id="modes-h" data-reveal="heading"><span class="lp-keep">四种映射模式，</span><em class="lp-key">规则</em>跟着变</h2>
         <p class="t-lead">下面是标注过的示例。选一种取值模式，看窗口里的规则怎么变。这里不会真的保存。</p>
       </div>
       <div class="grid">

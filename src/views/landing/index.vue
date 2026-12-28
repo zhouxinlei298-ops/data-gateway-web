@@ -10,7 +10,6 @@
   import NextSteps from './module/NextSteps.vue';
   import OpenApi from './module/OpenApi.vue';
   import SecurityTenant from './module/SecurityTenant.vue';
-  import StatsBand from './module/StatsBand.vue';
   import { CONSOLE_HREF, SERVER_REPOS, WEB_REPOS } from './links';
   import { landingMappingMode, landingWindowView, setLandingWindowView } from './module/window-state';
 
@@ -57,7 +56,6 @@
     </aside>
     <div class="lp-shell__content">
       <HeroOpening />
-      <StatsBand />
       <FeatureMap />
       <ExchangeMap />
       <ExchangeStage />

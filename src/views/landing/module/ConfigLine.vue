@@ -58,7 +58,8 @@
   <section id="config" class="section own" data-own="config" aria-labelledby="config-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="config-h" data-reveal="heading">从<em class="lp-key">数据模型</em>到工作流，一条配置主线</h2>
+        <p class="lp-sec-tag">05 · 配置主线</p>
+        <h2 id="config-h" data-reveal="heading">从<em class="lp-key">数据模型</em>到工作流，<span class="lp-keep">一条配置主线</span></h2>
         <p class="t-lead">数据模型、数据资源、规则、任务、工作流，按这个顺序配好，一次数据交换就能跑起来。</p>
       </div>
 

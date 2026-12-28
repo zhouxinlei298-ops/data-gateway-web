@@ -12,6 +12,13 @@
   --p-accent-ink: #ffffff;
   --p-action: @arcoblue-6;
   --p-action-ink: #ffffff;
+  /* 标题关键词渐变的亮色端点，深色时段通过 --lp-key-from/to 提亮。 */
+  --lp-grad-end: @arcoblue-5;
+  --lp-key-from: var(--p-accent);
+  --lp-key-to: var(--lp-grad-end);
+  /* 浅色区域的页面主按钮用近黑，深色区域由 opening.css 恢复为主色蓝。 */
+  --lp-btn: @gray-10;
+  --lp-btn-ink: #ffffff;
   --p-accent-soft: @arcoblue-1;
   --p-accent-deep: @arcoblue-9;
   /* 深色侧（结尾）：带主色蓝调的深色。取主色的色相混入文字主色，不用色阶里偏靛的第九、十级蓝 */
@@ -38,4 +45,5 @@
   --display-tracking-xl: -0.02em;
   --display-stretch: 96%;
   --ly-scale: 1.04;
+  --air-side: clamp(6rem, 8vw, 8rem);
 }

@@ -61,7 +61,8 @@
   <section id="map" class="section own" data-own="map" aria-labelledby="map-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="map-h" data-reveal="heading"><em class="lp-key">源应用</em>进，多个目标应用出</h2>
+        <p class="lp-sec-tag">02 · 数据交换</p>
+        <h2 id="map-h" data-reveal="heading"><em class="lp-key">源应用</em>进，<span class="lp-keep">多个目标应用</span>出</h2>
         <p class="t-lead">每个源应用只接网关一处。网关按转换任务把数据并行分发到多个目标应用，响应沿原路转换后返回。</p>
       </div>
       <div class="lp-diagram">

@@ -6,9 +6,48 @@ h3 .lp-key {
   color: var(--heading-key);
   white-space: nowrap;
 }
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 .lp-key,
+  h2 .lp-key {
+    background-image: linear-gradient(100deg, var(--lp-key-from, var(--p-accent)) 30%, var(--lp-key-to, var(--lp-grad-end)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* 板块编号标签：mono 小字加短横线，串起整页叙事。 */
+.lp-sec-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0 0 var(--s-3, 12px);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--p-accent);
+}
+
+.lp-sec-tag::before {
+  content: '';
+  inline-size: 2.25rem;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
 /* 标题里不能拆开的短语 */
 .lp-keep {
   white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .lp-keep,
+  h1 .lp-key,
+  h2 .lp-key {
+    white-space: normal;
+  }
 }
 /* 大标题用后台的文字主色；深色结尾段里跟着段落反色 */
 main {
@@ -92,7 +131,7 @@ main > section.lp-stages {
   top: 0;
   block-size: 100svh;
   display: grid;
-  align-items: center;
+  align-items: safe center;
   overflow: clip;
 }
 .lp-stages__wrap {
@@ -121,6 +160,11 @@ main > section.lp-stages {
 }
 .lp-stages:not(.is-pinned) .lp-stages__wrap {
   padding-block: var(--s-6, 32px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lp-stages:not(.is-pinned) .lp-step__win {
+  max-inline-size: 46rem;
 }
 .lp-steps {
   margin: 0;
@@ -437,62 +481,6 @@ main > section.lp-stages {
   color: var(--muted);
 }
 
-/* ---------- 功能全景：三组清单，靠顶部一道细线与留白分组，不做卡片 ---------- */
-.lp-matrix {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-7, 48px) clamp(2rem, 4vw, 4rem);
-}
-.lp-matrix__group {
-  padding-block-start: var(--s-3, 12px);
-  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--ink) 18%, transparent);
-}
-/* 组标题：桌面是普通标题；手机上是折叠开关（默认收起），右侧显示项数 */
-.lp-matrix__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  margin: 0 0 var(--s-2, 8px);
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: normal;
-}
-summary.lp-matrix__head {
-  list-style: none;
-  cursor: pointer;
-}
-summary.lp-matrix__head::-webkit-details-marker {
-  display: none;
-}
-.lp-matrix__head:focus-visible {
-  outline: 2px solid var(--action);
-  outline-offset: 3px;
-}
-.lp-matrix__count {
-  display: none;
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--muted);
-}
-.lp-matrix__group ul {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.lp-matrix__group li {
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-@media (max-width: 1023px) {
-  .lp-matrix {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 /* ---------- 左右分栏：文字一栏、窗口一栏，两栏顶部对齐 ---------- */
 .lp-split {
   align-items: start;
@@ -674,17 +662,17 @@ summary.lp-matrix__head::-webkit-details-marker {
 }
 
 /* ---------- 数据带：紧跟首屏的一条四格数字，上下留白比常规板块紧 ---------- */
-main > section.lp-stats {
+.lp-stats {
   padding-block: var(--s-6, 32px);
 }
-main > section.lp-stats + section {
+/* 数据带并入板块后，跟在后面的标题块留出板块级间距 */
+.lp-stats + .section-head {
   padding-block-start: var(--s-7, 48px);
 }
 .lp-stats__wrap {
   box-sizing: border-box;
-  inline-size: min(100%, calc(var(--container, 1240px) + 2 * var(--gut, 80px)));
-  margin-inline: auto;
-  padding-inline: max(var(--gut, 80px), 20px);
+  inline-size: 100%;
+  padding-inline: 0;
   margin-block: 0;
   padding-block: 0;
   list-style: none;
@@ -789,15 +777,8 @@ main > section.lp-stats + section {
   .lp-switch__row,
   .lp-switch__row--4,
   .lp-next,
-  .lp-repos,
-  .lp-matrix {
+  .lp-repos {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .lp-matrix__count {
-    display: inline;
-  }
-  details.lp-matrix__group:not([open]) .lp-matrix__head {
-    margin-block-end: 0;
   }
   .lp-close {
     flex-direction: column;
@@ -827,4 +808,234 @@ main > section.lp-stats + section {
   .lp-stats__wrap {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* 关系图节点只保留柔和阴影，避免独立描边破坏整页节奏。 */
+.lp-diagram .dg {
+  --dg-border: transparent;
+}
+
+/* 整页光斑底纹，替代规则网格底纹。 */
+body.bg-paper {
+  background-image:
+    radial-gradient(36% 30% at 10% 6%, color-mix(in oklab, var(--p-accent) 9%, transparent), transparent 72%),
+    radial-gradient(28% 26% at 88% 20%, color-mix(in oklab, var(--p-accent) 7%, transparent), transparent 72%),
+    radial-gradient(40% 32% at 52% 58%, color-mix(in oklab, var(--p-accent) 5.5%, transparent), transparent 74%),
+    radial-gradient(32% 28% at 18% 88%, color-mix(in oklab, var(--p-accent) 7%, transparent), transparent 72%);
+}
+
+/* 三卡清单：把同构的菜单组压缩成一个可扫描的叙事节点。 */
+.lp-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-5, 24px);
+  margin-block-start: var(--s-5, 24px);
+}
+
+.lp-trio__card {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2, 8px);
+  min-inline-size: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+  border-radius: var(--r-md, 12px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 24px 48px -24px rgb(0 0 0 / 12%);
+}
+
+.lp-trio__num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--p-accent);
+}
+
+.lp-trio__card:nth-child(2) {
+  background: color-mix(in oklab, var(--p-accent) 5%, var(--surface));
+}
+
+.lp-trio__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+summary.lp-trio__head {
+  cursor: pointer;
+  list-style: none;
+}
+
+summary.lp-trio__head::-webkit-details-marker {
+  display: none;
+}
+
+.lp-trio__count {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.lp-trio__lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.lp-trio .lp-facts--stack {
+  margin-block-start: var(--s-2, 8px);
+}
+
+.lp-trio .lp-facts__row {
+  padding-block: 10px;
+}
+
+.lp-trio .lp-facts__row:last-child {
+  box-shadow: none;
+}
+
+/* 事件行清单：任务实例与任务日志用三列表达时间、事件、状态。 */
+.lp-events {
+  margin-block-start: var(--s-5, 24px);
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: var(--r-md, 12px);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 24px 48px -24px rgb(0 0 0 / 12%);
+}
+
+.lp-events__head,
+.lp-events__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr) minmax(8rem, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.lp-events__head {
+  color: var(--muted);
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--p-ink) 12%, transparent);
+}
+
+.lp-events__row {
+  box-shadow: inset 0 -1px 0 color-mix(in oklab, var(--p-ink) 8%, transparent);
+}
+
+.lp-events__row:last-child {
+  box-shadow: none;
+}
+
+.lp-events__time {
+  font-family: var(--font-mono);
+  color: var(--muted);
+}
+
+.lp-events__name {
+  font-weight: 500;
+}
+
+.lp-events__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  color: var(--muted);
+}
+
+.lp-events__status::before {
+  content: '';
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.lp-events__status.is-ok {
+  color: var(--ink);
+}
+
+.lp-events__status.is-wait {
+  color: var(--p-accent);
+}
+
+@media (max-width: 760px) {
+  .lp-trio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-events__head {
+    display: none;
+  }
+
+  .lp-events__row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .lp-events__name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .lp-events__time {
+    grid-row: 2;
+  }
+
+  .lp-events__status {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+/* 黄昏与夜晚的整页深色适配，关键词渐变两端显式提亮。 */
+html[data-hero-phase='dusk'] body,
+html[data-hero-phase='night'] body {
+  --bg: var(--p-inv-bg);
+  --ink: var(--p-inv-ink);
+  --muted: var(--p-inv-muted);
+  --surface: var(--p-inv-surface);
+  --heading-ink: var(--p-inv-ink);
+  --heading-key: color-mix(in oklab, var(--p-accent) 62%, white);
+  --lp-key-from: color-mix(in oklab, var(--p-accent) 55%, white);
+  --lp-key-to: color-mix(in oklab, var(--p-accent) 80%, white);
+  background-image:
+    radial-gradient(36% 30% at 10% 6%, color-mix(in oklab, var(--p-accent) 13%, transparent), transparent 72%),
+    radial-gradient(28% 26% at 88% 20%, color-mix(in oklab, var(--p-accent) 10%, transparent), transparent 72%),
+    radial-gradient(40% 32% at 52% 58%, color-mix(in oklab, var(--p-accent) 8%, transparent), transparent 74%),
+    radial-gradient(32% 28% at 18% 88%, color-mix(in oklab, var(--p-accent) 10%, transparent), transparent 72%);
+}
+
+html[data-hero-phase='dusk'] body .aw,
+html[data-hero-phase='night'] body .aw,
+html[data-hero-phase='dusk'] body .lp-trio__card,
+html[data-hero-phase='night'] body .lp-trio__card,
+html[data-hero-phase='dusk'] body .lp-events,
+html[data-hero-phase='night'] body .lp-events {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 25%), 0 32px 64px -24px rgb(0 0 0 / 55%);
+}
+
+html[data-hero-phase='dusk'] body .lp-sec-tag,
+html[data-hero-phase='night'] body .lp-sec-tag,
+html[data-hero-phase='dusk'] body .lp-trio__num,
+html[data-hero-phase='night'] body .lp-trio__num {
+  color: color-mix(in oklab, var(--p-accent) 70%, white);
+}
+
+html[data-hero-phase='dusk'] .lp-diagram .dg,
+html[data-hero-phase='night'] .lp-diagram .dg {
+  --card: var(--p-inv-surface);
+  --dg-node: oklab(from var(--p-inv-surface) calc(l + 0.03) a b);
+}
+
+.bg-deep h1 .lp-key,
+.bg-deep h2 .lp-key {
+  --lp-key-from: color-mix(in oklab, var(--p-action) 62%, white);
+  --lp-key-to: color-mix(in oklab, var(--p-action) 85%, white);
 }
