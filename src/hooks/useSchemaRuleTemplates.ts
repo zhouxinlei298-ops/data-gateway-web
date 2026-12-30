@@ -8,11 +8,7 @@ interface Scope {
 }
 
 /** 编辑表单复用同一份启用列表，停用的历史引用只供回显。 */
-export default function useSchemaRuleTemplates(
-  schemaKind: string,
-  scope: () => Scope | null,
-  selection: () => string | null,
-) {
+export default function useSchemaRuleTemplates(schemaKind: string, scope: () => Scope | null, selection: () => string | null) {
   const templates = shallowRef<SchemaRuleTemplateVO[]>([]);
   const previous = shallowRef<SchemaRuleTemplateVO>();
   const loading = ref(false);

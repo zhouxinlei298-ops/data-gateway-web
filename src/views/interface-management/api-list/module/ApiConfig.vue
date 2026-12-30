@@ -87,7 +87,11 @@
           </SpACol>
           <SpACol v-if="formModel.rpcType !== 'database'" :span="12">
             <SpAFormItem name="requestDataSchemaTemplateCode" :label="requestDataSchemaLabel" required>
-              <SpSelectDS v-model="formModel.requestDataSchemaTemplateCode" :datasource="requestDataSchemaDataSource" :disabled="requestDataSchemaLoading" />
+              <SpSelectDS
+                v-model="formModel.requestDataSchemaTemplateCode"
+                :datasource="requestDataSchemaDataSource"
+                :disabled="requestDataSchemaLoading"
+              />
             </SpAFormItem>
           </SpACol>
           <SpACol v-if="formModel.apiRole === 'SOURCE'" :span="12">
@@ -113,7 +117,7 @@
       </section>
 
       <!-- 分区 3 · 响应定义（目标接口条件字段） -->
-      <section id="api-config-section-3" v-if="formModel.apiRole === 'TARGET'" class="api-config-section">
+      <section v-if="formModel.apiRole === 'TARGET'" id="api-config-section-3" class="api-config-section">
         <header class="api-config-section__head">
           <b>3 · 响应定义</b>
           <span>响应解析与出参结构</span>
@@ -121,12 +125,21 @@
         <SpARow :gutter="16">
           <SpACol v-if="formModel.rpcType !== 'database'" :span="12">
             <SpAFormItem name="responseResultSchemaTemplateCode" label="响应模型解析" required>
-              <SpSelectDS v-model="formModel.responseResultSchemaTemplateCode" :datasource="responseResultSchemaDataSource" :disabled="responseResultSchemaLoading" />
+              <SpSelectDS
+                v-model="formModel.responseResultSchemaTemplateCode"
+                :datasource="responseResultSchemaDataSource"
+                :disabled="responseResultSchemaLoading"
+              />
             </SpAFormItem>
           </SpACol>
           <SpACol v-if="formModel.rpcType !== 'database'" :span="12">
             <SpAFormItem name="responseDataSchemaTemplateCode" label="响应结构解析">
-              <SpSelectDS v-model="formModel.responseDataSchemaTemplateCode" :datasource="responseDataSchemaDataSource" :disabled="responseDataSchemaLoading" placeholder="不配置则目标响应原样返回" />
+              <SpSelectDS
+                v-model="formModel.responseDataSchemaTemplateCode"
+                :datasource="responseDataSchemaDataSource"
+                :disabled="responseDataSchemaLoading"
+                placeholder="不配置则目标响应原样返回"
+              />
             </SpAFormItem>
           </SpACol>
           <SpACol :span="12">
@@ -384,7 +397,12 @@
     { name: 'requestDataSchemaTemplateCode', label: '请求结构解析', section: 2, when: (model) => model.rpcType !== 'database' },
     { name: 'authType', label: '认证类型', section: 4 },
     { name: 'rateLimit', label: '限流值', section: 4 },
-    { name: 'responseResultSchemaTemplateCode', label: '响应模型解析', section: 3, when: (model) => model.apiRole === 'TARGET' && model.rpcType !== 'database' },
+    {
+      name: 'responseResultSchemaTemplateCode',
+      label: '响应模型解析',
+      section: 3,
+      when: (model) => model.apiRole === 'TARGET' && model.rpcType !== 'database',
+    },
   ];
 
   const isEmptyValue = (value: unknown) => value === null || value === undefined || value === '';

@@ -1,4 +1,11 @@
-import type { EnvelopeField, SchemaRuleTemplateVO, SchemaRuleTemplateInput, SkeletonField, SlotConfig, SlotValue } from '@/api/schema-rule-template';
+import type {
+  EnvelopeField,
+  SchemaRuleTemplateVO,
+  SchemaRuleTemplateInput,
+  SkeletonField,
+  SlotConfig,
+  SlotValue,
+} from '@/api/schema-rule-template';
 
 export function defaultConfig(fields: SkeletonField[]): SlotConfig {
   const values: SlotConfig = {};
@@ -33,7 +40,7 @@ export function envelopeError(field: SkeletonField, rows: EnvelopeField[]) {
   function check(items: EnvelopeField[], parent = ''): string {
     const names = new Set<string>();
     for (const [index, row] of items.entries()) {
-      const prefix = `${parent}第 ${index + 1} 行`; 
+      const prefix = `${parent}第 ${index + 1} 行`;
       const isGroup = row.type === 'OBJECT';
       for (const column of field.columns || []) {
         if (isGroup && column.name === 'source') continue;
@@ -73,8 +80,8 @@ export function kindLabel(kind: string) {
 }
 
 export function scopeLabel(input: SchemaRuleTemplateInput) {
-  const roles = input.applicableRoles?.split(',').map((role) => role === 'TARGET' ? '目标资源' : '源资源');
-  const forms = input.applicableRpcTypes?.split(',').map((form) => form === 'http' ? '接口' : '库表');
+  const roles = input.applicableRoles?.split(',').map((role) => (role === 'TARGET' ? '目标资源' : '源资源'));
+  const forms = input.applicableRpcTypes?.split(',').map((form) => (form === 'http' ? '接口' : '库表'));
   return `${input.applicableRoles ? roles?.join('、') : '不限角色'} · ${input.applicableRpcTypes ? forms?.join('、') : '不限形式'}`;
 }
 

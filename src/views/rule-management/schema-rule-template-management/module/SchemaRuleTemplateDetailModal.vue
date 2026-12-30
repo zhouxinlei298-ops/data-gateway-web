@@ -55,9 +55,15 @@
         <!-- 引用情况 -->
         <section v-else class="srt-detail__block">
           <div class="srt-refs__stat">
-            <span class="srt-refs__stat-item">源资源 <b class="srt-refs__stat-num">{{ refs.sources.length }}</b></span>
-            <span class="srt-refs__stat-item">目标资源 <b class="srt-refs__stat-num">{{ refs.targets.length }}</b></span>
-            <span class="srt-refs__stat-item">转换任务 <b class="srt-refs__stat-num">{{ refs.tasks.length }}</b></span>
+            <span class="srt-refs__stat-item"
+              >源资源 <b class="srt-refs__stat-num">{{ refs.sources.length }}</b></span
+            >
+            <span class="srt-refs__stat-item"
+              >目标资源 <b class="srt-refs__stat-num">{{ refs.targets.length }}</b></span
+            >
+            <span class="srt-refs__stat-item"
+              >转换任务 <b class="srt-refs__stat-num">{{ refs.tasks.length }}</b></span
+            >
             <SpAButton
               class="srt-refs__switch"
               size="small"
@@ -147,12 +153,8 @@
   ];
 
   const detailTitle = computed(() => `模板详情 · ${detail.value?.templateName || ''}`);
-  const typeLabel = computed(() =>
-    detail.value ? registry.labelOf(detail.value.schemaKind, detail.value.skeletonType) || '-' : '-',
-  );
-  const fields = computed(() =>
-    detail.value ? registry.fieldsOf(detail.value.schemaKind, detail.value.skeletonType) : [],
-  );
+  const typeLabel = computed(() => (detail.value ? registry.labelOf(detail.value.schemaKind, detail.value.skeletonType) || '-' : '-'));
+  const fields = computed(() => (detail.value ? registry.fieldsOf(detail.value.schemaKind, detail.value.skeletonType) : []));
   const scopeText = computed(() =>
     detail.value
       ? scopeLabel({

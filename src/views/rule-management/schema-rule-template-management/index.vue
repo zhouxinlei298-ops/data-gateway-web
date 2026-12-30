@@ -2,32 +2,13 @@
   <div class="srt-page page-fill">
     <div class="srt-filters page-fixed">
       <SpASegmented v-if="wide" class="srt-filters__kinds" :value="kind" :options="kindOptions" @change="changeKind" />
-      <SpASelect
-        v-else
-        class="srt-filters__kind-select"
-        :value="kind"
-        :options="kindOptions"
-        aria-label="骨架"
-        @change="changeKind"
-      />
+      <SpASelect v-else class="srt-filters__kind-select" :value="kind" :options="kindOptions" aria-label="骨架" @change="changeKind" />
       <SpAForm layout="inline" class="srt-query">
         <SpAFormItem label="规约方">
-          <SpASelect
-            v-model:value="query.vendorName"
-            class="srt-query__vendor"
-            :options="vendorOptions"
-            allow-clear
-            placeholder="全部"
-          />
+          <SpASelect v-model:value="query.vendorName" class="srt-query__vendor" :options="vendorOptions" allow-clear placeholder="全部" />
         </SpAFormItem>
         <SpAFormItem label="状态">
-          <SpASelect
-            v-model:value="query.status"
-            class="srt-query__status"
-            :options="statusOptions"
-            allow-clear
-            placeholder="全部"
-          />
+          <SpASelect v-model:value="query.status" class="srt-query__status" :options="statusOptions" allow-clear placeholder="全部" />
         </SpAFormItem>
         <SpAFormItem label="关键字">
           <SpAInput
@@ -99,20 +80,14 @@
               <span v-if="!record.builtin" class="srt-status__hint">被依赖</span>
             </span>
           </SpATooltip>
-          <SpAPopconfirm
-            v-else
-            :title="record.status ? '确认停用该模板？' : '确认启用该模板？'"
-            @confirm="toggleStatus(record)"
-          >
+          <SpAPopconfirm v-else :title="record.status ? '确认停用该模板？' : '确认启用该模板？'" @confirm="toggleStatus(record)">
             <SpASwitch :checked="record.status" checked-children="启用" un-checked-children="停用" />
           </SpAPopconfirm>
         </template>
         <template #operation="{ record }">
           <SpASpace size="small">
             <SpAButton size="small" variant="text" color="primary" @click="openDetail(record)">详情</SpAButton>
-            <SpAButton v-if="canEdit(record)" size="small" variant="text" color="primary" @click="editData(record)">
-              编辑
-            </SpAButton>
+            <SpAButton v-if="canEdit(record)" size="small" variant="text" color="primary" @click="editData(record)"> 编辑 </SpAButton>
             <SpAButton v-else size="small" variant="text" color="primary" @click="copyData(record)">复制</SpAButton>
           </SpASpace>
         </template>
@@ -123,13 +98,7 @@
         </template>
       </SpEmptyState>
     </div>
-    <SchemaRuleTemplateDetailModal
-      v-model:open="detailVisible"
-      :data="detailData"
-      :tab="detailTab"
-      @copy="copyData"
-      @switched="refresh"
-    />
+    <SchemaRuleTemplateDetailModal v-model:open="detailVisible" :data="detailData" :tab="detailTab" @copy="copyData" @switched="refresh" />
     <SchemaRuleTemplateEditModal
       v-model:open="wizardVisible"
       :title="wizardTitle"
@@ -151,13 +120,7 @@
   import type { TableRecord } from '@sparkzxl/shared-types';
   import jsonConfig from '@/pageconfig/schema-rule-template.json';
   import type { PageParam } from '@/types/global';
-  import {
-    list,
-    page,
-    updateStatus,
-    type SchemaRuleTemplateInput,
-    type SchemaRuleTemplateVO,
-  } from '@/api/schema-rule-template';
+  import { list, page, updateStatus, type SchemaRuleTemplateInput, type SchemaRuleTemplateVO } from '@/api/schema-rule-template';
   import { errorText, kinds, lockReason, referenceLabel } from './utils';
   import { useSkeletonRegistry } from './module/skeleton-registry';
   import SchemaRuleTemplateDetailModal from './module/SchemaRuleTemplateDetailModal.vue';
@@ -203,9 +166,7 @@
   const kindOptions = computed(() =>
     kinds.map((item) => ({ label: `${item.label}（${enabledCounts.value[item.value] || 0}）`, value: item.value })),
   );
-  const vendorNames = computed(() =>
-    [...new Set(allRows.value.map((row) => (row.vendorName || '').trim()).filter(Boolean))].sort(),
-  );
+  const vendorNames = computed(() => [...new Set(allRows.value.map((row) => (row.vendorName || '').trim()).filter(Boolean))].sort());
   const vendorOptions = computed(() => vendorNames.value.map((name) => ({ label: name, value: name })));
 
   function normalize(row: SchemaRuleTemplateVO): Row {

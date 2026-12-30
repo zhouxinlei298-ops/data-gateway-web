@@ -37,8 +37,7 @@ export function useSkeletonRegistry() {
 
   /** 某个骨架下声明的模板类型（卡片文案与配置项都取自这里）。 */
   const typesOf = (kind: string) => skeletons.value.filter((item) => item.schemaKind === kind);
-  const find = (kind: string, type: string) =>
-    skeletons.value.find((item) => item.schemaKind === kind && item.skeletonType === type);
+  const find = (kind: string, type: string) => skeletons.value.find((item) => item.schemaKind === kind && item.skeletonType === type);
   const fieldsOf = (kind: string, type: string): SkeletonField[] => find(kind, type)?.fields ?? [];
   const labelOf = (kind: string, type: string) => find(kind, type)?.label || '';
   const descriptionOf = (kind: string, type: string) => find(kind, type)?.description || '';

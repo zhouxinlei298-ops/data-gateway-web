@@ -1,12 +1,5 @@
 <template>
-  <SpAModal
-    :open="open"
-    :width="modalWidth"
-    :styles="{ body: modalBodyStyle }"
-    title-align="start"
-    destroy-on-hidden
-    @cancel="close"
-  >
+  <SpAModal :open="open" :width="modalWidth" :styles="{ body: modalBodyStyle }" title-align="start" destroy-on-hidden @cancel="close">
     <template #title>
       <div class="srt-wizard-head">
         <div class="srt-wizard-head__text">
@@ -44,12 +37,7 @@
         <SpARow :gutter="16">
           <SpACol :xs="24" :md="12">
             <SpAFormItem label="模板名称" required :help="nameError || undefined" :validate-status="nameError ? 'error' : undefined">
-              <SpAInput
-                v-model:value="form.templateName"
-                :disabled="readonlyAll"
-                placeholder="请输入模板名称"
-                @blur="checkOccupancy"
-              />
+              <SpAInput v-model:value="form.templateName" :disabled="readonlyAll" placeholder="请输入模板名称" @blur="checkOccupancy" />
             </SpAFormItem>
           </SpACol>
           <SpACol :xs="24" :md="12">
@@ -133,7 +121,7 @@
         <SpAlert v-if="dependent" type="info" show-icon>
           已有 {{ dependentLabel }} 在使用这个模板，填写内容不能修改。需要调整？复制为新模板，再到引用情况里切换引用。
           <template #action>
-            <SpAButton size="small" color="primary" variant="solid" @click="emit('request-copy')">去复制</SpAButton>
+            <SpAButton size="small" color="primary" variant="solid" @click="emit('requestCopy')">去复制</SpAButton>
           </template>
         </SpAlert>
         <div v-if="typeOptions.length > 1 && !readonlyStep2" class="srt-type-switch">
@@ -200,7 +188,12 @@
           </SpACol>
         </SpARow>
         <SpAlert v-if="previewError" type="error" show-icon :title="previewError" />
-        <SpAlert v-else-if="previewResult && !previewResult.valid" type="warning" show-icon :title="previewResult.message || '生成内容未通过校验'" />
+        <SpAlert
+          v-else-if="previewResult && !previewResult.valid"
+          type="warning"
+          show-icon
+          :title="previewResult.message || '生成内容未通过校验'"
+        />
       </div>
     </div>
     <template #footer>
@@ -209,25 +202,10 @@
         <SpASpace size="small">
           <SpAButton @click="close">关闭</SpAButton>
           <SpAButton :disabled="currentStep <= 0" @click="goPrev">上一步</SpAButton>
-          <SpAButton
-            v-if="currentStep < stepItems.length - 1"
-            color="primary"
-            variant="solid"
-            :disabled="nextDisabled"
-            @click="goNext"
-          >
+          <SpAButton v-if="currentStep < stepItems.length - 1" color="primary" variant="solid" :disabled="nextDisabled" @click="goNext">
             下一步
           </SpAButton>
-          <SpAButton
-            v-else
-            color="primary"
-            variant="solid"
-            :disabled="!canSubmit"
-            :loading="submitting"
-            @click="submit"
-          >
-            提交
-          </SpAButton>
+          <SpAButton v-else color="primary" variant="solid" :disabled="!canSubmit" :loading="submitting" @click="submit"> 提交 </SpAButton>
         </SpASpace>
       </div>
     </template>
@@ -264,7 +242,7 @@
   const emit = defineEmits<{
     (event: 'update:open', value: boolean): void;
     (event: 'saved', value: SchemaRuleTemplateInput): void;
-    (event: 'request-copy'): void;
+    (event: 'requestCopy'): void;
   }>();
 
   type PreviewBody = Parameters<typeof preview>[0];
@@ -374,9 +352,7 @@
     if (format) return format;
     return occupancy.value.includes('编码') ? occupancy.value : '';
   });
-  const codeHelp = computed(
-    () => codeErrorText.value || '前两段由骨架与模板类型固定，第三段可改（大写字母、数字、下划线）',
-  );
+  const codeHelp = computed(() => codeErrorText.value || '前两段由骨架与模板类型固定，第三段可改（大写字母、数字、下划线）');
 
   const envelopeField = computed(() => fields.value.find((field) => field.component === 'field-table'));
   const envelopeIssue = computed(() => {
@@ -578,14 +554,14 @@
         }
       }
       if (next > 1) {
-       step2Submitted.value = true;
-       const issue = validateStep2();
-       if (issue) {
-         await showSummary(issue);
-         return;
-       }
-       await loadPreview();
-     }
+        step2Submitted.value = true;
+        const issue = validateStep2();
+        if (issue) {
+          await showSummary(issue);
+          return;
+        }
+        await loadPreview();
+      }
     }
     currentStep.value = next;
     if (next === 2 && !previewResult.value && !previewLoading.value) await loadPreview();
@@ -662,7 +638,14 @@
     form.skeletonType = kindsOfSource.some((item) => item.skeletonType === source?.skeletonType)
       ? (source?.skeletonType as string)
       : registry.typesOf(form.schemaKind)[0]?.skeletonType || '';
-    form.codeSuffix = editing ? String(source?.templateCode || '').split('.').slice(2).join('.') : props.copy ? '' : 'CUSTOM';
+    form.codeSuffix = editing
+      ? String(source?.templateCode || '')
+          .split('.')
+          .slice(2)
+          .join('.')
+      : props.copy
+        ? ''
+        : 'CUSTOM';
     form.sort = source?.sort ?? 0;
     form.status = source?.status ?? true;
     form.remark = source?.remark || '';

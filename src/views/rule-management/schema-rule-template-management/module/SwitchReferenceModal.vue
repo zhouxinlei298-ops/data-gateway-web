@@ -36,13 +36,7 @@
     <template #footer>
       <SpASpace size="small">
         <SpAButton @click="close">取消</SpAButton>
-        <SpAButton
-          color="primary"
-          variant="solid"
-          :disabled="!canConfirm"
-          :loading="submitting || previewLoading"
-          @click="confirmSwitch"
-        >
+        <SpAButton color="primary" variant="solid" :disabled="!canConfirm" :loading="submitting || previewLoading" @click="confirmSwitch">
           确认切换
         </SpAButton>
       </SpASpace>
@@ -53,13 +47,7 @@
 <script setup lang="ts">
   import { computed, ref, watch } from 'vue';
   import { message } from 'antdv-next';
-  import {
-    list,
-    previewSwitch,
-    switchReferences,
-    type SchemaRuleTemplateVO,
-    type SwitchPreview,
-  } from '@/api/schema-rule-template';
+  import { list, previewSwitch, switchReferences, type SchemaRuleTemplateVO, type SwitchPreview } from '@/api/schema-rule-template';
   import { errorText, switchTargets } from '../utils';
 
   const props = defineProps<{ open: boolean; source?: SchemaRuleTemplateVO }>();
@@ -90,9 +78,7 @@
     return { sources, targets, resources: sources + targets, tasks: data?.tasks?.length || 0 };
   });
   // 定义相同时不需要勾选确认；定义不同必须先勾选。
-  const canConfirm = computed(
-    () => Boolean(targetCode.value && result.value && (result.value.sameDefinition || confirmed.value)),
-  );
+  const canConfirm = computed(() => Boolean(targetCode.value && result.value && (result.value.sameDefinition || confirmed.value)));
 
   async function loadCandidates() {
     const source = props.source;

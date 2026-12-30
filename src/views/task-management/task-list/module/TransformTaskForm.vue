@@ -300,9 +300,7 @@
     return targetApiOptions.value.find((item) => item.modelCode === formModel.value.targetModelCode) || null;
   });
   const targetParamRuleHint = computed(() =>
-    targetResource.value
-      ? '目标资源的请求结构解析会按其模板包装映射结果，再放入本规则的「映射后的业务数据」字段。'
-      : '先选择目标资源',
+    targetResource.value ? '目标资源的请求结构解析会按其模板包装映射结果，再放入本规则的「映射后的业务数据」字段。' : '先选择目标资源',
   );
   const encryptStatusDataSource = ref();
   const dictTypes = [{ key: 'encryptStatus', dataType: 'shouldReEncrypt' }];
