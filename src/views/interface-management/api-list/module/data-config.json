@@ -314,7 +314,7 @@
     {
       "fieldCode": "responseDataSchemaTemplateCode",
       "fieldName": "响应结构解析",
-      "description": "不配置则目标响应原样返回",
+      "description": "不配置则加密响应原样返回；配置后先解密再按重新加密开关处理",
       "fieldType": "select",
       "required": false,
       "hidden": true,

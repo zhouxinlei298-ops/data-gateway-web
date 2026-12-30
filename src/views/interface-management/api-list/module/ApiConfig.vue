@@ -138,7 +138,7 @@
                 v-model="formModel.responseDataSchemaTemplateCode"
                 :datasource="responseDataSchemaDataSource"
                 :disabled="responseDataSchemaLoading"
-                placeholder="不配置则目标响应原样返回"
+                placeholder="不配置则加密响应原样返回；配置后先解密再按重新加密开关处理"
               />
             </SpAFormItem>
           </SpACol>
