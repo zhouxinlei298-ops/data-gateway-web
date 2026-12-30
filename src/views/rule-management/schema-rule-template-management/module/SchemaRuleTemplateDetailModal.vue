@@ -2,6 +2,7 @@
   <SpAModal
     :open="open"
     width="min(920px, 92vw)"
+    :styles="{ body: { maxHeight: 'calc(100vh - 240px)', overflowY: 'auto' } }"
     :title="detailTitle"
     title-align="start"
     destroy-on-hidden

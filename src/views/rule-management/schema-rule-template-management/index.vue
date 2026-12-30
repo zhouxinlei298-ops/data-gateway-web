@@ -54,7 +54,7 @@
           </span>
         </template>
         <template #templateCode="{ record }">
-          <span class="srt-code">
+          <span class="srt-code" :title="String(record.templateCode || '')">
             <SpCopyText :text="String(record.templateCode || '')" />
           </span>
         </template>
@@ -299,8 +299,8 @@
   .srt-filters {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 16px;
   }
 
   .srt-filters__kinds {
@@ -315,7 +315,7 @@
   .srt-query {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 12px;
   }
 
   .srt-query__vendor {
@@ -374,6 +374,10 @@
   .srt-code {
     display: inline-block;
     max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    white-space: nowrap;
     color: var(--sp-color-text-secondary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
