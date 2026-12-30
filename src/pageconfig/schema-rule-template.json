@@ -1,4 +1,61 @@
 {
+  "queryForm": {
+    "ref": "queryForm",
+    "fieldList": [
+      {
+        "fieldCode": "vendorName",
+        "fieldName": "规约方",
+        "description": "请选择规约方",
+        "fieldType": "select",
+        "datasource": {
+          "data": [],
+          "type": "local"
+        }
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "description": "请选择状态",
+        "fieldType": "select",
+        "datasource": {
+          "data": [
+            {
+              "key": "1",
+              "label": "启用",
+              "value": true
+            },
+            {
+              "key": "0",
+              "label": "停用",
+              "value": false
+            }
+          ],
+          "type": "local"
+        }
+      },
+      {
+        "fieldCode": "keyword",
+        "fieldName": "关键字",
+        "description": "模板名称或编码",
+        "fieldType": "text"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "query",
+        "method": "search",
+        "label": "查询",
+        "icon": "search",
+        "intent": "primary"
+      },
+      {
+        "method": "reset",
+        "eventType": "reset",
+        "icon": "refresh",
+        "label": "重置"
+      }
+    ]
+  },
   "tableConfig": {
     "ref": "tableForm",
     "refreshMethod": "search",

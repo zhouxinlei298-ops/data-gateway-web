@@ -3,30 +3,8 @@
     <div class="srt-filters page-fixed">
       <SpASegmented v-if="wide" class="srt-filters__kinds" :value="kind" :options="kindOptions" @change="changeKind" />
       <SpASelect v-else class="srt-filters__kind-select" :value="kind" :options="kindOptions" aria-label="骨架" @change="changeKind" />
-      <SpAForm layout="inline" class="srt-query">
-        <SpAFormItem label="规约方">
-          <SpASelect v-model:value="query.vendorName" class="srt-query__vendor" :options="vendorOptions" allow-clear placeholder="全部" />
-        </SpAFormItem>
-        <SpAFormItem label="状态">
-          <SpASelect v-model:value="query.status" class="srt-query__status" :options="statusOptions" allow-clear placeholder="全部" />
-        </SpAFormItem>
-        <SpAFormItem label="关键字">
-          <SpAInput
-            v-model:value="query.keyword"
-            class="srt-query__keyword"
-            allow-clear
-            placeholder="模板名称或编码"
-            @press-enter="search"
-          />
-        </SpAFormItem>
-        <SpAFormItem>
-          <SpASpace size="small">
-            <SpAButton color="primary" variant="solid" @click="search">查询</SpAButton>
-            <SpAButton @click="reset">重置</SpAButton>
-          </SpASpace>
-        </SpAFormItem>
-      </SpAForm>
     </div>
+    <SpQueryForm v-model="queryParam" class="page-fixed" :config="queryFormConfig" @event="handleQueryEvent" />
     <div class="srt-table page-table-host">
       <SpTable
         v-if="loading || tableData.length"
@@ -113,11 +91,12 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, onMounted, reactive, ref } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
   import { message } from 'antdv-next';
   import { useWindowSize } from '@vueuse/core';
   import { SpASegmented, useEventHandle, useLoading } from '@sparkzxl/ui-components';
   import type { TableRecord } from '@sparkzxl/shared-types';
+  import type { FormRecord } from '@/types';
   import jsonConfig from '@/pageconfig/schema-rule-template.json';
   import type { PageParam } from '@/types/global';
   import { list, page, updateStatus, type SchemaRuleTemplateInput, type SchemaRuleTemplateVO } from '@/api/schema-rule-template';
@@ -135,7 +114,16 @@
 
   const tableConfig = jsonConfig.tableConfig as TableRecord;
   const kind = ref(kinds[0].value);
-  const query = reactive<{ vendorName?: string; status?: boolean; keyword?: string }>({});
+  const queryParam = ref<{ vendorName?: string; status?: boolean; keyword?: string }>({});
+  const queryFormConfig = computed(() => {
+    const base = jsonConfig.queryForm as unknown as FormRecord;
+    return {
+      ...base,
+      fieldList: (base.fieldList || []).map((field) =>
+        field.fieldCode === 'vendorName' ? { ...field, datasource: { type: 'local', data: vendorOptions.value } } : field,
+      ),
+    } as unknown as FormRecord;
+  });
   const pageParam = ref<PageParam>({ current: 1, size: 10 });
   const pageTotal = ref(0);
   const tableData = ref<Row[]>([]);
@@ -149,11 +137,6 @@
   const wizardTitle = ref('新建结构规则模板');
   const wizardData = ref<SchemaRuleTemplateVO>();
   const wizardCopy = ref(false);
-
-  const statusOptions = [
-    { label: '启用', value: true },
-    { label: '停用', value: false },
-  ];
 
   // 分段括号内是启用中的模板数；规约方候选取已有模板的去重值。
   const enabledCounts = computed(() => {
@@ -193,9 +176,9 @@
     try {
       const data = await page(pageParam.value, {
         schemaKind: kind.value,
-        vendorName: query.vendorName || undefined,
-        status: query.status,
-        keyword: query.keyword?.trim() || undefined,
+        vendorName: queryParam.value.vendorName || undefined,
+        status: queryParam.value.status,
+        keyword: queryParam.value.keyword?.trim() || undefined,
       });
       tableData.value = (data.records || []).map(normalize);
       pageTotal.value = Number.parseInt(`${data.total ?? 0}`, 10) || 0;
@@ -218,11 +201,11 @@
   }
 
   function reset() {
-    query.vendorName = undefined;
-    query.status = undefined;
-    query.keyword = undefined;
+    queryParam.value = {};
     return search();
   }
+
+  const handleQueryEvent = useEventHandle({ search, reset });
 
   function changeKind(value: unknown) {
     const next = String(value || '');
@@ -310,24 +293,6 @@
 
   .srt-filters__kind-select {
     width: 240px;
-  }
-
-  .srt-query {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .srt-query__vendor {
-    width: 170px;
-  }
-
-  .srt-query__status {
-    width: 110px;
-  }
-
-  .srt-query__keyword {
-    width: 220px;
   }
 
   .srt-name {

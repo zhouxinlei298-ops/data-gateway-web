@@ -1,5 +1,17 @@
 <template>
   <SpAModal :open="open" :width="modalWidth" :styles="{ body: modalBodyStyle }" title-align="start" destroy-on-hidden @cancel="close">
+    <SpAModal
+      :open="!!pendingKind || !!pendingType"
+      :width="440"
+      title="切换后需要重新填写内容"
+      destroy-on-hidden
+      cancel-text="取消"
+      ok-text="确认切换"
+      @cancel="cancelSwitch"
+      @ok="confirmSwitch"
+    >
+      <p class="srt-switch-confirm"> 切换{{ pendingKind ? '骨架' : '模板类型' }}后，已填写的内容会按新类型重置，需要重新填写。 </p>
+    </SpAModal>
     <template #title>
       <div class="srt-wizard-head">
         <div class="srt-wizard-head__text">
@@ -23,14 +35,6 @@
       <div v-if="errorSummary" ref="errorRef" class="srt-wizard__summary" role="alert" tabindex="-1">
         {{ errorSummary }}
       </div>
-      <SpAlert v-if="pendingKind || pendingType" type="warning" show-icon title="切换后需要重新填写内容">
-        <template #action>
-          <SpASpace size="small">
-            <SpAButton size="small" @click="cancelSwitch">取消</SpAButton>
-            <SpAButton size="small" color="primary" variant="solid" @click="confirmSwitch">确认切换</SpAButton>
-          </SpASpace>
-        </template>
-      </SpAlert>
 
       <!-- 第 1 步：选类型 -->
       <SpAForm v-if="currentStep === 0" :model="form" layout="vertical">
@@ -41,7 +45,7 @@
             </SpAFormItem>
           </SpACol>
           <SpACol :xs="24" :md="12">
-            <SpAFormItem label="规约方" help="可选可输：候选来自已有模板；留空即通用">
+            <SpAFormItem label="规约方">
               <SpAAutoComplete
                 :value="form.vendorName"
                 :options="vendorOptions"
@@ -52,7 +56,7 @@
             </SpAFormItem>
           </SpACol>
           <SpACol :xs="24" :md="12">
-            <SpAFormItem label="骨架" required help="创建后锁定">
+            <SpAFormItem label="骨架" required>
               <SpASelect
                 :value="form.schemaKind"
                 :options="kindOptions"
@@ -65,13 +69,13 @@
           <SpACol :xs="24" :md="12">
             <SpAFormItem label="模板编码" required :help="codeHelp" :validate-status="codeErrorText ? 'error' : undefined">
               <div class="srt-code-field">
-                <span class="srt-code-field__prefix">{{ codePrefix }}</span>
+                <span class="srt-code-field__prefix" :title="codePrefix">{{ codePrefix }}</span>
                 <SpAInput v-model:value="form.codeSuffix" :disabled="locked" placeholder="CUSTOM" @blur="checkOccupancy" />
               </div>
             </SpAFormItem>
           </SpACol>
           <SpACol :span="24">
-            <SpAFormItem label="模板类型" required help="卡片文案来自模板类型声明；创建后锁定">
+            <SpAFormItem class="srt-type-field" label="模板类型" required help="卡片文案来自模板类型声明；创建后锁定">
               <SpOptionCardGroup
                 :model-value="form.skeletonType"
                 :options="typeOptions"
@@ -352,7 +356,7 @@
     if (format) return format;
     return occupancy.value.includes('编码') ? occupancy.value : '';
   });
-  const codeHelp = computed(() => codeErrorText.value || '前两段由骨架与模板类型固定，第三段可改（大写字母、数字、下划线）');
+  const codeHelp = computed(() => codeErrorText.value || '第三段可改（大写字母、数字、下划线）');
 
   const envelopeField = computed(() => fields.value.find((field) => field.component === 'field-table'));
   const envelopeIssue = computed(() => {
@@ -781,15 +785,27 @@
 
   .srt-code-field {
     display: flex;
-    align-items: center;
-    gap: 6px;
+    flex-direction: column;
+    gap: 4px;
   }
 
   .srt-code-field__prefix {
-    flex: 0 0 auto;
     color: var(--sp-color-text-tertiary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
+    line-height: 18px;
+    word-break: break-all;
+  }
+
+  .srt-switch-confirm {
+    margin: 0;
+    color: var(--sp-color-text-secondary);
+    font-size: 13px;
+    line-height: 22px;
+  }
+
+  .srt-type-field :deep(.ant-form-item-control) {
+    margin-top: 4px;
   }
 
   .srt-scope__row {
