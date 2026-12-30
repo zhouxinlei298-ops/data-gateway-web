@@ -130,6 +130,12 @@
       },
       {
         "eventType": "custom",
+        "method": "help",
+        "label": "使用帮助",
+        "icon": "question-circle"
+      },
+      {
+        "eventType": "custom",
         "method": "refresh",
         "label": "刷新",
         "icon": "refresh"

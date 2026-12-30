@@ -76,6 +76,7 @@
         </template>
       </SpEmptyState>
     </div>
+    <SchemaRuleHelpModal v-model:open="helpVisible" />
     <SchemaRuleTemplateDetailModal v-model:open="detailVisible" :data="detailData" :tab="detailTab" @copy="copyData" @switched="refresh" />
     <SchemaRuleTemplateEditModal
       v-model:open="wizardVisible"
@@ -102,6 +103,7 @@
   import { list, page, updateStatus, type SchemaRuleTemplateInput, type SchemaRuleTemplateVO } from '@/api/schema-rule-template';
   import { errorText, kinds, lockReason, referenceLabel } from './utils';
   import { useSkeletonRegistry } from './module/skeleton-registry';
+  import SchemaRuleHelpModal from './module/SchemaRuleHelpModal.vue';
   import SchemaRuleTemplateDetailModal from './module/SchemaRuleTemplateDetailModal.vue';
   import SchemaRuleTemplateEditModal from './module/SchemaRuleTemplateEditModal.vue';
 
@@ -130,6 +132,7 @@
   const allRows = ref<SchemaRuleTemplateVO[]>([]);
   const highlightCode = ref('');
 
+  const helpVisible = ref(false);
   const detailVisible = ref(false);
   const detailData = ref<SchemaRuleTemplateVO>();
   const detailTab = ref('basic');
@@ -268,6 +271,9 @@
 
   const handleTableEvent = useEventHandle({
     add: addData,
+    help: () => {
+      helpVisible.value = true;
+    },
     refresh: () => refresh(),
     search: fetchData,
   });

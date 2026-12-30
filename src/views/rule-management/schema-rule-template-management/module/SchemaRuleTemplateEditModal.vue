@@ -1,5 +1,6 @@
 <template>
   <SpAModal :open="open" :width="modalWidth" :styles="{ body: modalBodyStyle }" title-align="start" destroy-on-hidden @cancel="close">
+    <SchemaRuleHelpModal v-model:open="helpVisible" />
     <SpAModal
       :open="!!pendingKind || !!pendingType"
       :width="440"
@@ -60,6 +61,9 @@
           </SpACol>
           <SpACol :xs="24" :md="12">
             <SpAFormItem label="骨架" required>
+              <template #extra>
+                <SpAButton class="srt-help-link" type="link" size="small" @click="helpVisible = true">使用帮助</SpAButton>
+              </template>
               <SpASelect
                 :value="form.schemaKind"
                 :options="kindOptions"
@@ -241,6 +245,7 @@
   } from '@/api/schema-rule-template';
   import { codeError, defaultConfig, envelopeError, errorText, kindLabel, kinds, referenceLabel, scopeLabel, slotError } from '../utils';
   import { useSkeletonRegistry } from './skeleton-registry';
+  import SchemaRuleHelpModal from './SchemaRuleHelpModal.vue';
   import SkeletonSlotForm from './SkeletonSlotForm.vue';
 
   const props = defineProps<{
@@ -282,6 +287,7 @@
     { key: 'confirm', title: '确认', content: '核对生成内容与一句话说明' },
   ];
 
+  const helpVisible = ref(false);
   const currentStep = ref(0);
   const step1Submitted = ref(false);
   const step2Submitted = ref(false);
