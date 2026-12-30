@@ -54,7 +54,7 @@
         </section>
 
         <!-- 引用情况 -->
-        <section v-else class="srt-detail__block">
+        <section v-else class="srt-detail__block srt-detail__block--refs">
           <div class="srt-refs__stat">
             <span class="srt-refs__stat-item"
               >源资源 <b class="srt-refs__stat-num">{{ refs.sources.length }}</b></span
@@ -77,34 +77,36 @@
             </SpAButton>
           </div>
           <SpAlert v-if="refsError" type="error" show-icon :title="refsError" />
-          <template v-if="total">
-            <section v-for="group in groups" :key="group.key" class="srt-refs__group">
-              <div class="srt-refs__group-head">
-                <b class="srt-refs__group-title">{{ group.label }}</b>
-                <span class="srt-refs__group-count">{{ group.rows.length }} 个</span>
-              </div>
-              <table v-if="group.rows.length" class="srt-refs__table">
-                <thead>
-                  <tr>
-                    <th class="srt-refs__cell" scope="col">名称</th>
-                    <th class="srt-refs__cell" scope="col">所属应用</th>
-                    <th class="srt-refs__cell" scope="col">状态</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in group.rows" :key="row.id">
-                    <td class="srt-refs__cell">{{ row.name || row.code || '-' }}</td>
-                    <td class="srt-refs__cell">{{ row.appName || '-' }}</td>
-                    <td class="srt-refs__cell">
-                      <SpATag :color="row.status === false ? 'default' : 'success'">{{ row.status === false ? '停用' : '启用' }}</SpATag>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <p v-else class="srt-refs__empty">暂无</p>
-            </section>
-          </template>
-          <SpEmptyState v-else title="还没有资源或任务使用" compact />
+          <div class="srt-refs__list">
+            <template v-if="total">
+              <section v-for="group in groups" :key="group.key" class="srt-refs__group">
+                <div class="srt-refs__group-head">
+                  <b class="srt-refs__group-title">{{ group.label }}</b>
+                  <span class="srt-refs__group-count">{{ group.rows.length }} 个</span>
+                </div>
+                <table v-if="group.rows.length" class="srt-refs__table">
+                  <thead>
+                    <tr>
+                      <th class="srt-refs__cell" scope="col">名称</th>
+                      <th class="srt-refs__cell" scope="col">所属应用</th>
+                      <th class="srt-refs__cell" scope="col">状态</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr v-for="row in group.rows" :key="row.id">
+                      <td class="srt-refs__cell">{{ row.name || row.code || '-' }}</td>
+                      <td class="srt-refs__cell">{{ row.appName || '-' }}</td>
+                      <td class="srt-refs__cell">
+                        <SpATag :color="row.status === false ? 'default' : 'success'">{{ row.status === false ? '停用' : '启用' }}</SpATag>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+                <p v-else class="srt-refs__empty">暂无</p>
+              </section>
+            </template>
+            <SpEmptyState v-else title="还没有资源或任务使用" compact />
+          </div>
         </section>
       </template>
     </SpATabs>
@@ -285,8 +287,23 @@
     color: var(--sp-color-text-tertiary);
   }
 
+  .srt-detail__block--refs {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 400px);
+    min-height: 240px;
+  }
+
+  .srt-refs__list {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
   .srt-refs__stat {
     display: flex;
+    flex: 0 0 auto;
     flex-wrap: wrap;
     align-items: center;
     gap: 18px;
