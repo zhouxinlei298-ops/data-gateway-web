@@ -1,4 +1,0 @@
-/* 落地页自有样式的入口：置于界面样式库之后。 */
-@import './opening.css';
-@import './window.css';
-@import './sections.css';
