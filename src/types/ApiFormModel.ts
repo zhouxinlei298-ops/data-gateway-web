@@ -14,9 +14,9 @@ interface APIFormModel {
   rpcType: string | null;
   requestMethod: string | null;
   requestFormat: string | null;
-  requestDataSchema: string | null;
-  responseResultSchema: string | null;
-  responseDataSchema: string | null;
+  requestDataSchemaTemplateCode: string | null;
+  responseResultSchemaTemplateCode: string | null;
+  responseDataSchemaTemplateCode: string | null;
   authType: string | null;
   rateLimit: number;
   status: boolean;
@@ -42,9 +42,9 @@ export default function generateApiInitFormModel(): APIFormModel {
     rpcType: 'http',
     requestMethod: 'POST',
     requestFormat: 'JSON',
-    requestDataSchema: null,
-    responseResultSchema: null,
-    responseDataSchema: null,
+    requestDataSchemaTemplateCode: null,
+    responseResultSchemaTemplateCode: null,
+    responseDataSchemaTemplateCode: null,
     authType: null,
     rateLimit: 100,
     status: true,

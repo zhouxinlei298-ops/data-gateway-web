@@ -1,0 +1,82 @@
+{
+  "tableConfig": {
+    "ref": "tableForm",
+    "refreshMethod": "search",
+    "fieldList": [
+      {
+        "fieldCode": "templateName",
+        "fieldName": "模板名称",
+        "fieldType": "slot",
+        "slotKey": "templateName",
+        "width": 240
+      },
+      {
+        "fieldCode": "templateCode",
+        "fieldName": "模板编码",
+        "fieldType": "slot",
+        "slotKey": "templateCode",
+        "width": 280
+      },
+      {
+        "fieldCode": "vendorName",
+        "fieldName": "规约方",
+        "fieldType": "slot",
+        "slotKey": "vendorName",
+        "width": 130
+      },
+      {
+        "fieldCode": "typeLabel",
+        "fieldName": "模板类型",
+        "fieldType": "slot",
+        "slotKey": "typeLabel",
+        "width": 180
+      },
+      {
+        "fieldCode": "reference",
+        "fieldName": "引用",
+        "fieldType": "slot",
+        "slotKey": "reference",
+        "width": 130
+      },
+      {
+        "fieldCode": "status",
+        "fieldName": "状态",
+        "fieldType": "slot",
+        "slotKey": "status",
+        "width": 130,
+        "align": "center"
+      },
+      {
+        "fieldCode": "versionLabel",
+        "fieldName": "版本",
+        "fieldType": "text",
+        "width": 80,
+        "align": "center"
+      },
+      {
+        "fieldCode": "operation",
+        "fieldName": "操作",
+        "fieldType": "slot",
+        "slotKey": "operation",
+        "width": 150,
+        "align": "center",
+        "fixed": "right"
+      }
+    ],
+    "buttonList": [
+      {
+        "eventType": "save",
+        "method": "add",
+        "label": "新建模板",
+        "icon": "plus",
+        "intent": "primary"
+      },
+      {
+        "eventType": "custom",
+        "method": "refresh",
+        "label": "刷新",
+        "icon": "refresh"
+      }
+    ]
+  }
+}

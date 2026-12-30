@@ -17,6 +17,7 @@ export default {
   'menu.rule_management.value_mapping_manage': 'Value Mapping',
   'menu.rule_management.mapping_rule_manage': 'Mapping Rule Management',
   'menu.rule_management.mapping_rule_template_manage': 'Rule Template Management',
+  'menu.rule_management.schema_rule_template_manage': 'Schema Rule Templates',
   'menu.application_management': 'Application Management',
   'menu.application_management.application_manage': 'Application List',
   'menu.application_management.ip_access_rule_management': 'Application Rules',

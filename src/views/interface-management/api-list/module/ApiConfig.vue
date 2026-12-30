@@ -85,9 +85,9 @@
               <SpSelectDS v-model="formModel.requestFormat" :datasource="requestFormatDataSource" />
             </SpAFormItem>
           </SpACol>
-          <SpACol :span="12">
-            <SpAFormItem name="requestDataSchema" :label="requestDataSchemaLabel">
-              <SpSelectDS v-model="formModel.requestDataSchema" :datasource="requestDataSchemaDataSource" />
+          <SpACol v-if="formModel.rpcType !== 'database'" :span="12">
+            <SpAFormItem name="requestDataSchemaTemplateCode" :label="requestDataSchemaLabel" required>
+              <SpSelectDS v-model="formModel.requestDataSchemaTemplateCode" :datasource="requestDataSchemaDataSource" :disabled="requestDataSchemaLoading" />
             </SpAFormItem>
           </SpACol>
           <SpACol v-if="formModel.apiRole === 'SOURCE'" :span="12">
@@ -113,20 +113,20 @@
       </section>
 
       <!-- 分区 3 · 响应定义（目标接口条件字段） -->
-      <section v-if="formModel.apiRole === 'TARGET'" class="api-config-section">
+      <section id="api-config-section-3" v-if="formModel.apiRole === 'TARGET'" class="api-config-section">
         <header class="api-config-section__head">
           <b>3 · 响应定义</b>
           <span>响应解析与出参结构</span>
         </header>
         <SpARow :gutter="16">
-          <SpACol :span="12">
-            <SpAFormItem name="responseResultSchema" label="响应模型解析" required>
-              <SpSelectDS v-model="formModel.responseResultSchema" :datasource="responseResultSchemaDataSource" />
+          <SpACol v-if="formModel.rpcType !== 'database'" :span="12">
+            <SpAFormItem name="responseResultSchemaTemplateCode" label="响应模型解析" required>
+              <SpSelectDS v-model="formModel.responseResultSchemaTemplateCode" :datasource="responseResultSchemaDataSource" :disabled="responseResultSchemaLoading" />
             </SpAFormItem>
           </SpACol>
-          <SpACol :span="12">
-            <SpAFormItem name="responseDataSchema" label="响应结构解析">
-              <SpSelectDS v-model="formModel.responseDataSchema" :datasource="responseDataSchemaDataSource" />
+          <SpACol v-if="formModel.rpcType !== 'database'" :span="12">
+            <SpAFormItem name="responseDataSchemaTemplateCode" label="响应结构解析">
+              <SpSelectDS v-model="formModel.responseDataSchemaTemplateCode" :datasource="responseDataSchemaDataSource" :disabled="responseDataSchemaLoading" placeholder="不配置则目标响应原样返回" />
             </SpAFormItem>
           </SpACol>
           <SpACol :span="12">
@@ -180,6 +180,7 @@
 
 <script lang="ts" setup>
   import { message } from 'antdv-next';
+  import useSchemaRuleTemplates from '@/hooks/useSchemaRuleTemplates';
   import { update } from '@/api/api';
   import { filterList as filterModelList } from '@/api/model';
   import { listDictOptionsByKeys } from '@/api/dict';
@@ -224,11 +225,11 @@
     rpcType: 2,
     requestMethod: 2,
     requestFormat: 2,
-    requestDataSchema: 2,
+    requestDataSchemaTemplateCode: 2,
     requestExample: 2,
     requestIsEncrypted: 2,
-    responseResultSchema: 3,
-    responseDataSchema: 3,
+    responseResultSchemaTemplateCode: 3,
+    responseDataSchemaTemplateCode: 3,
     responseExample: 3,
     responseIsEncrypted: 3,
     authType: 4,
@@ -253,9 +254,27 @@
   const rpcTypeDataSource = ref();
   const requestMethodDataSource = ref();
   const requestFormatDataSource = ref();
-  const requestDataSchemaDataSource = ref();
-  const responseResultSchemaDataSource = ref();
-  const responseDataSchemaDataSource = ref();
+  const schemaScope = () => {
+    const { apiRole, rpcType } = formModel.value;
+    if (!props.visible || !apiRole || !rpcType || rpcType === 'database') return null;
+    return { role: apiRole, rpcType };
+  };
+  const responseScope = () => (formModel.value.apiRole === 'TARGET' ? schemaScope() : null);
+  const { datasource: requestDataSchemaDataSource, loading: requestDataSchemaLoading } = useSchemaRuleTemplates(
+    'REQUEST_DATA',
+    schemaScope,
+    () => formModel.value.requestDataSchemaTemplateCode,
+  );
+  const { datasource: responseResultSchemaDataSource, loading: responseResultSchemaLoading } = useSchemaRuleTemplates(
+    'RESPONSE_RESULT',
+    responseScope,
+    () => formModel.value.responseResultSchemaTemplateCode,
+  );
+  const { datasource: responseDataSchemaDataSource, loading: responseDataSchemaLoading } = useSchemaRuleTemplates(
+    'RESPONSE_DATA',
+    responseScope,
+    () => formModel.value.responseDataSchemaTemplateCode,
+  );
   const authTypeDataSource = ref();
   const requestDataSchemaLabel = computed(() => (formModel.value.apiRole === 'TARGET' ? '目标请求结构映射:' : '请求结构解析:'));
   // 字典数据源：变量名 -> dataType（注意：部分变量名与 dataType 并非字面对应）
@@ -265,9 +284,6 @@
     { key: 'rpcType', dataType: 'rpcType' },
     { key: 'requestMethod', dataType: 'requestMethod' },
     { key: 'requestFormat', dataType: 'requestFormat' },
-    { key: 'requestDataSchema', dataType: 'requestDataSchema' },
-    { key: 'responseResultSchema', dataType: 'responseResultSchema' },
-    { key: 'responseDataSchema', dataType: 'responseDataSchema' },
     { key: 'authType', dataType: 'authType' },
   ];
 
@@ -327,9 +343,6 @@
     rpcTypeDataSource.value = dictSourceMap.rpcType;
     requestMethodDataSource.value = dictSourceMap.requestMethod;
     requestFormatDataSource.value = dictSourceMap.requestFormat;
-    requestDataSchemaDataSource.value = dictSourceMap.requestDataSchema;
-    responseResultSchemaDataSource.value = dictSourceMap.responseResultSchema;
-    responseDataSchemaDataSource.value = dictSourceMap.responseDataSchema;
     authTypeDataSource.value = dictSourceMap.authType;
 
     dataSourcesCreated = true;
@@ -339,17 +352,14 @@
   let dataSourcesCreated = false;
   let dataSourcesCreating: Promise<void> | null = null;
 
-  const loadData = async (data: any) => {
-    await createDataSources();
-    // 回填期间跳过「按模型名带出接口名称」联动，避免打开弹窗时既有名称被模型名覆盖
-    skipModelNameSync = true;
-    formModel.value = {
-      ...generateApiInitFormModel(),
-      ...data,
-      apiRole: data?.apiRole || 'SOURCE',
-    };
+  // 只回填表单声明的字段，避免把服务端返回的规则 JSON、来源 ID 带回提交。
+  const loadData = async (data: Record<string, unknown>) => {
+    isFillingForm = true;
+    const model = generateApiInitFormModel();
+    const entries = Object.entries(data).filter(([name]) => Object.hasOwnProperty.call(model, name));
+    formModel.value = { ...model, ...Object.fromEntries(entries), apiRole: data.apiRole || 'SOURCE' };
     await nextTick();
-    skipModelNameSync = false;
+    isFillingForm = false;
     prevModelCode = formModel.value.modelCode ?? null;
   };
 
@@ -371,10 +381,10 @@
     { name: 'rpcType', label: '资源形式', section: 2 },
     { name: 'requestMethod', label: '请求方法', section: 2 },
     { name: 'requestFormat', label: '请求格式', section: 2 },
-    { name: 'requestDataSchema', label: '请求结构解析', section: 2 },
+    { name: 'requestDataSchemaTemplateCode', label: '请求结构解析', section: 2, when: (model) => model.rpcType !== 'database' },
     { name: 'authType', label: '认证类型', section: 4 },
     { name: 'rateLimit', label: '限流值', section: 4 },
-    { name: 'responseResultSchema', label: '响应模型解析', section: 3, when: (model) => model.apiRole === 'TARGET' },
+    { name: 'responseResultSchemaTemplateCode', label: '响应模型解析', section: 3, when: (model) => model.apiRole === 'TARGET' && model.rpcType !== 'database' },
   ];
 
   const isEmptyValue = (value: unknown) => value === null || value === undefined || value === '';
@@ -401,9 +411,12 @@
       return false;
     }
     const payload = { ...formModel.value };
+    if (payload.rpcType === 'database') payload.requestDataSchemaTemplateCode = null;
+    if (payload.rpcType === 'database' || payload.apiRole === 'SOURCE') {
+      payload.responseResultSchemaTemplateCode = null;
+      payload.responseDataSchemaTemplateCode = null;
+    }
     if (payload.apiRole === 'SOURCE') {
-      payload.responseResultSchema = null;
-      payload.responseDataSchema = null;
       payload.responseIsEncrypted = false;
       payload.responseExample = null;
     }
@@ -417,6 +430,8 @@
     validateAndSubmit,
     resetForm,
   });
+  let prevModelCode: string | null = null;
+  let isFillingForm = false;
   // 仅在弹窗打开（visible 由 false 变 true）时加载数据，避免追踪 props.data 字段变化
   watch(
     () => props.visible,
@@ -425,6 +440,7 @@
         loadData(props.data);
       }
     },
+    { immediate: true },
   );
 
   // 组件挂载时先创建一次数据源（供首次打开即可用）
@@ -432,15 +448,23 @@
     createDataSources();
   });
 
+  watch(
+    () => formModel.value.rpcType,
+    () => {
+      if (isFillingForm) return;
+      formModel.value.requestDataSchemaTemplateCode = null;
+      formModel.value.responseResultSchemaTemplateCode = null;
+      formModel.value.responseDataSchemaTemplateCode = null;
+    },
+  );
+
   // 按模型名带出接口名称（对齐动态表单 setApiNameByModelName 的命名约定：接口名称 = 模型名）。
-  // 仅响应「用户主动切换模型」；回填（loadData）期间由 skipModelNameSync 跳过；
+  // 仅响应「用户主动切换模型」；回填（loadData）期间由 isFillingForm 跳过；
   // 异步回调时校验 modelCode 未再变化，防止慢响应错写。
-  let prevModelCode: string | null = null;
-  let skipModelNameSync = false;
   watch(
     () => formModel.value.modelCode,
     async (modelCode) => {
-      if (skipModelNameSync) {
+      if (isFillingForm) {
         prevModelCode = modelCode ?? null;
         return;
       }
@@ -463,8 +487,8 @@
     () => formModel.value.apiRole,
     (apiRole) => {
       if (apiRole === 'SOURCE') {
-        formModel.value.responseResultSchema = null;
-        formModel.value.responseDataSchema = null;
+        formModel.value.responseResultSchemaTemplateCode = null;
+        formModel.value.responseDataSchemaTemplateCode = null;
         formModel.value.responseIsEncrypted = false;
         formModel.value.responseExample = null;
       }

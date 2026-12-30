@@ -55,8 +55,9 @@
           </SpAFormItem>
         </SpACol>
         <SpACol :span="12">
-          <SpAFormItem name="targetParamRuleSchema" label="目标入参规则" required>
-            <SpSelectDS v-model="formModel.targetParamRuleSchema" :datasource="targetParamRuleSchemaDataSource" />
+          <SpAFormItem name="targetParamRuleTemplateCode" label="目标入参规则" required>
+            <SpSelectDS v-model="formModel.targetParamRuleTemplateCode" :datasource="targetParamRuleDataSource" />
+            <div class="target-param-rule-hint">{{ targetParamRuleHint }}</div>
           </SpAFormItem>
         </SpACol>
         <SpACol :span="12">
@@ -131,7 +132,8 @@
 </template>
 
 <script lang="ts" setup>
-  import { nextTick } from 'vue';
+  import { computed, nextTick } from 'vue';
+  import useSchemaRuleTemplates from '@/hooks/useSchemaRuleTemplates';
   import { message } from 'antdv-next';
   import { getById } from '@/api/task';
   import { filterList as filterApiList } from '@/api/api';
@@ -168,7 +170,7 @@
       targetAppId: null,
       sourceModelCode: null,
       targetModelCode: null,
-      targetParamRuleSchema: null,
+      targetParamRuleTemplateCode: null,
       requestTransform: false,
       requestFieldMappingList: [],
       requestShouldReEncrypt: '1',
@@ -284,12 +286,26 @@
   const targetApplicationDataSource = ref();
   const sourceApiDataSource = ref();
   const targetApiDataSource = ref();
-  const targetParamRuleSchemaDataSource = ref();
+  // 任务侧只按种类与启用状态筛选模板，模板为全局配置
+  const templateScope = computed(() => ({ role: '', rpcType: '' }));
+  const { datasource: targetParamRuleDataSource } = useSchemaRuleTemplates(
+    'TARGET_PARAM_RULE',
+    () => templateScope.value,
+    () => formModel.value.targetParamRuleTemplateCode,
+  );
+  const targetResource = computed(() => {
+    if (!formModel.value.targetAppId || !formModel.value.targetModelCode) {
+      return null;
+    }
+    return targetApiOptions.value.find((item) => item.modelCode === formModel.value.targetModelCode) || null;
+  });
+  const targetParamRuleHint = computed(() =>
+    targetResource.value
+      ? '目标资源的请求结构解析会按其模板包装映射结果，再放入本规则的「映射后的业务数据」字段。'
+      : '先选择目标资源',
+  );
   const encryptStatusDataSource = ref();
-  const dictTypes = [
-    { key: 'targetParamRuleSchema', dataType: 'targetParamRuleSchema' },
-    { key: 'encryptStatus', dataType: 'shouldReEncrypt' },
-  ];
+  const dictTypes = [{ key: 'encryptStatus', dataType: 'shouldReEncrypt' }];
 
   const syncTaskNameFromModel = (modelCode: unknown) => {
     if (isInitializing.value) {
@@ -358,7 +374,6 @@
 
   async function refreshDictDataSources() {
     const dictOptionMap = await listDictOptionsByKeys(dictTypes);
-    targetParamRuleSchemaDataSource.value = dataSourceManager.createStaticSource(dictOptionMap.targetParamRuleSchema || []);
     encryptStatusDataSource.value = dataSourceManager.createStaticSource(dictOptionMap.encryptStatus || []);
   }
 
@@ -408,7 +423,7 @@
         ]);
         formModel.value.sourceModelCode = result.sourceModelCode;
         formModel.value.targetModelCode = result.targetModelCode;
-        formModel.value.targetParamRuleSchema = result.targetParamRuleSchema;
+        formModel.value.targetParamRuleTemplateCode = result.targetParamRuleTemplateCode;
         formModel.value.requestTransform = result.requestTransform;
         formModel.value.requestFieldMappingList = normalizeFieldMappingList(result.requestFieldMappingList);
         formModel.value.requestShouldReEncrypt = toEncryptFlag(result.requestShouldReEncrypt);
@@ -437,7 +452,6 @@
     targetApplicationDataSource.value = undefined;
     sourceApiDataSource.value = undefined;
     targetApiDataSource.value = undefined;
-    targetParamRuleSchemaDataSource.value = undefined;
     encryptStatusDataSource.value = undefined;
     sourceApiOptions.value = [];
     targetApiOptions.value = [];
@@ -557,6 +571,13 @@
 </script>
 
 <style lang="less" scoped>
+  .target-param-rule-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--color-text-3);
+  }
+
   .transform-task-form {
     display: flex;
     flex-direction: column;

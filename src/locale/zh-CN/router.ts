@@ -17,6 +17,7 @@ export default {
   'menu.rule_management.value_mapping_manage': '值映射管理',
   'menu.rule_management.mapping_rule_manage': '映射规则管理',
   'menu.rule_management.mapping_rule_template_manage': '规则模板管理',
+  'menu.rule_management.schema_rule_template_manage': '结构规则模板',
   'menu.application_management': '应用管理',
   'menu.application_management.application_manage': '应用列表',
   'menu.application_management.ip_access_rule_management': '应用规则',

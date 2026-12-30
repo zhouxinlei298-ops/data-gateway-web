@@ -257,94 +257,81 @@
       ]
     },
     {
-      "fieldCode": "requestDataSchema",
+      "fieldCode": "requestDataSchemaTemplateCode",
       "fieldName": "请求结构解析",
       "description": "请选择请求结构解析",
       "fieldType": "select",
-      "required": false,
+      "required": true,
       "hidden": false,
       "dependencies": [
         {
-          "ref": "enableFollowUp-requestDataSchema"
+          "ref": "enableFollowUp-requestDataSchemaTemplateCode"
         },
         {
-          "ref": "disableFollowUp-requestDataSchema"
+          "ref": "disableFollowUp-requestDataSchemaTemplateCode"
         }
       ],
       "datasource": {
         "multiple": false,
         "type": "http",
         "config": {
-          "url": "/admin/dict/listByDataTypes",
+          "url": "/admin/schema-rule-template/list",
           "parameter": {
-            "dataType": "requestDataSchema"
+            "schemaKind": "REQUEST_DATA",
+            "status": true,
+            "applicableRoles": "SOURCE",
+            "applicableRpcTypes": "http"
           },
           "method": "POST"
         },
-        "props": {
-          "batch": true
-        }
+        "convert": "{\"key\":\"templateCode\",\"label\":\"templateName\",\"value\":\"templateCode\",\"tag\":\"vendorName\"}"
       },
       "disabled": true
     },
     {
-      "fieldCode": "responseResultSchema",
+      "fieldCode": "responseResultSchemaTemplateCode",
       "fieldName": "响应模型解析",
       "description": "请选择响应模型解析",
       "fieldType": "select",
       "required": true,
       "hidden": true,
-      "dependencies": [
-        {
-          "ref": "showTargetApiField"
-        },
-        {
-          "ref": "hideTargetApiField"
-        }
-      ],
       "datasource": {
         "multiple": false,
         "type": "http",
         "config": {
-          "url": "/admin/dict/listByDataTypes",
+          "url": "/admin/schema-rule-template/list",
           "parameter": {
-            "dataType": "responseResultSchema"
+            "schemaKind": "RESPONSE_RESULT",
+            "status": true,
+            "applicableRoles": "TARGET",
+            "applicableRpcTypes": "http"
           },
           "method": "POST"
         },
-        "props": {
-          "batch": true
-        }
+        "convert": "{\"key\":\"templateCode\",\"label\":\"templateName\",\"value\":\"templateCode\",\"tag\":\"vendorName\"}"
       }
     },
     {
-      "fieldCode": "responseDataSchema",
+      "fieldCode": "responseDataSchemaTemplateCode",
       "fieldName": "响应结构解析",
-      "description": "请选择响应结构解析",
+      "description": "不配置则目标响应原样返回",
       "fieldType": "select",
       "required": false,
       "hidden": true,
-      "dependencies": [
-        {
-          "ref": "showTargetApiField"
-        },
-        {
-          "ref": "hideTargetApiField"
-        }
-      ],
       "datasource": {
         "multiple": false,
         "type": "http",
         "config": {
-          "url": "/admin/dict/listByDataTypes",
+          "url": "/admin/schema-rule-template/list",
           "parameter": {
-            "dataType": "responseDataSchema"
+            "schemaKind": "RESPONSE_DATA",
+            "status": true,
+            "applicableRoles": "TARGET",
+            "applicableRpcTypes": "http"
           },
           "method": "POST"
         },
-        "props": {
-          "batch": true
-        }
+        "convert": "{\"key\":\"templateCode\",\"label\":\"templateName\",\"value\":\"templateCode\",\"tag\":\"vendorName\"}"
       }
     },
     {

@@ -4,7 +4,7 @@
  * 引用全局通用规则，定义模块特定的联动规则
  */
 
-import type { FieldDependency, FormRecord } from '@sparkzxl/shared-types';
+import type { DatasourceConfig, FieldDatasource, FieldDependency, FormRecord } from '@sparkzxl/shared-types';
 import {
   conditions as globalConditions,
   handlers as globalHandlers,
@@ -110,7 +110,7 @@ const FOLLOW_UP_FIELDS = [
   'rpcType',
   'requestMethod',
   'requestFormat',
-  'requestDataSchema',
+  'requestDataSchemaTemplateCode',
   'authType',
   'rateLimit',
   'apiName',
@@ -130,6 +130,7 @@ const sequentialEnableRules: Record<string, FieldDependency> = Object.fromEntrie
       {
         watchField: 'modelCode',
         action: 'enable',
+        immediate: true,
         targetField: field,
         condition: prerequisitesReady,
       },
@@ -151,6 +152,40 @@ Object.assign(customRules, sequentialEnableRules);
 // ============================================
 // 模块专用的配置解析函数
 // ============================================
-export function resolveDependencies(config: FormRecord): FormRecord {
-  return baseResolveDependencies(config, customRules, 'ApiEditForm');
+// EditForm 的隐藏字段仍参与必填校验。更新筛选条件时按当前快照同步必填、显隐和提交范围。
+export function resolveDependencies(
+  config: FormRecord,
+  scope: { apiRole: string | null; rpcType: string | null },
+  onScopeChange: (model: Record<string, any>) => void,
+): FormRecord {
+  const resolved = baseResolveDependencies(config, customRules, 'ApiEditForm');
+  const { apiRole, rpcType } = scope;
+  resolved.fieldList = resolved.fieldList.map((field) => {
+    if (field.fieldCode === 'apiRole' || field.fieldCode === 'rpcType') {
+      const change: FieldDependency = {
+        watchField: field.fieldCode,
+        action: 'custom',
+        handler: (_, model) => {
+          if (model.apiRole !== apiRole || model.rpcType !== rpcType) onScopeChange(model);
+        },
+      };
+      return { ...field, dependencies: [...(field.dependencies || []), change] };
+    }
+    if (!field.fieldCode.endsWith('SchemaTemplateCode')) return field;
+    const hidden = rpcType === 'database' || (field.fieldCode !== 'requestDataSchemaTemplateCode' && apiRole !== 'TARGET');
+    const source = field.datasource;
+    const http = source?.config;
+    if (!http?.url) return field;
+    const datasource: FieldDatasource = hidden
+      ? { type: 'local', data: [] }
+      : {
+          ...source,
+          config: {
+            ...http,
+            parameter: { ...(http.parameter || {}), applicableRoles: apiRole, applicableRpcTypes: rpcType },
+          } as DatasourceConfig,
+        };
+    return { ...field, hidden, excludedFromSubmit: hidden, required: !hidden && field.required, datasource };
+  });
+  return resolved;
 }

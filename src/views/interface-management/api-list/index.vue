@@ -29,7 +29,7 @@
 
 <script setup lang="ts">
   import type { TableRecord } from '@sparkzxl/shared-types';
-  import { onMounted } from 'vue';
+  import { computed, onMounted } from 'vue';
   import { FormRecord } from '@/types';
   import { PageParam } from '@/types/global';
   import { page, deleteById, exportJson, refreshCache } from '@/api/api';
@@ -55,7 +55,17 @@
   const queryFormConfig = jsonConfig.queryForm as unknown as FormRecord;
   const tableConfig = jsonConfig.tableConfig as TableRecord;
 
-  const editFormConfig = ref(resolveDependencies(dataConfig as any));
+  const editFormConfig = computed(() =>
+    resolveDependencies(dataConfig as unknown as FormRecord, editParam.value, (model) => {
+      editParam.value = {
+        ...editParam.value,
+        ...model,
+        requestDataSchemaTemplateCode: null,
+        responseResultSchemaTemplateCode: null,
+        responseDataSchemaTemplateCode: null,
+      };
+    }),
+  );
 
   const tableData = ref<any[]>([]);
   const pageTotal = ref<number>(0);
