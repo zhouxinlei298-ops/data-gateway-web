@@ -46,12 +46,15 @@
           </SpACol>
           <SpACol :xs="24" :md="12">
             <SpAFormItem label="规约方">
-              <SpAAutoComplete
-                :value="form.vendorName"
+              <SpASelect
+                :value="form.vendorName ? [form.vendorName] : []"
+                mode="tags"
                 :options="vendorOptions"
-                :disabled="readonlyAll"
+                allow-clear
+                show-search
                 placeholder="留空即通用"
-                @update:value="form.vendorName = String($event ?? '')"
+                :disabled="readonlyAll"
+                @change="onVendorChange"
               />
             </SpAFormItem>
           </SpACol>
@@ -226,7 +229,7 @@
   import { computed, nextTick, reactive, ref, watch } from 'vue';
   import type { CSSProperties } from 'vue';
   import { message } from 'antdv-next';
-  import { SpAAutoComplete, SpACollapse, SpACollapsePanel, SpOptionCardGroup } from '@sparkzxl/ui-components';
+  import { SpACollapse, SpACollapsePanel, SpOptionCardGroup } from '@sparkzxl/ui-components';
   import {
     preview,
     save,
@@ -328,7 +331,13 @@
   const fields = computed(() => registry.fieldsOf(form.schemaKind, form.skeletonType));
   const codePrefix = computed(() => (form.schemaKind && form.skeletonType ? `${form.schemaKind}.${form.skeletonType}.` : ''));
   const templateCode = computed(() => `${codePrefix.value}${form.codeSuffix}`);
-  const vendorOptions = computed(() => props.vendors.map((name) => ({ value: name })));
+  const vendorOptions = computed(() => props.vendors.map((name) => ({ label: name, value: name })));
+
+  // 规约方是单值：标签模式下只保留最后一次选择或输入的值
+  function onVendorChange(values: unknown) {
+    const list = Array.isArray(values) ? values.map((item) => String(item ?? '').trim()).filter(Boolean) : [];
+    form.vendorName = list.length ? list[list.length - 1] : '';
+  }
 
   const rolesText = computed(() =>
     Object.entries(form.roles)
