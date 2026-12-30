@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>结构规则模板管理端 · 视觉原型</title>
+<style>
+:root{--p:#1677ff;--pbg:#e6f4ff;--pb:#91caff;--t:#1f2329;--t2:#4e5969;--t3:#86909c;--bd:#e5e6eb;--fill:#f2f3f5;--bg:#f5f7fa;--g:#00b42a;--gbg:#e8ffea;--o:#ff7d00;--obg:#fff7e8;--r:#f53f3f;--rbg:#ffece8;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--t);background:var(--bg)}
+.proto-head{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid var(--bd);padding:10px 20px 0;display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.proto-head h1{font-size:15px;font-weight:600;white-space:nowrap}
+.proto-head h1 small{font-weight:400;color:var(--t3);margin-left:8px;font-size:12px}
+.proto-nav{display:flex;gap:2px;flex-wrap:wrap}
+.proto-nav a,.proto-nav button{border:0;background:none;padding:9px 13px;font-size:13px;color:var(--t2);cursor:pointer;border-bottom:2px solid transparent;text-decoration:none}
+.proto-nav button.active{color:var(--p);font-weight:600;border-bottom-color:var(--p)}
+main{max-width:1120px;margin:20px auto 60px;padding:0 20px}
+.screen{display:none}.screen:target{display:block}html:not(:has(:target)) #list{display:block}
+.scr-note{color:var(--t3);font-size:12px;margin:0 2px 10px}
+.page{background:#fff;border-radius:10px;box-shadow:0 1px 4px rgba(31,35,41,.08);padding:20px 22px;min-height:560px}
+.crumb{color:var(--t3);font-size:12px;margin-bottom:12px}.crumb b{color:var(--t);font-weight:600}
+.seg{display:inline-flex;background:var(--fill);border-radius:8px;padding:3px;gap:2px}
+.seg span{padding:5px 16px;border-radius:6px;font-size:13px;color:var(--t2);cursor:default;white-space:nowrap}
+.seg span i{font-style:normal;font-size:12px;margin-left:3px}
+.seg span.on{background:#fff;color:var(--p);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.toolbar{display:flex;align-items:center;gap:10px;margin:14px 0 12px;flex-wrap:wrap}
+.toolbar .grow{flex:1}
+.ipt,.sel{height:32px;border:1px solid var(--bd);border-radius:6px;padding:0 10px;font-size:13px;color:var(--t);background:#fff;display:inline-flex;align-items:center;gap:6px;min-width:120px}
+.sel::after{content:"";border:4px solid transparent;border-top-color:var(--t3);margin-left:auto;transform:translateY(2px)}
+.btn{height:32px;padding:0 15px;border-radius:6px;border:1px solid var(--bd);background:#fff;color:var(--t2);font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;text-decoration:none}
+.btn.pri{background:var(--p);border-color:var(--p);color:#fff}
+.btn.sm{height:26px;padding:0 10px;font-size:12px}
+.btn.tx{border-color:transparent;color:var(--p);padding:0 8px}
+.btn.dis{opacity:.5;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#f7f8fa;color:var(--t2);font-weight:500;text-align:left;padding:9px 12px;border-bottom:1px solid var(--bd);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid var(--fill);vertical-align:middle}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:var(--t3)}
+.tag{display:inline-flex;align-items:center;padding:1px 8px;border-radius:4px;font-size:12px;background:var(--pbg);color:var(--p);white-space:nowrap}
+.tag.gray{background:var(--fill);color:var(--t2)}
+.tag.grn{background:var(--gbg);color:var(--g)}
+.lock{display:inline-flex;vertical-align:-2px;margin-right:5px}
+.sw{width:38px;height:20px;border-radius:10px;background:var(--g);position:relative;display:inline-block;flex:none}
+.sw::after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;right:2px}
+.sw.off{background:#c9cdd4}.sw.off::after{left:2px;right:auto}
+.sw.dis{opacity:.45}.sw.dis::after{right:2px}
+.hint{font-size:12px;color:var(--t3)}
+.steps{display:flex;gap:10px;margin-bottom:20px}
+.step{flex:1;border-radius:8px;padding:9px 16px;font-size:13px;background:var(--fill);color:var(--t2);display:flex;align-items:center;gap:8px}
+.step b{font-size:12px;font-weight:600;border-radius:50%;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--t3);flex:none}
+.step.on{background:var(--p);color:#fff}.step.on b{background:rgba(255,255,255,.25);color:#fff}
+.step.done{background:var(--pbg);color:var(--p)}.step.done b{background:var(--p);color:#fff}
+.wiz-foot{display:flex;align-items:center;margin-top:24px;padding-top:16px;border-top:1px solid var(--fill)}
+.wiz-foot .meta{color:var(--t3);font-size:12px}
+.wiz-foot .ops{margin-left:auto;display:flex;gap:10px}
+.cards{display:flex;gap:14px;margin-top:8px}
+.oc{flex:1;max-width:360px;border:1px solid var(--bd);border-radius:10px;padding:14px 16px;position:relative;cursor:default}
+.oc.on{border-color:var(--p);background:var(--pbg)}
+.oc .dot{width:15px;height:15px;border-radius:50%;border:1px solid var(--bd);position:absolute;top:16px;right:16px;background:#fff}
+.oc.on .dot{border:5px solid var(--p)}
+.oc b{display:block;font-size:14px;margin-bottom:4px}
+.oc p{font-size:12px;color:var(--t2)}
+.oc p.warn{color:var(--o);margin-top:4px}
+.frow{display:flex;align-items:flex-start;margin-bottom:16px}
+.flabel{width:190px;flex:none;text-align:right;padding-right:12px;padding-top:6px;color:var(--t);font-size:13px}
+.flabel .req{color:var(--r);margin-right:2px}
+.fctl{flex:1;min-width:0}
+.fnote{font-size:12px;color:var(--t3);margin-top:5px}
+.fnote.o{color:var(--o)}
+.ipt.long{width:100%;max-width:420px;justify-content:flex-start}
+.tags{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--pbg);color:var(--p);border-radius:5px;padding:4px 8px;font-size:13px}
+.pill s{text-decoration:none;cursor:default;opacity:.7}
+.pill.add{background:#fff;border:1px dashed var(--bd);color:var(--t3)}
+.tgl{width:34px;height:19px;border-radius:10px;background:var(--g);position:relative;display:inline-block;vertical-align:middle}
+.tgl::after{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#fff;top:2px;right:2px}
+.tgl.off{background:#c9cdd4}.tgl.off::after{left:2px;right:auto}
+.okrow{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--g)}
+.alert{display:flex;gap:8px;border-radius:6px;padding:9px 12px;font-size:13px;margin-bottom:14px}
+.alert.i{background:var(--pbg);color:var(--t2)}
+.alert.w{background:var(--obg);color:var(--t)}
+.alert.e{background:var(--rbg);color:var(--t)}
+.alert b{font-weight:600}
+.code{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:14px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.65;overflow:auto;white-space:pre}
+.code .k{color:#79c0ff}.code .s{color:#a5d6ff}.code .n{color:#f2cc60}.code .c{color:#8b949e}
+.stage{background:rgba(15,23,42,.45);border-radius:10px;padding:34px 20px;display:flex;justify-content:center}
+.modal{background:#fff;border-radius:12px;width:100%;max-width:760px;box-shadow:0 12px 40px rgba(0,0,0,.2);overflow:hidden}
+.mhead{display:flex;align-items:center;padding:16px 20px 12px;border-bottom:1px solid var(--fill)}
+.mhead b{font-size:15px}
+.mtabs{display:flex;gap:22px;padding:0 20px;border-bottom:1px solid var(--bd)}
+.mtabs span{padding:9px 0;font-size:13px;color:var(--t2);border-bottom:2px solid transparent;cursor:default}
+.mtabs span.on{color:var(--p);font-weight:600;border-bottom-color:var(--p)}
+.mbody{padding:18px 20px;max-height:none}
+.mfoot{display:flex;justify-content:flex-end;gap:10px;padding:12px 20px;border-top:1px solid var(--fill);background:#fff}
+.dl{display:grid;grid-template-columns:110px 1fr 110px 1fr;gap:10px 14px;font-size:13px}
+.dl dt{color:var(--t3)}.dl dd{color:var(--t)}
+.stat{display:flex;gap:18px;align-items:center;background:var(--fill);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:13px}
+.stat b{color:var(--p)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid2 .full{grid-column:1 / -1}
+.boxhead{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.boxhead b{font-size:13px}.boxhead span{font-size:12px;color:var(--t3)}
+.say{background:var(--fill);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--t);line-height:1.9}
+.say li{margin-left:18px;list-style:none;position:relative}
+.say li::before{content:"·";position:absolute;left:-12px;color:var(--p);font-weight:700}
+.cmp{border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:13px;margin-top:8px}
+.cmp .lbl{font-size:12px;color:var(--t3);margin-bottom:2px}
+.cmp.now{background:var(--fill)}
+.cmp.next{background:var(--pbg);border-color:var(--pb)}
+.foot-toggle{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--t3)}
+.chk{width:15px;height:15px;border-radius:4px;border:1px solid var(--bd);display:inline-block;background:#fff;flex:none}.chk.on{background:var(--p);border-color:var(--p);position:relative}.chk.on::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}@media (max-width:900px){.grid2{grid-template-columns:1fr}.frow{flex-direction:column}.flabel{width:auto;text-align:left;padding-bottom:4px}}
+</style>
+</head>
+<body>
+<noscript><style>#list{display:block}</style><div style="background:#fff7e8;color:#d46b08;padding:8px 20px;font-size:13px">当前环境未启用脚本：仅可浏览，屏幕内部分交互不可用。请下载本文件用 Chrome/Safari 打开获得完整交互。</div></noscript>
+<header class="proto-head"><h1>结构规则模板管理端 · 视觉原型<small>对应《前端交互设计》定稿 · 2026-12-29</small></h1>
+<nav class="proto-nav">
+<a href="#list" class="active">① 列表页</a>
+<a href="#wiz1">② 向导 · 选类型</a>
+<a href="#wiz2">③ 向导 · 填写内容</a>
+<a href="#wiz3">④ 向导 · 确认</a>
+<a href="#detail">⑤ 详情 · 引用情况</a>
+<a href="#switch">⑥ 切换引用</a>
+<a href="#api">⑦ 资源表单</a>
+<a href="#task">⑧ 任务表单</a>
+</nav></header>
+<main>
+<section class="screen active" id="list">
+<p class="scr-note">列表页：骨架分段承担主筛选；内置模板行首带锁、开关禁用；被依赖的自定义模板开关禁用并给出原因；未被依赖的自定义模板可编辑。</p>
+<div class="page">
+<div class="crumb">规则管理 / <b>结构规则模板</b></div>
+<div class="seg"><span>请求结构解析<i>4</i></span><span class="on">响应模型解析<i>6</i></span><span>响应结构解析<i>3</i></span><span>目标入参规则<i>2</i></span></div>
+<div class="toolbar"><span class="sel" style="min-width:150px">规约方：全部</span><span class="sel" style="min-width:110px">状态：全部</span><span class="ipt" style="min-width:200px;color:var(--t3)">模板名称或编码</span><button class="btn pri">查询</button><button class="btn">重置</button><span class="grow"></span><a class="btn pri" href="#wiz1">＋ 新建模板</a><button class="btn">⟳</button></div>
+<table><thead><tr><th>模板名称</th><th>模板编码</th><th>规约方</th><th>模板类型</th><th>引用</th><th>状态</th><th>版本</th><th style="width:130px">操作</th></tr></thead><tbody>
+<tr><td><span class="lock" title="内置模板不可修改、不可停用，可复制后调整"><svg width="12" height="13" viewBox="0 0 12 13" fill="none"><rect x="1" y="5.5" width="10" height="7" rx="1.5" fill="#86909c"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#86909c" stroke-width="1.4" fill="none"/></svg></span>通用响应信息模型</td><td class="mono">RESPONSE_RESULT.STATUS_CODE.GENERAL</td><td><span class="tag gray">通用</span></td><td>看状态码</td><td>2 资源 · 0 任务</td><td><span class="sw dis" title="内置模板不可停用"></span></td><td>v1</td><td><a class="tag" style="background:none;color:var(--p)" href="#detail" title="打开模板详情">详情</a>　<a class="tag" style="background:none;color:var(--p)" href="#wiz1" title="复制为新模板">复制</a></td></tr>
+<tr><td><span class="lock"><svg width="12" height="13" viewBox="0 0 12 13" fill="none"><rect x="1" y="5.5" width="10" height="7" rx="1.5" fill="#86909c"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#86909c" stroke-width="1.4" fill="none"/></svg></span>通用响应信息模型（提示消息必填）</td><td class="mono">RESPONSE_RESULT.STATUS_CODE.GENERAL_REQUIRED_MESSAGE</td><td><span class="tag gray">通用</span></td><td>看状态码</td><td>104 资源 · 0 任务</td><td><span class="sw dis" title="内置模板不可停用"></span></td><td>v1</td><td><a class="tag" style="background:none;color:var(--p)" href="#detail" title="打开模板详情">详情</a>　<a class="tag" style="background:none;color:var(--p)" href="#wiz1" title="复制为新模板">复制</a></td></tr>
+<tr><td><span class="lock"><svg width="12" height="13" viewBox="0 0 12 13" fill="none"><rect x="1" y="5.5" width="10" height="7" rx="1.5" fill="#86909c"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#86909c" stroke-width="1.4" fill="none"/></svg></span>品茗响应信息模型</td><td class="mono">RESPONSE_RESULT.STATUS_CODE.PINMING</td><td><span class="tag">品茗</span></td><td>看状态码</td><td>32 资源 · 0 任务</td><td><span class="sw dis" title="内置模板不可停用"></span></td><td>v1</td><td><a class="tag" style="background:none;color:var(--p)" href="#detail" title="打开模板详情">详情</a>　<a class="tag" style="background:none;color:var(--p)" href="#wiz1" title="复制为新模板">复制</a></td></tr>
+<tr><td>品茗响应信息模型（定制）</td><td class="mono">RESPONSE_RESULT.STATUS_CODE.PINMING_CUSTOM</td><td><span class="tag">品茗</span></td><td>看状态码</td><td>32 资源 · 0 任务</td><td><span class="sw dis" title="已有 32 个资源在使用，不能停用；要调整请复制为新模板后切换引用"></span><span class="hint" style="margin-left:6px">被依赖</span></td><td>v2</td><td><a class="tag" style="background:none;color:var(--p)" href="#detail" title="打开模板详情">详情</a>　<a class="tag" style="background:none;color:var(--p)" href="#wiz1" title="复制为新模板">复制</a></td></tr>
+<tr><td><span class="lock"><svg width="12" height="13" viewBox="0 0 12 13" fill="none"><rect x="1" y="5.5" width="10" height="7" rx="1.5" fill="#86909c"/><path d="M3.5 5.5V4a2.5 2.5 0 0 1 5 0v1.5" stroke="#86909c" stroke-width="1.4" fill="none"/></svg></span>金融服务平台响应信息模型</td><td class="mono">RESPONSE_RESULT.MATCH_VALUE.FINANCIAL</td><td><span class="tag">金融服务平台</span></td><td>看某个字段等于约定值</td><td>42 资源 · 0 任务</td><td><span class="sw dis" title="内置模板不可停用"></span></td><td>v1</td><td><a class="tag" style="background:none;color:var(--p)" href="#detail" title="打开模板详情">详情</a>　<a class="tag" style="background:none;color:var(--p)" href="#wiz1" title="复制为新模板">复制</a></td></tr>
+<tr><td>我的响应模型</td><td class="mono">RESPONSE_RESULT.STATUS_CODE.CUSTOM_01</td><td><span class="tag gray">通用</span></td><td>看状态码</td><td><span class="hint">—</span></td><td><span class="sw"></span></td><td>v1</td><td><a class="tag" style="background:none;color:var(--p)" href="#detail" title="打开模板详情">详情</a>　<a class="tag" style="background:none;color:var(--p)" href="#wiz1" title="编辑模板">编辑</a></td></tr>
+</tbody></table>
+<p class="hint" style="margin-top:12px">模板不提供删除。内置模板不可修改、不可停用；被依赖的自定义模板不能改定义、不能停用，要调整请「复制 → 切换引用 → 停用」。</p>
+</div></section>
+<section class="screen" id="wiz1">
+<p class="scr-note">向导第 1 步 · 选类型：骨架与模板类型由研发随骨架声明提供，业务人员只选择；编码自动拼出，创建后锁定。</p>
+<div class="page">
+<div class="steps"><span class="step on"><b>1</b>选类型</span><span class="step"><b>2</b>填写内容</span><span class="step"><b>3</b>确认</span></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>模板名称</span><div class="fctl"><span class="ipt long">品茗响应信息模型（定制）</span></div></div>
+<div class="frow"><span class="flabel">规约方</span><div class="fctl"><span class="ipt long" style="max-width:220px">品茗<span style="margin-left:auto;color:var(--t3)">▾</span></span><div class="fnote">可选可输：候选来自已有模板（品茗、国泰新点、政采云、金融服务平台…）；直接输入新规约方即可；留空即通用</div></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>骨架</span><div class="fctl"><span class="sel" style="min-width:220px">响应模型解析</span><div class="fnote">从列表页带入，共 4 条；创建后锁定</div></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>模板类型</span><div class="fctl"><div class="cards">
+<div class="oc on"><span class="dot"></span><b>看状态码</b><p>靠一个状态码字段判断成功，等于 200 算成功。</p><p class="warn">对方用 0 表示成功？请选右边的类型。</p></div>
+<div class="oc"><span class="dot"></span><b>看某个字段等于约定值</b><p>靠一个字段等于约定值判断，例如 respCode = "00000000"。</p><p class="warn">对方成功值不是 200 时用这个。</p></div>
+</div><div class="fnote">卡片文案来自骨架声明；创建后锁定</div></div></div>
+<div class="frow"><span class="flabel">模板编码</span><div class="fctl"><div style="display:flex;gap:8px;align-items:center"><span class="ipt long" style="max-width:340px;font-family:ui-monospace,Menlo,monospace">RESPONSE_RESULT.STATUS_CODE.PINMING_CUSTOM</span><span class="tag">自动生成</span></div><div class="okrow">✓ 格式正确，未被占用</div><div class="fnote">前两段由骨架与模板类型自动拼出；第三段默认 CUSTOM，可改（大写字母、数字、下划线）；保存前校验唯一，创建后锁定。业务人员一般不用动</div></div></div>
+<div class="frow"><span class="flabel">排序</span><div class="fctl"><span class="ipt" style="min-width:80px">0</span><span style="margin:0 24px 0 8px;color:var(--t)">状态</span><span class="tgl"></span></div></div>
+<div class="frow"><span class="flabel">备注</span><div class="fctl"><span class="ipt long" style="height:auto;padding:7px 10px;min-height:52px;color:var(--t3)">按品茗最新接口文档整理，2026-12 复核</span></div></div>
+<div class="frow"><span class="flabel">适用范围</span><div class="fctl"><div style="display:flex;gap:24px;align-items:center;margin-bottom:10px"><span style="color:var(--t)">资源角色</span><span style="display:inline-flex;align-items:center;gap:6px"><span class="chk on"></span>目标资源</span><span style="display:inline-flex;align-items:center;gap:6px;color:var(--t3)"><span class="chk"></span>源资源</span></div><div style="display:flex;gap:24px;align-items:center"><span style="color:var(--t)">资源形式</span><span style="display:inline-flex;align-items:center;gap:6px"><span class="chk on"></span>接口</span><span style="display:inline-flex;align-items:center;gap:6px;color:var(--t3)"><span class="chk"></span>库表</span></div><div class="fnote">按骨架给默认值，可勾选调整 · ▸ 收起</div></div></div>
+<div class="wiz-foot"><span class="meta">步骤 1 / 3</span><span class="ops"><a class="btn" href="#list">关闭</a><button class="btn dis">上一步</button><a class="btn pri" href="#wiz2">下一步 →</a></span></div>
+</div></section>
+<section class="screen" id="wiz2">
+<p class="scr-note">向导第 2 步 · 填写内容：一套通用表单，配置项由所选模板类型的骨架声明渲染——不按骨架写死四套表单。下方切换预览各模板类型的配置项；「看状态码」另可切换被依赖时的只读态。</p>
+<div class="page">
+<div class="steps"><span class="step done"><b>✓</b>选类型</span><span class="step on"><b>2</b>填写内容</span><span class="step"><b>3</b>确认</span></div>
+<div class="foot-toggle" style="margin:-8px 0 14px">预览其他模板类型：<button class="btn sm pri" data-wf="status-code">看状态码</button><button class="btn sm" data-wf="match">看约定值</button><button class="btn sm" data-wf="wrap">包在字段里</button><button class="btn sm" data-wf="whole">整体</button><button class="btn sm" data-wf="extract">取字段</button><button class="btn sm" data-wf="envelope">信封转发</button><span class="hint">← 原型为演示写死；真实系统此排选项由服务端骨架声明（/skeleton/list）渲染，新增模板类型时前端自动出现</span></div><div class="wiz2form" id="wf-status-code"><div class="foot-toggle" style="justify-content:flex-end;margin:-8px 0 14px">查看状态：<button class="btn sm pri" id="btn-edit">可编辑态</button><button class="btn sm" id="btn-ro">只读态（被依赖）</button></div>
+<div id="ro-alert" style="display:none"><div class="alert i">ⓘ 已有 <b>32 个资源</b>在使用这个模板，填写内容不能修改。需要调整？<b>复制为新模板</b>，再到引用情况里切换引用。<span style="margin-left:auto"><a class="btn sm pri" href="#wiz1">去复制</a></span></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>哪个字段表示状态码？</span><div class="fctl"><div style="display:flex;gap:10px;align-items:center"><span class="ipt long" style="max-width:200px">code<span style="margin-left:auto;color:var(--t3)">▾</span></span><span style="color:var(--t3)">格式</span><span class="sel" style="min-width:90px">数字</span></div><div class="fnote o">ⓘ 等于 200 算成功。对方用 0 表示成功时，回到第 1 步改用「看某个字段等于约定值」</div></div></div>
+<div class="frow"><span class="flabel">哪个字段是提示消息？</span><div class="fctl"><div style="display:flex;gap:14px;align-items:center"><span class="ipt long" style="max-width:200px">message</span><span style="color:var(--t)">必须存在</span><span class="tgl off"></span></div></div></div>
+<div class="frow"><span class="flabel">哪些字段放返回结果？</span><div class="fctl"><span class="tags"><span class="pill">data<s>×</s></span><span class="pill">result<s>×</s></span><span class="pill add">＋ 添加</span></span><div class="fnote">ⓘ 按输入顺序取第一个有值的</div></div></div>
+<div class="frow"><span class="flabel">哪个字段是错误码？</span><div class="fctl"><span class="ipt long" style="max-width:200px">errorCode</span></div></div>
+<div class="frow"><span class="flabel">哪些字段是错误信息？</span><div class="fctl"><span class="tags"><span class="pill">errorMsg<s>×</s></span><span class="pill">errorMessage<s>×</s></span><span class="pill add">＋ 添加</span></span></div></div>
+</div>
+<div class="wiz2form" id="wf-match" style="display:none">
+<div class="frow"><span class="flabel"><span class="req">*</span>哪个字段判断成功？</span><div class="fctl"><div style="display:flex;gap:10px;align-items:center"><span class="ipt long" style="max-width:200px">respCode</span><span style="color:var(--t3)">格式</span><span class="sel" style="min-width:110px">字符串</span></div></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>等于什么值算成功？</span><div class="fctl"><span class="ipt long" style="max-width:200px;font-family:ui-monospace,Menlo,monospace">00000000</span><div class="fnote">ⓘ 等于该值算成功，不等于则失败</div></div></div>
+<div class="frow"><span class="flabel">哪些字段放返回结果？</span><div class="fctl"><span class="tags"><span class="pill">body<s>×</s></span><span class="pill add">＋ 添加</span></span><div class="fnote">ⓘ 按输入顺序取第一个有值的</div></div></div>
+<div class="frow"><span class="flabel">哪些字段是错误信息？</span><div class="fctl"><span class="tags"><span class="pill">respMsg<s>×</s></span><span class="pill add">＋ 添加</span></span></div></div>
+</div>
+<div class="wiz2form" id="wf-wrap" style="display:none">
+<div class="frow"><span class="flabel"><span class="req">*</span>业务数据放在请求的哪个字段？</span><div class="fctl"><span class="ipt long" style="max-width:200px">dataInfo</span></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>业务数据是什么形态？</span><div class="fctl"><span class="sel" style="min-width:160px">单个对象</span></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>调用方必须传吗？</span><div class="fctl"><span class="tgl"></span> <span class="hint">必须传；缺失时请求被拒</span></div></div>
+<div class="frow"><span class="flabel"></span><div class="fctl"><div class="fnote" style="line-height:1.7">ⓘ 字段映射的结果将放入 <span class="mono">dataInfo</span>，其余请求字段不在本模板范围内。<br>任务表单会据此显示包装形态的只读提示。</div></div></div>
+</div>
+<div class="wiz2form" id="wf-whole" style="display:none">
+<div class="frow"><span class="flabel"><span class="req">*</span>报文是什么形态？</span><div class="fctl"><span class="sel" style="min-width:160px">单个对象</span><span class="sel" style="min-width:160px;margin-left:10px">对象数组</span><div class="fnote">ⓘ 请求结构与响应结构解析都有此类型：整个请求 / 响应就是业务数据，不再抽取。响应加密时，会先解密再取出</div></div></div>
+</div>
+<div class="wiz2form" id="wf-extract" style="display:none">
+<div class="frow"><span class="flabel"><span class="req">*</span>业务数据放在响应的哪个字段？</span><div class="fctl"><span class="ipt long" style="max-width:200px">data</span></div></div>
+<div class="frow"><span class="flabel"><span class="req">*</span>取出来的是什么形态？</span><div class="fctl"><span class="sel" style="min-width:160px">单个对象</span></div></div>
+<div class="frow"><span class="flabel">必须存在吗？</span><div class="fctl"><span class="tgl off"></span> <span class="hint">缺失时视为空业务数据</span></div></div>
+<div class="frow"><span class="flabel"></span><div class="fctl"><div class="fnote">ⓘ 与「整体」相比，此类型会先取出该字段，再做后续的字段映射或返回。这是本期新增的能力：存量数据里目标资源的响应结构解析全部为空</div></div></div>
+</div>
+<div class="wiz2form" id="wf-envelope" style="display:none">
+<div style="display:flex;align-items:center;margin-bottom:8px"><b style="font-size:13px">发给目标的请求体</b><span class="btn sm" style="margin-left:auto">＋ 添加字段</span></div>
+<table><thead><tr><th>字段名</th><th>格式</th><th>值从哪里来</th><th>必填</th><th style="width:110px">操作</th></tr></thead><tbody>
+<tr><td><span class="ipt" style="min-width:110px;height:28px">sign</span></td><td><span class="sel" style="min-width:100px;height:28px">字符串</span></td><td><span class="sel" style="min-width:170px;height:28px">调用方请求参数</span></td><td><span class="tgl off" style="transform:scale(.85)"></span></td><td class="hint">↑　↓　⌫</td></tr>
+<tr><td><span class="ipt" style="min-width:110px;height:28px">code</span></td><td><span class="sel" style="min-width:100px;height:28px">字符串</span></td><td><span class="sel" style="min-width:170px;height:28px">调用方请求参数</span></td><td><span class="tgl" style="transform:scale(.85)"></span></td><td class="hint">↑　↓　⌫</td></tr>
+<tr><td><span class="ipt" style="min-width:110px;height:28px">param</span></td><td><span class="sel" style="min-width:100px;height:28px">字符串</span></td><td><span class="sel" style="min-width:170px;height:28px;background:var(--pbg);border-color:var(--pb);color:var(--p)">映射后的业务数据</span></td><td><span class="tgl off" style="transform:scale(.85)"></span></td><td class="hint">↑　↓　⌫</td></tr>
+<tr><td><span class="ipt" style="min-width:110px;height:28px">nonce</span></td><td><span class="sel" style="min-width:100px;height:28px">字符串</span></td><td><span class="sel" style="min-width:170px;height:28px">调用方请求参数</span></td><td><span class="tgl off" style="transform:scale(.85)"></span></td><td class="hint">↑　↓　⌫</td></tr>
+</tbody></table>
+<div class="okrow" style="margin-top:8px">✓ 已包含 1 个来自「映射后的业务数据」的字段</div>
+<div class="fnote" style="margin-top:4px">引用既有字段的两处例外：来源选「调用方请求参数」时字段名只能从入站协议的三个参数里选；来源选「目标应用的环境变量」时键名在任务保存时校验存在。每个字段必须选来源</div>
+</div>
+<div class="wiz-foot"><span class="meta">步骤 2 / 3</span><span class="ops"><a class="btn" href="#list">关闭</a><a class="btn" href="#wiz1">← 上一步</a><a class="btn pri" href="#wiz3">下一步 →</a></span></div>
+</div></section>
+<section class="screen" id="wiz3">
+<p class="scr-note">向导第 3 步 · 确认：左侧为系统生成的只读内容，右侧一句话说明把模板翻译回业务话；提交后即可在资源页面选用。</p>
+<div class="page">
+<div class="steps"><span class="step done"><b>✓</b>选类型</span><span class="step done"><b>✓</b>填写内容</span><span class="step on"><b>3</b>确认</span></div>
+<div class="grid2">
+<div><div class="boxhead"><b>系统生成的内容</b><span>由填写内容生成，不可手改</span></div>
+<div class="code">{
+  <span class="s">"type"</span>: <span class="s">"OBJECT"</span>,
+  <span class="s">"description"</span>: <span class="s">"响应信息模型"</span>,
+  <span class="s">"properties"</span>: {
+    <span class="s">"code"</span>: { <span class="s">"type"</span>: <span class="s">"NUMBER"</span>, <span class="s">"required"</span>: <span class="n">true</span>, <span class="s">"x-role"</span>: <span class="s">"status_code"</span> },
+    <span class="s">"message"</span>: { <span class="s">"type"</span>: <span class="s">"STRING"</span>, <span class="s">"required"</span>: <span class="n">false</span>, <span class="s">"x-role"</span>: <span class="s">"status_message"</span> },
+    <span class="s">"data"</span>: { <span class="s">"type"</span>: <span class="s">"OBJECT"</span>, <span class="s">"required"</span>: <span class="n">false</span>, <span class="s">"x-role"</span>: <span class="s">"result_data"</span> },
+    <span class="s">"result"</span>: { <span class="s">"type"</span>: <span class="s">"OBJECT"</span>, <span class="s">"required"</span>: <span class="n">false</span>, <span class="s">"x-role"</span>: <span class="s">"result_data"</span> },
+    <span class="s">"errorCode"</span>: { <span class="s">"type"</span>: <span class="s">"STRING"</span>, <span class="s">"required"</span>: <span class="n">false</span>, <span class="s">"x-role"</span>: <span class="s">"error_code"</span> },
+    <span class="s">"errorMessage"</span>: { <span class="s">"type"</span>: <span class="s">"STRING"</span>, <span class="s">"required"</span>: <span class="n">false</span>, <span class="s">"x-role"</span>: <span class="s">"error_message"</span> },
+    <span class="s">"msg"</span>: { <span class="s">"type"</span>: <span class="s">"STRING"</span>, <span class="s">"required"</span>: <span class="n">false</span>, <span class="s">"x-role"</span>: <span class="s">"error_message"</span> }
+  }
+}</div></div>
+<div><div class="boxhead"><b>一句话说明</b><span>同时显示在资源页面选中模板之后</span></div>
+<div class="say"><li>code 等于 200 算成功；</li><li>提示消息取 message；</li><li>返回结果依次取 data、result；</li><li>错误码取 errorCode；</li><li>错误信息依次取 errorMsg、errorMessage。</li></div>
+<div class="cmp" style="margin-top:14px"><div class="lbl">适用范围</div>目标资源</div>
+<div class="cmp"><div class="lbl">规约方</div>品茗</div>
+<div class="cmp"><div class="lbl">复制来源</div><span class="mono">RESPONSE_RESULT.STATUS_CODE.PINMING</span></div>
+</div></div>
+<div class="wiz-foot"><span class="meta">步骤 3 / 3</span><span class="ops"><a class="btn" href="#list">关闭</a><a class="btn" href="#wiz2">← 上一步</a><a class="btn pri" href="#list" title="保存成功后回到列表">提交</a></span></div>
+</div></section>
+<section class="screen" id="detail">
+<p class="scr-note">详情弹窗 · 引用情况页签：引用清单与「切换引用」入口。其余页签为基本信息、填写内容、生成内容。</p>
+<div class="stage"><div class="modal">
+<div class="mhead"><b>模板详情 · 品茗响应信息模型（定制）</b><span class="tag" style="margin-left:10px">品茗</span><span class="hint" style="margin-left:auto">v2 · 复制自 PINMING</span></div>
+<div class="mtabs"><span>基本信息</span><span>填写内容</span><span>生成内容</span><span class="on">引用情况</span></div>
+<div class="mbody">
+<div class="stat"><span>源资源 <b>0</b></span><span>目标资源 <b>32</b></span><span>转换任务 <b>0</b></span><span style="margin-left:auto"><a class="btn pri sm" href="#switch">切换引用</a></span></div>
+<table><thead><tr><th>名称</th><th>所属应用</th><th>资源角色</th><th>状态</th></tr></thead><tbody>
+<tr><td>产权项目数据接收</td><td>浙江省平台</td><td>目标资源</td><td><span class="tag grn">启用</span></td></tr>
+<tr><td>获取三方用户信息</td><td>产权交易系统</td><td>目标资源</td><td><span class="tag grn">启用</span></td></tr>
+<tr><td>品茗项目数据推送</td><td>椒江交易系统</td><td>目标资源</td><td><span class="tag grn">启用</span></td></tr>
+<tr><td>品茗用户同步</td><td>湖州交易系统</td><td>目标资源</td><td><span class="tag grn">启用</span></td></tr>
+</tbody></table>
+<p class="hint" style="margin-top:10px">共 32 个目标资源，此处展示前 4 条，点击行跳转对应资源详情。</p>
+</div>
+<div class="mfoot"><a class="btn" href="#list">关闭</a><a class="btn pri" href="#wiz1">复制模板</a></div>
+</div></div></section>
+<section class="screen" id="switch">
+<p class="scr-note">切换引用：把引用切到新模板并重新物化；确认框列出影响数量、两边一句话说明与定义是否相同。</p>
+<div class="stage"><div class="modal" style="max-width:640px">
+<div class="mhead"><b>切换引用</b></div>
+<div class="mbody">
+<p style="font-size:13px;color:var(--t2);margin-bottom:14px">把引用「品茗响应信息模型（定制）」的资源与任务，改为引用另一个模板。</p>
+<div class="frow"><span class="flabel">目标模板</span><div class="fctl"><span class="sel" style="min-width:340px">品茗响应信息模型 v3（定制二）</span><div class="fnote">只列同一骨架、启用中的模板，不含自己</div></div></div>
+<div style="border:1px solid var(--bd);border-radius:8px;padding:12px 14px;margin-bottom:12px">
+<div style="font-size:13px;margin-bottom:8px">将影响　<b>32 个资源</b>（目标资源）、<b>0 个任务</b></div>
+<div class="alert w" style="margin:0">⚠ 定义不同：切换后这些资源与任务的响应判定方式将改变</div>
+<div class="cmp now"><div class="lbl">现在</div>code 等于 200 算成功；返回结果依次取 data、result；错误信息依次取 errorMsg、errorMessage。</div>
+<div class="cmp next"><div class="lbl">切换后</div>status 等于 200 算成功；返回结果取 result；错误信息取 errorMessage。</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:13px"><span class="tgl off"></span>我已确认以上影响</div>
+</div>
+<div class="mfoot"><a class="btn" href="#detail">取消</a><button class="btn pri dis">确认切换</button></div>
+</div></div></section>
+<section class="screen" id="api">
+<p class="scr-note">使用端 · 资源表单「响应定义」分区：三个规则字段换成模板下拉，选中后显示一句话说明；取值是模板编码。</p>
+<div class="page" style="max-width:860px">
+<div class="crumb">数据资源详情 / <b>接口配置</b> · 第 3 分区</div>
+<div class="boxhead"><b>3 · 响应定义</b><span>响应解析与出参结构</span></div>
+<div class="grid2">
+<div class="frow" style="flex-direction:column"><span class="flabel" style="text-align:left;width:auto;padding:0 0 4px"><span class="req">*</span>响应模型解析</span><div class="fctl"><span class="sel" style="width:100%">品茗响应信息模型<span class="tag" style="margin-left:auto">品茗</span></span><div class="fnote">code 等于 200 算成功；返回结果依次取 data、result。</div></div></div>
+<div class="frow" style="flex-direction:column"><span class="flabel" style="text-align:left;width:auto;padding:0 0 4px">响应结构解析</span><div class="fctl"><span class="sel" style="width:100%;color:var(--t3)">不配置则目标响应原样返回</span></div></div>
+<div class="frow" style="flex-direction:column"><span class="flabel" style="text-align:left;width:auto;padding:0 0 4px">响应示例</span><div class="fctl"><span class="ipt" style="width:100%;height:auto;padding:7px 10px;min-height:52px;color:var(--t3)">{"code":200,"message":"ok","data":{…}}</span></div></div>
+<div class="frow" style="flex-direction:column"><span class="flabel" style="text-align:left;width:auto;padding:0 0 4px"><span class="req">*</span>响应加密</span><div class="fctl"><span class="tgl off"></span></div></div>
+</div>
+<p class="hint" style="margin-top:14px">下拉只列启用且适用（目标资源 · 接口形式）的模板；「去新建模板」入口在下拉列表底部（原型未展开）。</p>
+</div></section>
+<section class="screen" id="task">
+<p class="scr-note">使用端 · 任务表单：目标入参规则换模板下拉；下方只读提示说明请求侧两层包装的配合；保存时校验环境变量。</p>
+<div class="page" style="max-width:860px">
+<div class="crumb">转换任务向导 / <b>任务配置</b></div>
+<div class="frow"><span class="flabel" style="width:130px"><span class="req">*</span>目标入参规则</span><div class="fctl"><span class="sel" style="min-width:360px">目标入参请求结构-一体化<span class="tag" style="margin-left:auto">金融服务平台</span></span>
+<div class="fnote" style="margin-top:8px;line-height:1.7">ⓘ 目标资源「订单接收」的请求结构解析为「业务数据包在一个字段里」：映射结果将以 <span class="mono">{ "dataInfo": … }</span> 的形态，放入本规则里「映射后的业务数据」所在的字段 <span class="mono">body.param</span>。</div>
+<div class="alert e" style="margin-top:10px">✕ 保存失败：目标应用「金融服务应用」没有配置环境变量 <b>cstNo</b>，请先在应用的环境变量里添加。</div>
+</div></div>
+<div class="frow"><span class="flabel" style="width:130px">请求数据转换</span><div class="fctl"><span class="tgl"></span> <span class="hint">启用（映射转换）</span></div></div>
+<p class="hint" style="margin-top:10px">只读提示随所选目标资源与模板联动；未选目标资源时显示「先选择目标资源」。环境变量校验在保存与导入时执行。</p>
+</div></section>
+</main>
+<div id="toast" style="position:fixed;left:50%;bottom:36px;transform:translateX(-50%);background:rgba(31,35,41,.92);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;display:none;z-index:99"></div>
+<script>
+function show(id){const t=document.getElementById(id);if(!t)return;document.querySelectorAll("section.screen").forEach(x=>x.style.display=(x.id===id)?"block":"none");document.querySelectorAll(".proto-nav a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+id));}
+function sync(){show(location.hash.slice(1)||"list");}
+window.addEventListener("hashchange",sync);sync();
+document.addEventListener("click",function(e){const b=e.target.closest("button");if(!b||b.closest(".wiz2form")||b.id==="btn-edit"||b.id==="btn-ro"||b.hasAttribute("data-wf")||b.classList.contains("dis"))return;const t=document.getElementById("toast");t.textContent="原型示意：此按钮的完整交互在真实系统中实现";t.style.display="block";clearTimeout(window.__tt);window.__tt=setTimeout(function(){t.style.display="none";},1800);});
+const be=document.getElementById("btn-edit"),br=document.getElementById("btn-ro"),ra=document.getElementById("ro-alert");
+function ro(on){ra.style.display=on?"block":"none";be.classList.toggle("pri",!on);br.classList.toggle("pri",on);
+document.querySelectorAll("#wiz2 .frow").forEach(f=>{if(f.querySelector(".wiz-foot"))return;f.style.opacity=on?".55":"1";f.style.pointerEvents=on?"none":"auto";});}
+be.addEventListener("click",()=>ro(false));br.addEventListener("click",()=>ro(true));
+document.querySelectorAll("[data-wf]").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".wiz2form").forEach(w=>w.style.display="none");const el=document.getElementById("wf-"+b.dataset.wf);if(el)el.style.display="block";document.querySelectorAll("[data-wf]").forEach(x=>x.classList.toggle("pri",x===b));}));
+</script>
+</body>
+</html>

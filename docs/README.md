@@ -16,6 +16,12 @@
 
 - [`migration/migration-guide.md`](./migration/migration-guide.md) — 从 vue-admin-arco 模板迁移与二次开发说明
 
+## 设计与计划（进行中）
+
+> 进行中的交互设计与实施计划；交付后移入 `archive/plans/`。
+
+- [`implementation-plans/2026-12-29-schema-rule-template-management-design-zh.md`](./implementation-plans/2026-12-29-schema-rule-template-management-design-zh.md) — 结构规则模板管理端前端交互设计（已评审定稿，未实施）；配套视觉原型 [`preview/schema-rule-template-prototype.html`](./preview/schema-rule-template-prototype.html)（浏览器打开，顶部切换 8 个屏幕；截图见 [`preview/screenshots/`](./preview/screenshots/)）。后端决策见 [ADR-0008](../../docs/data-gateway/adr/0008-schema-rule-skeleton-template.md)，实施计划见[结构规则模板实施计划](../../docs/data-gateway/plans/2026-12-29-schema-rule-template-implementation-plan-zh.md)
+
 ## 规划记录（历史规划 · 已归档）
 
 > 已归档至 `archive/plans/`，不再更新；实施情况以代码为准。`plans/` 活文档区仅保留"进行中"规划。
