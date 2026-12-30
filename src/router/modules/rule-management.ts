@@ -20,16 +20,6 @@ export default {
       },
     },
     {
-      path: 'schema-rule-template-management',
-      name: 'SchemaRuleTemplateManagement',
-      component: () => import('@/views/rule-management/schema-rule-template-management/index.vue'),
-      meta: {
-        locale: 'menu.rule_management.schema_rule_template_manage',
-        requiresAuth: true,
-        roles: ['*'],
-      },
-    },
-    {
       path: 'mapping-rule-management',
       name: 'MappingRuleManagement',
       component: () => import('@/views/rule-management/mapping-rule-management/index.vue'),
@@ -49,6 +39,16 @@ export default {
         requiresAuth: true,
         roles: ['*'],
         layout: 'baseLayout',
+      },
+    },
+    {
+      path: 'schema-rule-template-management',
+      name: 'SchemaRuleTemplateManagement',
+      component: () => import('@/views/rule-management/schema-rule-template-management/index.vue'),
+      meta: {
+        locale: 'menu.rule_management.schema_rule_template_manage',
+        requiresAuth: true,
+        roles: ['*'],
       },
     },
   ],

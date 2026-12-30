@@ -70,13 +70,20 @@
             <SpAFormItem label="模板编码" required :help="codeHelp" :validate-status="codeErrorText ? 'error' : undefined">
               <div class="srt-code-field">
                 <span class="srt-code-field__prefix" :title="codePrefix">{{ codePrefix }}</span>
-                <SpAInput v-model:value="form.codeSuffix" :disabled="locked" placeholder="CUSTOM" @blur="checkOccupancy" />
+                <SpAInput
+                  v-model:value="form.codeSuffix"
+                  class="srt-code-field__input"
+                  :disabled="locked"
+                  placeholder="CUSTOM"
+                  @blur="checkOccupancy"
+                />
               </div>
             </SpAFormItem>
           </SpACol>
           <SpACol :span="24">
             <SpAFormItem class="srt-type-field" label="模板类型" required help="卡片文案来自模板类型声明；创建后锁定">
               <SpOptionCardGroup
+                :columns="Math.max(1, typeOptions.length)"
                 :model-value="form.skeletonType"
                 :options="typeOptions"
                 :disabled="locked"
@@ -85,12 +92,12 @@
               />
             </SpAFormItem>
           </SpACol>
-          <SpACol :xs="24" :md="8">
+          <SpACol :xs="24" :md="12">
             <SpAFormItem label="排序">
               <SpAInputNumber v-model:value="form.sort" :min="0" :style="{ width: '100%' }" />
             </SpAFormItem>
           </SpACol>
-          <SpACol :xs="24" :md="8">
+          <SpACol :xs="24" :md="12">
             <SpAFormItem label="状态" :help="dependent ? '已有资源或任务在使用，不能停用' : undefined">
               <SpASwitch v-model:checked="form.status" :disabled="dependent" />
             </SpAFormItem>
@@ -160,8 +167,7 @@
                 <b class="srt-panel__title">系统生成的内容</b>
                 <span class="srt-panel__hint">由模板类型和填写内容生成，不可手改</span>
               </div>
-              <!-- 只读兜底：SpAceEditor 不透传只读选项，外层禁指针交互 + 焦点剥离 -->
-              <div v-if="definitionText" class="srt-panel__ace" @focusin.capture="blurEditor">
+              <div v-if="definitionText" class="srt-panel__ace">
                 <SpAceEditor :model-value="definitionText" lang="json" />
               </div>
               <p v-else class="srt-panel__empty">{{ previewLoading ? '正在生成…' : '暂未生成内容' }}</p>
@@ -264,8 +270,7 @@
   const registry = useSkeletonRegistry();
   const modalWidth = 'min(1000px, 92vw)';
   const modalBodyStyle: CSSProperties = {
-    height: 'min(640px, calc(100vh - 220px))',
-    maxHeight: 'calc(80vh - 120px)',
+    maxHeight: 'calc(100vh - 220px)',
     overflow: 'auto',
   };
   const stepItems = [
@@ -585,10 +590,6 @@
     return STEP1_KEYWORDS.some((keyword) => text.includes(keyword)) ? 0 : 1;
   }
 
-  function blurEditor(event: FocusEvent) {
-    (event.target as HTMLElement | null)?.blur?.();
-  }
-
   function close() {
     emit('update:open', false);
   }
@@ -785,16 +786,33 @@
 
   .srt-code-field {
     display: flex;
-    flex-direction: column;
-    gap: 4px;
+    align-items: stretch;
+    overflow: hidden;
+    border: 1px solid var(--sp-color-border);
+    border-radius: var(--sp-border-radius-medium);
   }
 
   .srt-code-field__prefix {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: 0 10px;
+    border-right: 1px solid var(--sp-color-border);
+    background: var(--sp-color-fill-subtle);
     color: var(--sp-color-text-tertiary);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 12px;
-    line-height: 18px;
-    word-break: break-all;
+    white-space: nowrap;
+  }
+
+  .srt-code-field__input {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .srt-code-field__input :deep(.ant-input) {
+    border: none;
+    box-shadow: none;
   }
 
   .srt-switch-confirm {
@@ -806,6 +824,10 @@
 
   .srt-type-field :deep(.ant-form-item-control) {
     margin-top: 4px;
+  }
+
+  .srt-scope {
+    margin-bottom: 16px;
   }
 
   .srt-scope__row {
@@ -832,13 +854,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: var(--sp-border-radius-medium);
+    background: var(--sp-color-fill-subtle);
   }
 
   .srt-type-switch__label {
-    color: var(--sp-color-text-tertiary);
-    font-size: 12px;
+    color: var(--sp-color-text-secondary);
+    font-size: 13px;
   }
 
   .srt-panel {
@@ -869,12 +894,11 @@
   }
 
   .srt-panel__ace {
-    max-height: 360px;
-    overflow-y: auto;
-
-    :deep(*) {
-      pointer-events: none;
-    }
+    min-height: 220px;
+    max-height: calc(100vh - 420px);
+    overflow: auto;
+    border: 1px solid var(--sp-color-border-weak);
+    border-radius: var(--sp-border-radius-medium);
   }
 
   .srt-panel__empty {
