@@ -39,6 +39,12 @@
 
       <!-- 第 1 步：选类型 -->
       <SpAForm v-if="currentStep === 0" :model="form" layout="vertical">
+        <SpAlert v-if="dependent" type="info" show-icon class="srt-dependent-tip">
+          已有 {{ dependentLabel }} 在使用这个模板：名称、规约方、排序、备注可改，骨架与填写内容不能修改。需要调整？复制为新模板，再到引用情况里切换引用。
+          <template #action>
+            <SpAButton size="small" color="primary" variant="solid" @click="emit('requestCopy')">去复制</SpAButton>
+          </template>
+        </SpAlert>
         <SpARow :gutter="16">
           <SpACol :xs="24" :md="12">
             <SpAFormItem label="模板名称" required :help="nameError || undefined" :validate-status="nameError ? 'error' : undefined">
@@ -119,13 +125,13 @@
               <SpACollapsePanel key="scope" header="适用范围">
                 <div class="srt-scope__row">
                   <span class="srt-scope__label">资源角色</span>
-                  <SpACheckbox v-model:checked="form.roles.TARGET">目标资源</SpACheckbox>
-                  <SpACheckbox v-model:checked="form.roles.SOURCE">源资源</SpACheckbox>
+                  <SpACheckbox v-model:checked="form.roles.TARGET" :disabled="readonlyAll || dependent">目标资源</SpACheckbox>
+                  <SpACheckbox v-model:checked="form.roles.SOURCE" :disabled="readonlyAll || dependent">源资源</SpACheckbox>
                 </div>
                 <div class="srt-scope__row">
                   <span class="srt-scope__label">资源形式</span>
-                  <SpACheckbox v-model:checked="form.forms.http">接口</SpACheckbox>
-                  <SpACheckbox v-model:checked="form.forms.database">库表</SpACheckbox>
+                  <SpACheckbox v-model:checked="form.forms.http" :disabled="readonlyAll || dependent">接口</SpACheckbox>
+                  <SpACheckbox v-model:checked="form.forms.database" :disabled="readonlyAll || dependent">库表</SpACheckbox>
                 </div>
                 <p class="srt-scope__hint">都不勾选表示不限；选中模板是否出现在下拉中由它决定。</p>
               </SpACollapsePanel>
@@ -174,9 +180,7 @@
                 <b class="srt-panel__title">系统生成的内容</b>
                 <span class="srt-panel__hint">由模板类型和填写内容生成，不可手改</span>
               </div>
-              <div v-if="definitionText" class="srt-panel__ace">
-                <SpAceEditor :model-value="definitionText" lang="json" />
-              </div>
+              <pre v-if="definitionText" class="srt-panel__code">{{ definitionText }}</pre>
               <p v-else class="srt-panel__empty">{{ previewLoading ? '正在生成…' : '暂未生成内容' }}</p>
             </div>
           </SpACol>
@@ -430,10 +434,12 @@
 
   function previewBody(checkOnly: boolean): PreviewBody {
     return {
+      // 编辑态排除自身，名称与编码占用检查不把自己的现值判成被占用。
+      id: form.id || undefined,
       schemaKind: form.schemaKind,
       skeletonType: form.skeletonType,
       skeletonConfig: buildSkeletonConfig(),
-      // 编辑态编码已锁定，占用检查只带名称，避免把自己的编码判成被占用。
+      // 编辑态编码已锁定，占用检查只带名称。
       templateCode: locked.value && checkOnly ? undefined : templateCode.value || undefined,
       templateName: form.templateName.trim() || undefined,
       checkOnly,
@@ -908,12 +914,24 @@
     line-height: 18px;
   }
 
-  .srt-panel__ace {
+  .srt-panel__code {
+    margin: 0;
     min-height: 220px;
     max-height: calc(100vh - 420px);
     overflow: auto;
+    padding: 10px 12px;
     border: 1px solid var(--sp-color-border-weak);
     border-radius: var(--sp-border-radius-medium);
+    background: var(--sp-color-fill-subtle);
+    color: var(--sp-color-text-secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 20px;
+    white-space: pre;
+  }
+
+  .srt-dependent-tip {
+    margin-bottom: 12px;
   }
 
   .srt-panel__empty {

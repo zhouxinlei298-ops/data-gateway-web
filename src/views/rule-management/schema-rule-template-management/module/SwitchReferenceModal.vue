@@ -30,6 +30,30 @@
         <span class="srt-switch__cmp-label">切换后</span>
         <span class="srt-switch__cmp-text">{{ result.targetSummary || '暂无说明' }}</span>
       </div>
+      <div v-if="hasReferences" class="srt-switch__refs">
+        <div v-for="group in referenceGroups" :key="group.key" class="srt-switch__ref-group">
+          <b class="srt-switch__ref-title">{{ group.label }}（{{ group.rows.length }}）</b>
+          <div class="srt-switch__ref-list">
+            <table v-if="group.rows.length" class="srt-switch__ref-table">
+              <thead>
+                <tr>
+                  <th scope="col">名称</th>
+                  <th scope="col">所属应用</th>
+                  <th scope="col">状态</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr v-for="row in group.rows" :key="row.id">
+                  <td>{{ row.name || row.code || '-' }}</td>
+                  <td>{{ row.appName || '-' }}</td>
+                  <td>{{ row.status === false ? '停用' : '启用' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <p v-else class="srt-switch__ref-empty">暂无</p>
+          </div>
+        </div>
+      </div>
       <SpACheckbox v-if="!result.sameDefinition" v-model:checked="confirmed">我已确认以上影响</SpACheckbox>
     </div>
     <SpAlert v-if="previewError" type="error" show-icon :title="previewError" />
@@ -77,6 +101,15 @@
     const targets = data?.targets?.length || 0;
     return { sources, targets, resources: sources + targets, tasks: data?.tasks?.length || 0 };
   });
+  const referenceGroups = computed(() => {
+    const data = result.value?.references;
+    return [
+      { key: 'sources', label: '源资源', rows: data?.sources ?? [] },
+      { key: 'targets', label: '目标资源', rows: data?.targets ?? [] },
+      { key: 'tasks', label: '转换任务', rows: data?.tasks ?? [] },
+    ];
+  });
+  const hasReferences = computed(() => referenceGroups.value.some((group) => group.rows.length > 0));
   // 定义相同时不需要勾选确认；定义不同必须先勾选。
   const canConfirm = computed(() => Boolean(targetCode.value && result.value && (result.value.sameDefinition || confirmed.value)));
 
@@ -210,5 +243,54 @@
     color: var(--sp-color-text-primary);
     font-size: 13px;
     line-height: 20px;
+  }
+
+  .srt-switch__refs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .srt-switch__ref-title {
+    color: var(--sp-color-text-primary);
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .srt-switch__ref-list {
+    max-height: 160px;
+    overflow: auto;
+    border: 1px solid var(--sp-color-border-weak);
+    border-radius: var(--sp-border-radius-medium);
+  }
+
+  .srt-switch__ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .srt-switch__ref-table th,
+  .srt-switch__ref-table td {
+    padding: 4px 10px;
+    text-align: left;
+    border-bottom: 1px solid var(--sp-color-border-weak);
+    color: var(--sp-color-text-secondary);
+    line-height: 18px;
+  }
+
+  .srt-switch__ref-table th {
+    position: sticky;
+    top: 0;
+    background: var(--sp-color-fill-subtle);
+    color: var(--sp-color-text-tertiary);
+    font-weight: 500;
+  }
+
+  .srt-switch__ref-empty {
+    margin: 0;
+    padding: 6px 10px;
+    color: var(--sp-color-text-tertiary);
+    font-size: 12px;
   }
 </style>

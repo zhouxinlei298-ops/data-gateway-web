@@ -4,7 +4,7 @@
       <SpASegmented v-if="wide" class="srt-filters__kinds" :value="kind" :options="kindOptions" @change="changeKind" />
       <SpASelect v-else class="srt-filters__kind-select" :value="kind" :options="kindOptions" aria-label="骨架" @change="changeKind" />
     </div>
-    <SpQueryForm v-model="queryParam" class="page-fixed" :config="queryFormConfig" @event="handleQueryEvent" />
+    <SpQueryForm v-model="queryParam" class="page-fixed" :config="queryFormConfig" reset-trigger-search @event="handleQueryEvent" />
     <div class="srt-table page-table-host">
       <SpTable
         v-if="loading || tableData.length"
@@ -219,7 +219,8 @@
   }
 
   function canEdit(row: SchemaRuleTemplateVO) {
-    return !row.builtin && !(row.referenceCount > 0);
+    // 内置不可编辑；被依赖的自定义模板仍可进入编辑，弹窗内结构锁定，仅名称、规约方、排序、备注可改。
+    return !row.builtin;
   }
 
   function addData() {
