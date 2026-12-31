@@ -125,7 +125,7 @@
           </SpACol>
         </SpARow>
       </SpAForm>
-      <!-- 第 2 步：规则配置 JSON（AceEditor 只读展示）+ 模板参数 -->
+      <!-- 第 2 步：规则配置 JSON（只读展示）+ 模板参数 -->
       <div v-else-if="currentStep === 1" class="rule-builder-step">
         <div class="rule-builder-block">
           <header class="rule-builder-block__header">
@@ -134,11 +134,7 @@
               <span class="rule-builder-block__hint">由规则骨架生成，不可手改</span>
             </div>
           </header>
-          <!-- 只读只显：SpAceEditor 不透传 readonly options，用外层禁指针交互 + 焦点剥离兜底；
-               数据单向取自 formModel.ruleConfig（不监听回写），编辑器改动不会污染保存链路 -->
-          <div v-if="formModel.ruleConfig" class="rule-builder-ace" @focusin.capture="blurRuleConfigEditor">
-            <SpAceEditor :model-value="formModel.ruleConfig" lang="json" />
-          </div>
+          <pre v-if="formModel.ruleConfig" class="rule-builder-code">{{ formattedRuleConfig }}</pre>
           <p v-else class="rule-builder-block__empty">选择规则骨架后自动生成</p>
         </div>
         <div class="rule-builder-block">
@@ -401,10 +397,14 @@
     );
   }
 
-  // 只读兜底：极端路径（Tab 键聚焦 ace 隐藏输入区）时立即移除焦点，杜绝键盘改写
-  function blurRuleConfigEditor(event: FocusEvent) {
-    (event.target as HTMLElement | null)?.blur?.();
-  }
+  // 只读展示：与编辑器 json 模式同款的两空格格式化，解析失败时按原字符串呈现。
+  const formattedRuleConfig = computed(() => {
+    try {
+      return JSON.stringify(JSON.parse(formModel.ruleConfig), null, 2);
+    } catch {
+      return formModel.ruleConfig;
+    }
+  });
 
   // 校验失败定位：错误文案含「规则编码/规则名称/规则类型」属第 1 步（基本信息），其余（规则配置 JSON/模板参数）归第 2 步
   function resolveErrorStep(errorText: string) {
@@ -603,15 +603,19 @@
     font-size: 12px;
   }
 
-  /* 规则配置 JSON 只读展示：SpAceEditor 不透传 readonly options（组件内部 options 写死），
-     外层禁掉子元素指针交互实现只读只显；wrapper 自身保留滚动，超长 JSON 仍可滚动查看 */
-  .rule-builder-ace {
+  /* 规则配置 JSON 只读展示：原生 pre 不可编辑，保留滚动与等宽排版 */
+  .rule-builder-code {
+    margin: 0;
     max-height: 320px;
     overflow-y: auto;
-
-    :deep(*) {
-      pointer-events: none;
-    }
+    padding: 10px 12px;
+    border-radius: var(--sp-border-radius-medium);
+    background: var(--sp-color-fill-subtle);
+    color: var(--sp-color-text-secondary);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 20px;
+    white-space: pre;
   }
 
   .rule-builder-block__empty {

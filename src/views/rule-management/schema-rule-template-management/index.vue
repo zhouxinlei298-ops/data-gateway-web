@@ -66,7 +66,7 @@
           <SpASpace size="small">
             <SpAButton size="small" variant="text" color="primary" @click="openDetail(record)">详情</SpAButton>
             <SpAButton v-if="canEdit(record)" size="small" variant="text" color="primary" @click="editData(record)"> 编辑 </SpAButton>
-            <SpAButton v-else size="small" variant="text" color="primary" @click="copyData(record)">复制</SpAButton>
+            <SpAButton size="small" variant="text" color="primary" @click="copyData(record)">复制</SpAButton>
           </SpASpace>
         </template>
       </SpTable>
