@@ -924,13 +924,13 @@ packages:
     engines: {node: '>=18'}
 
   '@sparkzxl/design-tokens@2.4.1':
-    resolution: {integrity: sha512-Ut/hH2FUNjVLOV6hBbH9Ui41QPgo/i/px1UwIzuB87NRwU10enben3haodKTaZFvA9AGNDB6O+umyVFCJOFQ6g==}
+    resolution: {integrity: sha512-k8RRM4Fr3xyDgw0bzhvWBStrxBwad9qpmgRETJjalm1XhX8rY96ce2yzUVR2IY8tOxmMP1F8pEojlnHbT2n1/g==}
 
   '@sparkzxl/shared-types@2.4.1':
-    resolution: {integrity: sha512-oO6s61rJ0ijyDKWbCIjkkspvZPrOGMQdSycj0t+JyESJZ9YFLKCbEM06pDbOHm95fMQnDJsLZZ15U89bdm0prw==}
+    resolution: {integrity: sha512-Yupyi6hLq5ifhqBJtjdReHlvTI0YdTX26emI2LcewuRYyYrM3DWmHKo4WJLsh+kl5C4ZmpeuqxOP12Fk5ezdXQ==}
 
   '@sparkzxl/ui-components@2.4.1':
-    resolution: {integrity: sha512-6cdyChYrcBukfHsqVSBftJZJ6dtoFC8bsmP1NNznsrBI9zaevUUlxF90o8OFq1SDdhoCgpxDArVbQxKtTWW0XQ==}
+    resolution: {integrity: sha512-B3GFd+Vq0wsZDqk/BiJ6Z5eofiH1zE++0knozo9IItMPtdeGH65kylMb6+key+NYZtDINJz2U17VkuoGLoBUsA==}
     peerDependencies:
       '@antdv-next/icons': ^1.1.0
       ace-builds: ^1.0.0
